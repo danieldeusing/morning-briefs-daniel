@@ -20719,7 +20719,7 @@ window.__MANIFESTS = {
   const themeDropdown = $('#theme-dropdown');
   const themeOrder = ['warm', 'green', 'mono', 'paper'];
   const themeLabel = { warm: 'warm', green: 'grün', mono: 'mono', paper: 'paper' };
-  function applyTheme(state) {
+  function applyTheme(state, persist = true) {
     document.documentElement.setAttribute('data-theme', state);
     if (themeDropdown) {
       const label = themeDropdown.querySelector('.theme-label');
@@ -20728,7 +20728,7 @@ window.__MANIFESTS = {
         item.setAttribute('aria-current', item.dataset.themeValue === state ? 'true' : 'false');
       });
     }
-    try { localStorage.setItem(THEME_KEY, state); } catch (_) {}
+    if (persist) { try { localStorage.setItem(THEME_KEY, state); } catch (_) {} }
     // Mirror into the iframed content page. Same-origin, so direct DOM
     // access works. The newsletter's lib/tokens.css already defines the
     // warm-dark + light overrides; we just toggle the data-theme attr.
@@ -20763,10 +20763,12 @@ window.__MANIFESTS = {
       if (e.key === 'Escape' && themeDropdown.open) themeDropdown.removeAttribute('open');
     });
   }
-  try {
-    const saved = localStorage.getItem(THEME_KEY);
-    applyTheme(saved && themeOrder.includes(saved) ? saved : 'warm');
-  } catch (_) { applyTheme('warm'); }
+  // With no stored pick, follow the OS (dark → green, light → warm) and store nothing,
+  // so the page keeps following the OS until the visitor picks a theme.
+  const osTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'green' : 'warm';
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch (_) {}
+  applyTheme(themeOrder.includes(savedTheme) ? savedTheme : osTheme, themeOrder.includes(savedTheme));
 
   // Re-render on hashchange (initial load + browser back/forward). Browser
   // back/forward still work via the hash URLs + pushState in navigate()/showHome().
