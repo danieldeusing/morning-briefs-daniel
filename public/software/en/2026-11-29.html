@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-11-29</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-software">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-11-29</span>
+  </div>
+  <h1 class="masthead-title">Q-Dir and DesktopOK: signed installers with a backdoor</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Sunday, and the weekend was quiet, but not empty. On Saturday a supply-chain attack became known via BleepingComputer, after ASEC first published it on Nov 26: the official installers of the Windows tools Q-Dir and DesktopOK delivered a remote-access trojan, with a valid signature. Add a zero-day in Cacti with a public exploit, for which a patch has been in the maintenance branch since Saturday. Tomorrow the KEV deadline for the second Drupal installer flaw ends. We sum up the rest of the week in a table, and yesterday's NVD check is caught up. Our take: this week had a pattern. Installers, update paths and admin interfaces were attacked, exactly the places people trust most.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Q-Dir and DesktopOK</strong>: official installers and updates with a Python trojan; according to ASEC, among others Q-Dir 12.83 to 12.85. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Cacti "4HTTP2SHELL"</strong>: zero-day with public PoC, guest account as entry point; fix since Nov 28 in branch 1.2.31. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>KEV deadline Monday</strong>: Drupal CVE-2026-136716 and two GeoServer flaws, due Nov 30. <span class="chip">USA</span></li>
+      <li><span class="chip">Sec</span> <strong>NVD rechecked</strong>: NFS flaw CVE-2026-99362 and RealVNC CVE-2026-137738 are listed there at 9.8. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Tomcat</strong>: the critical TLS-PSK flaw affects only 11.0.28 and 11.0.29 in the 11 branch. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Incidents</strong>: pCloud Pass, College Board, UK Department for Work and Pensions (DWP). <span class="chip">Global</span></li>
+      <li><span class="chip">Infra</span> <strong>Windows Server 2028</strong> without the WSUS role. <span class="chip">Global</span></li>
+      <li><span class="chip">Release</span> <strong>Kubernetes 1.38</strong> planned for Dec 16; cgroup v1 is being phased out. <span class="chip">Global</span></li>
+      <li><span class="chip good">OSS</span> <strong>Small stuff</strong>: Twig 3.31, MantisBT 2.29, IPFire Core 206, Vim Classic 8.3.1. <span class="chip">EU</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline horizon</div>
+      <div class="timeline-sub">Sun Nov 29 to Wed Dec 9 — KEV deadlines per CISA feed (catalog 2026.11.27, retrieved Nov 29)</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Sun Nov 29</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today: no new KEV entry since Friday</span><span>Cacti fix is in maintenance branch 1.2.31</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Mon Nov 30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: Drupal Core CVE-2026-136716</span><span>KEV deadline: OSGeo GeoServer CVE-2026-120705, CVE-2026-129243</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Tue Dec 1</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Kotlin Heroes: practice round starts</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 2</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: BerriAI LiteLLM CVE-2026-40217 (details in the ai-dev brief)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Tue Dec 8</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Microsoft Patch Tuesday (as scheduled, second Tuesday of the month)</span><span>Kotlin Heroes: contest starts</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 9</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: Mitel MiCollab CVE-2026-133311</span><span>KEV deadline: Danfoss AK-SM 800A CVE-2025-41450</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Q-Dir and DesktopOK: the trojan came via update</h2>
+        <p>The two small Windows tools Q-Dir (a four-pane file manager) and DesktopOK (saves the arrangement of desktop icons) distributed malware through their official channels. The AhnLab Security Intelligence Center (ASEC) discovered it; BleepingComputer reported on Saturday.<sup>[1]</sup> Both tools come from the developer Nenad Hrg and are distributed through his website SoftwareOK. The tampered installers carry a signature with a certificate issued to the real developer.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Supply-chain attack with code signing:</strong> The attacker does not break into your system but into the vendor's, and you install the malware yourself. The signature only proves whose key signed a file, not what is inside. Like a genuine seal on a package that someone already swapped at the parcel locker.
+        </div>
+        <p>According to ASEC, the affected versions are Q-Dir 12.83.0.0, 12.84.0.0 and 12.85.0.0 as well as DesktopOK 12.82.0.0 and 12.85.0.0, though not all of these versions were infected.<sup>[1]</sup> The worse point: the malicious files appeared "not only when users downloaded the programs directly from the official download page but also during the update process".<sup>[1]</sup> How the installers were swapped and for how long, ASEC does not know.<sup>[1]</sup></p>
+        <p>The installer downloads a Python trojan. It creates a scheduled task, runs shell commands and Python code, transfers files, takes screenshots and checks a list of 1,206 process names to see which antivirus and EDR products are running.<sup>[1]</sup> According to BleepingComputer, the developer had not responded by the time of publication.<sup>[1]</sup></p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> Uninstalling the tool does not remove the trojan.<sup>[1]</sup> BleepingComputer advises treating every system that recently installed or updated one of the tools as possibly compromised, regardless of version. Check: unknown Python environments, scheduled tasks, outbound connections. Check new downloads against the SHA-256 on the official download page.<sup>[1]</sup></div>
+        <div class="callout info"><span class="callout-label">Our take</span> Such tools sit on developer machines, and those hold SSH keys, cloud tokens and browser sessions. Anyone who updated Q-Dir or DesktopOK in recent weeks should not only clean up but also rotate these secrets. And the lesson for everyone else: small freeware with a built-in updater is a door you rarely check. A package manager with pinned hashes is boring, but that is exactly why it is better.</div>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/">bleepingcomputer.com (Nov 28, 10:32 a.m. ET)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Cacti: zero-day with exploit, fix in the branch</h2>
+        <p>For the network monitoring tool Cacti, a researcher going by ek0ms savi0r published an exploit on Thanksgiving, named "4HTTP2SHELL".<sup>[1]</sup> Exploit, description and video are public on GitHub. The flaw "was not reported to Cacti before being released", so Cacti had no advance warning.<sup>[1]</sup> The report gives no CVE number.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Stored SQL injection:</strong> An attacker stores text that the application later runs unchecked as a database command. Like a note in the suggestion box that says "Cashier: give me the till", and the boss reads it out loud later.
+        </div>
+        <p>The way in: a guest user saves manipulated graph settings. Through that, the attacker changes the configuration of the poller, the process that regularly collects the measurements, and so runs operating-system commands.<sup>[1]</sup> The attacker needs no valid credentials, but the guest account must be active. Cacti Core 1.2.31 is tested; whether older versions are also affected is open. The commands run with the privileges of the web server and poller, so often not as root.<sup>[1]</sup></p>
+        <p><span class="update-since">Update since Fri</span> On Nov 28, Cacti merged a fix into maintenance branch 1.2.31. It forbids guests from saving settings and validates the graph values. Admins on 1.2.31 can apply it by hand; the Cacti team advises testing it in a lab first.<sup>[1]</sup> No attacks were known as of Nov 27.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> A monitoring server sees almost the whole network and often knows the SNMP credentials of every switch. Guest account off, web interface only from the admin network. You should have done that even without a zero-day.</div>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/">bleepingcomputer.com (Nov 27, updated)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: Monday is the deadline <span class="h2-refs">[1][2]</span></h2>
+        <p>There have been no new entries since Friday. The catalog is at version 2026.11.27 with 1,808 entries. The three entries from Nov 27 are due on <strong>Nov 30</strong>, so tomorrow:</p>
+        <ul>
+          <li><strong>CVE-2026-136716</strong>, Drupal Core: the second installer flaw (SA-CORE-2026-019, 21 of 25). Drupal: "This is being exploited in the wild". Fix: 11.4.14, 11.3.23 or 10.6.23, then <code>update.php</code>.</li>
+          <li><strong>CVE-2026-120705</strong> and <strong>CVE-2026-129243</strong>, OSGeo GeoServer: XML injection and faulty permission check.</li>
+        </ul>
+        <div class="eli5">
+          <strong class="eli5-term">KEV:</strong> The list from the US agency CISA of flaws that are proven to be attacked. US federal agencies must close them by the deadline. Like a car recall: not every weakness, only those where something has already gone wrong.
+        </div>
+        <p>Striking in the feed: most deadlines are now only three days after the listing. The "requiredAction" field refers to directive BOD 26-04. Some entries have 14 days, such as Mitel MiCollab CVE-2026-133311 and Danfoss CVE-2025-41450, both due Dec 9.<sup>[1]</sup> For admins outside the US agencies the deadline is not law, but a good rhythm.</p>
+        <span class="src">[1] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov KEV feed (catalog 2026.11.27, retrieved Nov 29)</a> · [2] <a href="https://www.drupal.org/sa-core-2026-019">drupal.org SA-CORE-2026-019 (Nov 25)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>The week in one table</h2>
+        <p>For anyone who has not followed the week daily: the critical flaws from Nov 18 to 28, as of today. Details were in the briefs of recent days.</p>
+        <table class="mini-table">
+          <thead><tr><th>Flaw</th><th>Attacks</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Drupal installer, SA-017 + SA-019 (20 and 21/25)</td><td>yes</td><td>11.4.14 / 11.3.23 / 10.6.23</td></tr>
+            <tr><td>vCenter CVE-2026-123890 (9.8)</td><td>yes, KEV since Nov 20</td><td>VMSA-2026-0009</td></tr>
+            <tr><td>vCenter/ESX VMSA-2026-0011 (4 critical)</td><td>none known (The Register)</td><td>VMSA-2026-0011</td></tr>
+            <tr><td>Linux NFSD CVE-2026-99362 (9.8)</td><td>not reported</td><td>Upstream yes, distros partly open</td></tr>
+            <tr><td>RealVNC CVE-2026-137738 (9.8)</td><td>no, per vendor</td><td>Server 7.19.1, Viewer 8.6.2</td></tr>
+            <tr><td>Tomcat CVE-2026-133325 (Critical)</td><td>not reported</td><td>11.0.30, not out yet</td></tr>
+            <tr><td>Cacti 4HTTP2SHELL (no CVE)</td><td>no, as of Nov 27</td><td>Patch in branch 1.2.31</td></tr>
+            <tr><td>Q-Dir / DesktopOK</td><td>yes, supply chain</td><td>none known</td></tr>
+          </tbody>
+        </table>
+        <p>The pattern: the Drupal installer twice, the Windows installer once, plus vCenter, VNC, Cacti. Almost all of these are ways you <em>manage</em> or <em>set up</em> systems. The attack surface is not the app but the workbench.</p>
+        <p>VMware in detail: The Register called VMSA-2026-0011 on Nov 25 the third critical advisory bundle within a week.<sup>[1]</sup> For VMSA-2026-0009, the KEV catalog confirms that CVE-2026-123890 is being attacked.<sup>[2]</sup> We did not check the fix builds of VMSA-2026-0011 at Broadcom.</p>
+        <span class="src">[1] <a href="https://www.theregister.com/virtualization/2026/11/25/this-could-mess-with-thanksgiving-says-vmware-as-it-drops-third-critical-patch-bundle-in-a-week/5312017">theregister.com (Nov 25)</a> · [2] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov KEV feed (retrieved Nov 29)</a> · Drupal: <a href="https://www.drupal.org/security">drupal.org/security</a> · RealVNC: <a href="https://www.heise.de/news/RealVNC-Sicherheitsleck-ermoeglicht-Schadcode-Schmuggel-ohne-Anmeldung-11540429.html">heise.de (Nov 27)</a> · NFS: <a href="https://www.heise.de/news/Kritische-Luecke-in-Linux-NFS-Server-11540361.html">heise.de (Nov 27)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Rechecked: what NVD and Apache say</h2>
+        <p><span class="update-since">Update since Sat</span> Yesterday NVD returned only an empty page; the scores came solely from heise. Today the NVD interface responded.</p>
+        <h3>Linux NFSD, CVE-2026-99362</h3>
+        <p>NVD has listed the flaw since Nov 19 with CVSS 3.1 <strong>9.8</strong>, vector <code>AV:N/AC:L/PR:N/UI:N</code>: from the network, without login, without user interaction.<sup>[1]</sup> The score comes from the reporting CNA, not from NVD itself; the status is "Received", so NVD has not yet rated it independently. The description explains the bug: a client negotiates a very small reply buffer, and the server then writes past the end of that buffer.<sup>[1]</sup></p>
+        <h3>RealVNC, CVE-2026-137738</h3>
+        <p>Also 9.8 here, with the same vector, source MITRE, status "Received".<sup>[2]</sup> According to the NVD text, RealVNC Server before 7.19.1 is affected via UDP connections.<sup>[2]</sup> That it reaches root on some platforms comes from heise; the NVD record does not say so.<sup>[4]</sup></p>
+        <h3>Tomcat, CVE-2026-133325</h3>
+        <p>The Apache Tomcat security page for the 11 branch, the primary source, gives the exact range: the critical flaw affects only <strong>11.0.28 to 11.0.29</strong>.<sup>[3]</sup> A Tomcat cluster with TLS 1.3 and TLS-PSK then accepts a foreign node without checking. Apache: "Until Tomcat 11.0.30 is available, users are recommended to switch to TLS 1.2."<sup>[3]</sup> Anyone who does not use TLS-PSK is not affected. The other ten fixes in 11.0.29, by contrast, affect almost all 11 versions up to 11.0.27, including four rated "Important".<sup>[3]</sup> We did not recheck the 10.1 and 9.0 branches.</p>
+        <span class="src">[1] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362">nvd.nist.gov (retrieved Nov 29)</a> · [2] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137738">nvd.nist.gov (retrieved Nov 29)</a> · [3] <a href="https://tomcat.apache.org/security-11.html">tomcat.apache.org (retrieved Nov 29)</a> · [4] <a href="https://www.heise.de/news/RealVNC-Sicherheitsleck-ermoeglicht-Schadcode-Schmuggel-ohne-Anmeldung-11540429.html">heise.de (Nov 27)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Incidents over the weekend</h2>
+        <h3>pCloud Pass</h3>
+        <p>The storage provider pCloud confirms an attack on its password manager pCloud Pass. Users got alerts about an unknown device, even with two-factor authentication active.<sup>[1]</sup> Whether the attackers bypassed 2FA is open. pCloud says the vaults are encrypted client-side and were not compromised; the attack is contained, and some email addresses were exposed.<sup>[1]</sup></p>
+        <h3>College Board</h3>
+        <p>The US education organization confirms a data leak. Students noticed foreign password changes over Thanksgiving; according to the report, account registration and the financial aid application are affected.<sup>[2]</sup></p>
+        <h3>UK Department for Work and Pensions</h3>
+        <p>The Department for Work and Pensions (DWP) reports a cyber incident: "We have taken some DWP online services offline as a precaution."<sup>[3]</sup> Which services, the department does not say. Pensions and benefits are being paid as normal, according to the DWP. The NCSC is involved.<sup>[3]</sup></p>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/">bleepingcomputer.com (Nov 27)</a> · [2] <a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/">bleepingcomputer.com (Nov 28)</a> · [3] <a href="https://www.theregister.com/security/2026/11/27/british-social-security-system-techies-yank-services-offline-following-cyber-incident/5312522">theregister.com (Nov 27)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Windows Server 2028: WSUS is dropped</h2>
+        <p>Microsoft is removing the WSUS server role from Windows Server 2028, the next major server version.<sup>[1]</sup> WSUS is the in-house update server through which companies distribute and approve Windows patches internally.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> For networks without internet access or with strict data-protection rules, this is no small thing. Anyone using WSUS today should plan the move now, not at the server switch. The report does not name the replacement path for air-gapped networks.</div>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/">bleepingcomputer.com (Nov 27)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Kubernetes 1.38: goodbye to cgroup v1</h2>
+        <p>Kubernetes 1.38 is due to ship on <strong>December 16</strong>, according to the preview at heise.<sup>[1]</sup> Pod-level resources, the client configuration kuberc and shareable devices such as GPUs in Dynamic Resource Allocation are aimed at "stable". More important for operations: admins should plan the move to cgroup v2, because support for cgroup v1 is to be dropped in a later version.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">cgroups:</strong> The kernel feature that Linux uses to tell a container how much CPU and memory it gets. Version 2 organizes this in a single tree instead of many separate ones. Like a household budget book with one cash box instead of six shoeboxes.
+        </div>
+        <p>Checking is quick: <code>stat -fc %T /sys/fs/cgroup</code> shows <code>cgroup2fs</code> if a node already runs on v2. Older distributions and old Docker hosts are the usual candidates for v1.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Developer-Haeppchen-Twig-sortiert-sprachgerecht-Qt-Creator-steuert-KI-Agenten-11538863.html">heise.de Developer-Häppchen (Nov 28)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Releases: the small pile <span class="h2-refs">[1]</span></h2>
+        <ul>
+          <li><span class="chip">Release</span> <strong>Twig 3.31.0</strong>: new function <code>collate()</code>, which compares strings by a language's alphabet and can be combined with the <code>sort</code> filter. At last "Ä" no longer sorts after "Z".</li>
+          <li><span class="chip">Sec</span> <strong>MantisBT 2.29</strong>: several security fixes still without a CVE number, an incomplete fix for CVE-2026-47156 is improved; PHP 8.0 and older are dropped.</li>
+          <li><span class="chip">Sec</span> <strong>IPFire 2.29 Core Update 206</strong>: the firewall distribution closes two command-injection flaws in the WIO add-on and ships new root certificates. <span class="chip">DE</span></li>
+          <li><span class="chip">OSS</span> <strong>Vim Classic 8.3.1</strong>: the LTS fork maintained without generative AI; Python 2 is dropped.</li>
+          <li><span class="chip">OSS</span> <strong>Fastbelt 0.2</strong>: the Go framework for language engineering (including language servers) moves to the Eclipse Foundation. <span class="chip">EU</span></li>
+          <li><span class="chip">Web</span> <strong>W3C</strong>: first public draft of the "Pointer-driven Animations Module Level 1", CSS animations that follow the mouse position.</li>
+        </ul>
+        <span class="src">[1] <a href="https://www.heise.de/news/Developer-Haeppchen-Twig-sortiert-sprachgerecht-Qt-Creator-steuert-KI-Agenten-11538863.html">heise.de Developer-Häppchen (Nov 28)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In brief</h2>
+        <ul>
+          <li><span class="chip">Infra</span> <strong>AWS Device Farm</strong> now offers virtual devices, including an iPhone 16 and a Pixel 10. According to AWS, current devices "typically start in seconds".<sup>[1]</sup> Interesting for mobile CI without a device shelf. <span class="chip">USA</span></li>
+          <li><span class="chip">Infra</span> <strong>Lloyds and Bank of Scotland</strong>: the banking apps went down on payday, in the middle of Black Friday business.<sup>[2]</sup> <span class="chip">UK</span></li>
+          <li><span class="chip">Sec</span> <strong>Boston Scientific</strong> is notifying those affected about an attack in which personal and medical data leaked.<sup>[3]</sup> <span class="chip">USA</span></li>
+          <li><span class="chip">OSS</span> <strong>Qt Creator 21</strong> lets AI agents build, run and debug. Details belong in the ai-dev brief.<sup>[4]</sup></li>
+          <li><span class="chip">OSS</span> <strong>JetBrains</strong>: coding agents do markedly better on open-source tasks than on closed code; the suspicion is "reward hacking". Details in the ai-dev brief.<sup>[5]</sup></li>
+          <li><span class="chip">Regulation</span> <strong>CRA</strong>: no new report. The reporting obligation for exploited flaws applies since 2026-09-11, the main obligations from 2027-12-11.<sup>[6]</sup> <span class="chip">EU</span></li>
+        </ul>
+        <span class="src">[1] <a href="https://www.theregister.com/off-prem/2026/11/27/aws-adds-virtual-iphones-to-its-cloud/5312457">theregister.com (Nov 27)</a> · [2] <a href="https://www.theregister.com/applications/2026/11/27/lloyds-and-bank-of-scotland-apps-fall-over-on-payday/5312566">theregister.com (Nov 27)</a> · [3] <a href="https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/">bleepingcomputer.com (Nov 27)</a> · [4] <a href="https://www.heise.de/news/Developer-Haeppchen-Twig-sortiert-sprachgerecht-Qt-Creator-steuert-KI-Agenten-11538863.html">heise.de (Nov 28)</a> · [5] <a href="https://www.theregister.com/devops/2026/11/25/jetbrains-finds-agents-may-cheat-with-open-source/5311999">theregister.com (Nov 25)</a> · [6] <a href="https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched">enisa.europa.eu</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not checked</h2>
+        <ul>
+          <li>Q-Dir and DesktopOK: period of tampering, hashes and C2 addresses; the ASEC report itself was not loaded, only the BleepingComputer report.</li>
+          <li>Cacti: whether a regular release with the fix exists yet; report from a single source only.</li>
+          <li>VMware VMSA-2026-0011: fix builds and attack status; the Broadcom page was not loaded.</li>
+          <li>NFS: patch status at Red Hat, Ubuntu and SUSE.</li>
+          <li>Nothing reported today: BR-Tech, Spring, Angular, React, Python, PostgreSQL, Caddy, Tailscale, Docker. thehackernews.com and tecnoblog.net: 403.</li>
+        </ul>
+      </section>
+
+      <section class="news-item">
+        <h2>Today's list</h2>
+        <ol>
+          <li>Find machines with Q-Dir or DesktopOK; if updated in recent weeks, look for Python processes and scheduled tasks.</li>
+          <li>Rotate SSH keys and cloud tokens on those machines.</li>
+          <li>Cacti: turn off the guest account, restrict the web interface to the admin network.</li>
+          <li>Bring Drupal to 11.4.14, 11.3.23 or 10.6.23 by Monday, run <code>update.php</code>.</li>
+          <li>Tomcat 11.0.28 or 11.0.29 with a TLS-PSK cluster: switch to TLS 1.2.</li>
+          <li>Check Kubernetes and Docker nodes for cgroup v2.</li>
+        </ol>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Sunday, November twenty-ninth. The weekend was quiet, but one report from Saturday is a big one: two small Windows tools pushed out a trojan through their official channels.</p>
+  <p>The tools are Q-Dir and DesktopOK, from developer Nenad Hrg. According to security researchers at AhnLab, as reported by BleepingComputer, the installers delivered a remote-access trojan written in Python. The files were signed with the developer's genuine certificate, and the malware came not just from the download but also through the built-in updater. Uninstalling the tool does not get rid of the trojan. Anyone who updated either program in recent weeks should check the machine and rotate their keys and tokens.</p>
+  <p>The second new story involves Cacti, a widely used network monitoring tool. A researcher published a working exploit over Thanksgiving without warning Cacti first. The way in is through the guest account. Since Saturday there's a fix in the maintenance branch, one point two point thirty-one. Until you apply it, turn off the guest account and make the interface reachable only from the admin network.</p>
+  <p>Tomorrow, Monday, is the deadline set by the US agency CISA for three flaws that are being attacked: the second flaw in the Drupal installer and two in GeoServer. For Drupal, the safe versions are eleven point four point fourteen, eleven point three point twenty-three and ten point six point twenty-three.</p>
+  <p>We also caught up on what we couldn't do yesterday. The US vulnerability database NVD lists both the Linux NFS server flaw and the RealVNC flaw at nine point eight out of ten. And for Apache Tomcat, the critical cluster flaw is narrower than first thought: in the eleven branch it affects only versions eleven point zero point twenty-eight and twenty-nine.</p>
+  <p>Elsewhere over the weekend: the password manager pCloud Pass was attacked. Users got alerts about an unknown device, even with two-factor authentication on; whether it was bypassed is open. According to pCloud, the vaults are encrypted and not affected, but some email addresses were exposed. The College Board in the US confirms a data breach. And the UK's Department for Work and Pensions took some online services offline after a cyber incident.</p>
+  <p>From the developer world: Microsoft is dropping the WSUS update server from Windows Server twenty twenty-eight. Kubernetes one point thirty-eight is due on December sixteenth and announces the end of cgroup version one. Plus smaller releases like Twig, MantisBT and the IPFire firewall.</p>
+  <p>Our take on the week: attackers mostly went after installers, update paths and admin interfaces. Tomorrow we'll see whether the Drupal deadline brings new reports and whether Cacti ships a regular release.</p>
+</div>
+
+</body>
+</html>
