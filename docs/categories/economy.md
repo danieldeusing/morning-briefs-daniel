@@ -77,7 +77,8 @@ nur an Wochentagen mit weniger Zeitdruck.
 Die Prognose ist als **fünf klar getrennte Horizont-Stufen** zu schreiben, damit Daniel Richtung UND Wahrscheinlichkeit auf einen Blick sieht. Stufen:
 1. **Heute** (laufender Handelstag) · 2. **Diese Woche** · 3. **Dieser Monat** (~30 Tage) · 4. **3–6 Monate** · 5. **Nächste 12 Monate**.
 
-**Jede Stufe MUSS vier Elemente liefern** (Reihenfolge fix):
+**Jede Stufe MUSS fünf Elemente liefern** (Reihenfolge fix):
+0. **Richtung in Wahrscheinlichkeiten (Daniel, 2026-12-01: „seitwärts" allein hilft nicht)** — pro Stufe „runter X % · seitwärts Y % · hoch Z %" (Summe 100 %), mit festem Flat-Band (Heute ±0,5 %, Woche ±1 %, Monat ±2 %, 3–6 M ±3 %, 12 M ±5 %). „hoch" = EUR/BRL steigt = mehr Reais für Daniel. Als kleine Tabelle über den Blöcken, dazu je eine Zeile „Richtung: …" im Block und im TL;DR-Chip. Herleitung offenlegen: Schwankung des EZB-Fix aus der Grafik (ruhige Tage vs. Ausreißer), Mitte = eigener Punkt-Wert; eigene Schätzung, nicht Markt-implizit.
 1. **Richtung + Spanne** in EUR/BRL (Daniels Primärbelastung), z. B. „seitwärts-fest, 5,80–5,88".
 2. **Spannen-Wahrscheinlichkeit** — wie sicher ist die Spanne, z. B. „65 %". Konfidenz, kein Datum-Fetch — als Einschätzung kennzeichnen.
 3. **Detailliertes „Warum"** — welcher Treiber/Mechanismus die Richtung erzeugt, **ELI5-klar** (Fachbegriff → ein Satz Definition + Kind-Analogie). Nicht nur behaupten, sondern den kausalen Pfad nennen.
