@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-03</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-software">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-03</span>
+  </div>
+  <h1 class="masthead-title">Ionos Cloud: unauthorized access, VPN gateways offline for days</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Thursday, and Germany's largest hosting provider has a security problem. According to heise, Ionos confirms "unauthorized access" to its Public Cloud; VPN gateways and the Kubernetes control have not been working properly since the weekend. On top of that, a critical flaw in the WordPress plugin WP Rocket is under attack, and Germany's BSI counts 60% of the openly reachable Exchange servers in Germany as outdated. Our take: today is about dependencies that are easy to forget, the hosting provider, the cache plugin and the old mail server.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Ionos Cloud</strong>: "unauthorized access" per the press office (via heise); VPN gateways down since Nov 29, data exfiltration unclear. <span class="chip">DE</span></li>
+      <li><span class="chip hot">Sec</span> <strong>WP Rocket</strong>: CVE-2026-125812, CVSS 9.8, attacked since Nov 25; fix in 3.24.2. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Exchange</strong>: BSI counts about 21,500 servers with exposed OWA, 60% on Exchange 2019 or older. <span class="chip">DE</span></li>
+      <li><span class="chip">Infra</span> <strong>Windows</strong>: false firewall alarm (Event 2042) and broken Autodesk downloads after updates. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>KEV</strong>: nothing new since Nov 30; deadline for Rejetto HFS is today. <span class="chip">USA</span></li>
+      <li><span class="chip">Sec</span> <strong>Updates</strong>: Cacti 1.2.32 still not out; USB2SHELL with a Red Hat score of 8.4. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>NSA</strong>: pushes post-quantum crypto, the reason is AI-assisted cryptanalysis. <span class="chip">USA</span></li>
+      <li><span class="chip good">Regulation</span> <strong>Italy</strong>: €2.055 million fine for tracking security guards via app. <span class="chip">EU</span></li>
+      <li><span class="chip good">OSS</span> <strong>Mastodon 5.0</strong>: major overhaul of the interface. <span class="chip">Global</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Week ahead</div>
+      <div class="timeline-sub">Thu Dec 3 to Wed Dec 9 — KEV deadlines per the CISA catalog (retrieved Dec 3), Ionos per status.ionos.cloud, plus dates from the brief</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today hot">
+        <div class="tl-date">Thu Dec 3</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: Rejetto HFS CVE-2026-61500</span><span>Ionos: VPN gateways still "Major Outage" (as of Dec 2, 22:27 UTC)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Mon Dec 7</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>code.opensuse.org shuts down</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Tue Dec 8</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Microsoft Patch Tuesday (scheduled, second Tuesday of the month)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 9</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: Mitel MiCollab CVE-2026-133311</span><span>Ionos MK8s de/fra: network maintenance 16:00–18:00 UTC (13:00–15:00 BRT)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Ionos Cloud: "unauthorized access" and outages lasting days</h2>
+        <p>The Ionos press office confirmed to heise on Dec 2: "Our security systems have identified unauthorized access to our Public Cloud."<sup>[1]</sup> The company is not commenting on details during the investigation. Whether customer data is affected or has been exfiltrated is "currently unclear," according to heise.<sup>[1]</sup> We found no press release from Ionos itself; we know the quote only from heise, and the status page lists no security incident.<sup>[2]</sup></p>
+        <p>The consequences, however, are plainly visible. According to heise, the VPN gateway disruption began on the morning of Nov 29; there is also a partial outage affecting cloud servers, VPS and the Cloud Panel, in Germany, France, the UK, Spain and the US.<sup>[1]</sup> At 22:27 UTC on Dec 2, the status page still reported "Major Outage" for the VPN gateways: "VPN Gateways are not yet available," for "several more hours." As a workaround, Ionos recommends self-operated VPN gateways.<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Control Plane (Kubernetes):</strong> The command center of a Kubernetes cluster. It accepts commands, such as "start three new containers." Like the dispatcher in a railway signal box: if he drops out, the trains keep running, but nobody can switch the points.
+        </div>
+        <p>That is exactly how it looks with Managed Kubernetes (MK8s). Since Nov 30, the control plane's API servers were unreachable according to the status page; running workloads kept running, but changes and automation through the API failed.<sup>[2]</sup> For 23:00 UTC on Dec 2, Ionos announced new control plane clusters; the switchover is expected to take several hours. Whether it worked is not yet shown on the page as of retrieval on Dec 3. A "network security maintenance" for part of the MK8s control plane in de/fra is also planned for Dec 9, 16:00–18:00 UTC.<sup>[2]</sup> The phone hotline for cloud support has been unreachable since Nov 27.<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Pre-Shared Key (PSK):</strong> A shared secret that both ends of a VPN tunnel must know. Like a code word at the door that both sides agreed on beforehand. If a third party knows the word, they can pose as one of the sides.
+        </div>
+        <p>What is not confirmed: several readers wrote to heise that the attackers had taken over Identity Management (IDM); one reader suggested that customers' pre-shared keys had been stolen. Heise could not verify either claim, and Ionos "did not confirm to us" the PSK claim.<sup>[1]</sup></p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> If you use Ionos Cloud VPN with pre-shared keys: set new keys as soon as the gateways are back. This is our advice out of caution, not an Ionos instruction. The same goes for API tokens and Cloud Panel access.</div>
+        <div class="callout info"><span class="callout-label">Our take</span> Five days of VPN outage and a dead Kubernetes API do not fit well with a minor incident. Ionos is silent on details, which is normal while forensics are ongoing. Customers still need an announcement on whether keys and credentials are affected. Until it comes, we treat everything stored in the Cloud Panel as possibly known. And if you run a production system with a single provider: this week is a good occasion to write down Plan B.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Cyberangriff-auf-Ionos-Cloud-VPS-und-andere-Dienste-gestoert-11546123.html">heise.de (Dec 2, 13:53, continuously updated)</a> · [2] <a href="https://status.ionos.cloud/">status.ionos.cloud (retrieved Dec 3; latest entries Dec 2, 22:27/22:28 UTC)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>WP Rocket: critical flaw is under attack</h2>
+        <p>The cache plugin WP Rocket for WordPress contains CVE-2026-125812, CVSS 9.8, risk "critical." Versions 3.15 through 3.24.1 are affected; it is fixed in 3.24.2.<sup>[1]</sup> No login is required. Patchstack describes the consequence this way: "Attackers can run any command on the server from anywhere in the world."<sup>[2]</sup> Patchstack saw the first attacks on Wednesday, Nov 25; according to Patchstack, the plugin runs on more than 5.5 million websites.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Path Traversal:</strong> An attacker smuggles path elements like <code>../</code> into a request and thereby reaches files outside the permitted folder. Like a hotel guest who walks into other people's rooms by saying "two doors down."
+        </div>
+        <p>The classification varies: Tenable lists the CVE as Path Traversal, Patchstack as Remote Code Execution.<sup>[3]</sup><sup>[2]</sup> Presumably one leads to the other; that is our reading, details are missing. The precondition matters: a site is only vulnerable if "LazyLoad for CSS background images" or "Host Fonts Locally" is enabled. "By default, both options are turned off."<sup>[1]</sup> Patchstack marks the flaw as "Known to be exploited! (KEV)"; that is Patchstack's own label, and it is not in the CISA catalog.<sup>[2]</sup><sup>[4]</sup></p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> The update does not remove files that attackers have already planted.<sup>[1]</sup> Heise advises: look for unexpected PHP files such as <code>wp-media-*.php</code> in <code>wp-content/</code>, <code>wp-content/uploads/</code> and <code>wp-content/wp-rocket-config/</code>, and check outbound connections to <code>nip.io</code> names or <code>trycloudflare.com</code> tunnels.<sup>[1]</sup></div>
+        <div class="callout info"><span class="callout-label">Our take</span> The 5.5 million sounds bigger than the danger is; the switches are off by default. But many GDPR-conscious German sites deliberately turn on the "host fonts locally" option so that no Google Fonts requests go out. So: check the plugin version, check both options, then do the file search.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Kritische-Codeschmuggel-Luecke-in-WordPress-Plugin-WP-Rocket-wird-attackiert-11545323.html">heise.de (Dec 2, 09:43)</a> · [2] <a href="https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability">patchstack.com (published Nov 23, retrieved Dec 3)</a> · [3] <a href="https://www.tenable.com/cve/CVE-2026-125812">tenable.com (search excerpt only)</a> · [4] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV catalog (retrieved Dec 3)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>BSI: 60% of Exchange servers are legacy</h2>
+        <p>According to heise, the BSI and CERT-Bund count about 21,500 self-operated Exchange servers in Germany whose Outlook Web Access is exposed to the internet; in August it was still about 23,000.<sup>[1]</sup> Only 36% run Exchange SE with the October or November 2026 patch level, another 4% on Exchange SE with an older level. "It looks different for the 60 percent of the remaining Exchange servers running Exchange 2019 or older."<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">OWA (Outlook Web Access):</strong> The web interface of Exchange for reading mail in the browser. Like the mailbox by the street: convenient, but every passerby can rattle it.
+        </div>
+        <p>Support for Exchange 2016 and 2019 ended on Oct 14, 2025. According to the BSI, every server of these versions has therefore received no security updates for at least a year.<sup>[1]</sup> In August, a large share was also vulnerable to CVE-2026-62911, CVSS 8.0, "high."<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> The drop from 23,000 to 21,500 in four months is too slow. If you look after a customer with Exchange 2019, you have two honest options: Exchange SE or get out of self-hosting. In both cases, OWA belongs behind a VPN or a reverse proxy with a login in front of it.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/BSI-60-Prozent-der-On-Premises-Exchange-Server-in-Deutschland-unsicher-11546209.html">heise.de (Dec 2, 14:02)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Windows: false firewall alarm, broken Autodesk files</h2>
+        <h3>KB5127936: Event ID 2042</h3>
+        <p>After the preview update KB5127936 of Oct 28 for Windows 11 26H2, the system logs event 2042 at startup, according to The Register: the firewall configuration could not be read (0x80070005).<sup>[1]</sup> The firewall itself keeps working, "Protection intact despite startup errors." One side effect is real: the firewall policy cannot be exported via Group Policy. A fix is due in a later update (WI1575989).<sup>[1]</sup></p>
+        <h3>Autodesk Desktop Connector</h3>
+        <p>After the security or hotpatch update of November 2026, downloads through the Autodesk Desktop Connector can be corrupted: if a larger cloud file replaces a local one, "portions of the downloaded file might be unreadable."<sup>[1]</sup> The workaround is available only through Microsoft Support for Business (WI1575996).<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> Ignore event 2042 in monitoring, but do not mute it; Patch Tuesday on Dec 8 may bring the fix. For Autodesk customers, a support ticket is worth filing now, not after the first broken drawing.</div>
+        <span class="src">[1] <a href="https://www.theregister.com/os-platforms/2026/12/02/windows-updates-trigger-false-firewall-alarms-and-garble-autodesk-downloads/5313924">theregister.com (Dec 2)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: quiet, Rejetto HFS deadline today</h2>
+        <p>Since the entries of Nov 30 (TYPO3 and Rejetto HFS), the CISA catalog shows no new entries as of retrieval on Dec 3.<sup>[1]</sup> The open deadlines:</p>
+        <table class="mini-table">
+          <thead><tr><th>Deadline</th><th>Product</th><th>CVE</th></tr></thead>
+          <tbody>
+            <tr><td>Dec 3</td><td>Rejetto HFS</td><td>CVE-2026-61500</td></tr>
+            <tr><td>Dec 9</td><td>Mitel MiCollab</td><td>CVE-2026-133311</td></tr>
+            <tr><td>Dec 14</td><td>TYPO3 CMS</td><td>CVE-2026-125160</td></tr>
+          </tbody>
+        </table>
+        <p>The deadlines for Drupal CVE-2026-136716 and GeoServer CVE-2026-129243 and CVE-2026-120705 already expired on Nov 30.<sup>[1]</sup> Deadlines apply to US federal agencies; for everyone else they are a good rhythm.</p>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV catalog (retrieved Dec 3)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Follow-ups: Cacti and USB2SHELL</h2>
+        <h3>Cacti 1.2.32: still not released</h3>
+        <p><span class="update-since">Update since Wed</span> On Dec 3, cacti.net still lists 1.2.31 of Jun 15 as the latest release; the site does not mention 1.2.32.<sup>[1]</sup> Cacti through 1.2.31 is affected, CVSS 8.8, there is no CVE; the exploit has been on GitHub since Nov 26.<sup>[2]</sup> Heise writes that 1.2.32 brings the fix; we have not seen a release. The advice from the Dec 1 and Dec 2 issues stands: the proposed patch, guest access off, never expose Cacti to the internet.</p>
+        <h3>USB2SHELL: Red Hat rates it higher than Ubuntu</h3>
+        <p><span class="update-since">Update since Tue</span> For CVE-2026-98232, the crafted USB stick with root privileges, there are now scores: "Red Hat rates the flaw as 'Important' with CVSS 8.4," Ubuntu only at 5.4, "medium." The NVD score is still missing.<sup>[3]</sup> Kernels from 6.5 are affected; fixed in 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3.<sup>[3]</sup> Anyone who cannot update right away uses USBGuard or unloads the modules <code>usb-storage</code> and <code>uas</code>.<sup>[3]</sup></p>
+        <span class="src">[1] <a href="https://www.cacti.net/">cacti.net (retrieved Dec 3)</a> · [2] <a href="https://www.heise.de/news/4HTTP2ROOT-Angriffe-auf-Luecke-in-Monitoring-Software-Cacti-11544009.html">heise.de (Dec 1)</a> · [3] <a href="https://www.heise.de/news/USB2SHELL-Manipulierter-USB-Stick-fuehrt-zu-Root-Rechten-in-Linux-11545801.html">heise.de (Dec 2, 13:10)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>NSA: post-quantum crypto now, because of AI</h2>
+        <p>On Dec 2, the NSA published a recommendation to move to post-quantum cryptography faster; CISA and the Office of the National Cyber Director followed with a joint statement.<sup>[1]</sup> Operators of national security systems are to prioritize implementing the "Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)" and inventory their quantum-vulnerable crypto dependencies.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Post-quantum cryptography:</strong> Encryption based on different computational problems than RSA or elliptic curves, so that even a future quantum computer cannot crack it. Like a new lock before the lock pick for the old one has been invented.
+        </div>
+        <p>According to The Register, the reason is not the quantum computer but AI-assisted cryptanalysis: AI companies have reported findings to the US government that affect some crypto systems. At the same time, the statement says the AI advances are not an "immediate and widespread threat."<sup>[1]</sup> Heise comments under "Crypto-calypse averted": after the rumor came "nothing," yet business as usual no longer exists.<sup>[2]</sup> The model side is covered in the ai-dev brief.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> For developers, this means: a list of where RSA and ECDSA sit in your own stack (TLS, SSH keys, JWT signatures, code signing). Whoever has the list can swap once the libraries are ready. Whoever does not has to search in an emergency.</div>
+        <span class="src">[1] <a href="https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095">theregister.com (Dec 2)</a> · [2] <a href="https://www.heise.de/meinung/Krypto-kalypse-abgewendet-aber-Business-as-usual-gibt-es-nicht-mehr-11546731.html">heise.de (Dec 2, 17:20; teaser only)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Italy: €2 million for tracking guards via app</h2>
+        <p>The Italian data protection authority fined the security company Sicuritalia, which also operates in Germany, "€2.055 million."<sup>[1]</sup> The Nav-Net app located the guards "every two minutes" from July 2017. For that, Sicuritalia would have needed an agreement with the union or an approval from the labor inspectorate under Article 4 of the Italian Workers' Statute. That came only in 2026, and employees were not adequately informed.<sup>[1]</sup> The promised deletion after 24 hours also did not run fully automatically.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> A lesson for every field-service app: retroactive approval does not heal the years before. And "we delete after 24 hours" only counts if a job really does it.</div>
+        <span class="src">[1] <a href="https://www.theregister.com/security/2026/12/02/italy-fines-security-firm-2m-for-watching-the-watchmen/5314041">theregister.com (Dec 2)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Mastodon 5.0</h2>
+        <p>Mastodon released version 5.0 on Dec 2. According to the announcement, the release makes "Mastodon easier to learn by putting key features where anyone can find them"; it is the major overhaul of editor and navigation that the project has been announcing since August.<sup>[1]</sup> For admins and client developers, there has been a separate post, "Mastodon 5.0 for Developers," since Nov 26; we have not read its content.<sup>[1]</sup></p>
+        <span class="src">[1] <a href="https://blog.joinmastodon.org/">blog.joinmastodon.org (retrieved Dec 3; teaser only)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In brief</h2>
+        <ul>
+          <li><strong>BreachForums:</strong> A rival group has published the forum's database. Have I Been Pwned found more than 711,000 unique email addresses; the passwords are stored as Argon2 hashes.<sup>[1]</sup> Good news within the bad: Argon2 slows cracking down considerably.</li>
+          <li><strong>Canada:</strong> A series of cyberattacks on the government also hit a portal for export controls.<sup>[2]</sup> We have details only from the teaser.</li>
+          <li><strong>Version numbers:</strong> Raymond Chen reminds us that Comic Chat shipped different code under the same version number because of a forgotten release step.<sup>[3]</sup> Version control does not number releases; the pipeline has to do that.</li>
+          <li><strong>Zoho:</strong> The company's own school no longer trains developers and is betting on medical technology and chips.<sup>[4]</sup> More on this belongs in the jobs brief.</li>
+          <li><strong>Distributions:</strong> code.opensuse.org shuts down on Dec 7; if you have repos there, move them this week.<sup>[5]</sup></li>
+          <li><strong>For the AI briefs:</strong> Microsoft describes an attack on an internet provider in which attackers with AI agents had PHP shells on three servers within 13 minutes. According to Microsoft, however, the traces do not prove "complete autonomy." The entry point was a flaw in a custom PHP application.<sup>[6]</sup> The whole story is covered briefly in the ai-usecases brief.</li>
+        </ul>
+        <span class="src">[1] <a href="https://www.theregister.com/cyber-crime/2026/12/02/rival-hackers-put-breachforums-on-the-wrong-side-of-a-data-dump/5313957">theregister.com (Dec 2)</a> · [2] <a href="https://www.heise.de/news/Cyberangriffe-auf-Kanadas-Regierung-Portal-fuer-Waffenexporte-betroffen-11545275.html">heise.de (Dec 2, 08:59; teaser only)</a> · [3] <a href="https://www.theregister.com/offbeat/2026/12/02/microsoft-veteran-reminds-devs-that-version-control-wont-number-their-releases/5313691">theregister.com (Dec 2)</a> · [4] <a href="https://www.theregister.com/software/2026/12/03/zoho-stops-training-developers-because-it-doesnt-think-theyll-get-jobs/5314169">theregister.com (Dec 3; teaser only)</a> · [5] <a href="https://lwn.net/Articles/1110585/">lwn.net (Nov 30)</a> · [6] <a href="https://www.theregister.com/security/2026/12/02/it-only-took-13-minutes-for-miscreants-with-ai-agents-to-compromise-an-isps-servers/5314087">theregister.com (Dec 2)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not verified</h2>
+        <ul>
+          <li>Ionos: no press release of its own found; the quote about "unauthorized access" comes from heise. Whether the control plane switchover on the evening of Dec 2 worked is not yet shown on the status page. IDM takeover and PSK theft are reader claims.</li>
+          <li>Cacti 1.2.32: no release on cacti.net (Dec 3), no CVE.</li>
+          <li>WP Rocket: NVD entry not read; Tenable only as a search excerpt.</li>
+          <li>Chrome: On Dec 2, stable updates arrived for desktop, Android, iOS and ChromeOS; we did not read the versions and fixes.</li>
+          <li>Not checked today: Java/Spring, Angular/React, Python, Caddy, Docker, Tailscale, BR tech. thehackernews.com and bleepingcomputer.com: 403.</li>
+        </ul>
+      </section>
+
+      <section class="news-item">
+        <h2>Today's list</h2>
+        <ol>
+          <li>Ionos Cloud customers: reset VPN PSKs, API tokens and panel credentials as soon as the services are back.</li>
+          <li>WordPress sites with WP Rocket: update to 3.24.2, check the two options, search for <code>wp-media-*.php</code>.</li>
+          <li>Exchange 2016/2019 at customers: put OWA behind a VPN, set a date for Exchange SE or migration.</li>
+          <li>Rejetto HFS: today, move to the fixed version (see the Dec 1 issue) or take it offline.</li>
+          <li>Kernels from 6.5 with USB access: check the fix version or unload <code>usb-storage</code>/<code>uas</code>.</li>
+          <li>Make a list of where RSA and ECDSA sit in your own stack.</li>
+        </ol>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Thursday, December third. The biggest item today comes from Germany: the hosting provider Ionos confirms unauthorized access to its Public Cloud, and several services have not been working properly since the weekend.</p>
+  <p>According to heise, the Ionos press office said its security systems detected unauthorized access. The company is saying nothing more during the investigation, including whether any customer data was taken. The VPN gateways have been disrupted since November twenty-ninth, and the control of Managed Kubernetes since the thirtieth. Readers have told heise that VPN keys were stolen, but that is not confirmed. Our take: if you use Ionos VPN, set new keys as soon as the gateways are back.</p>
+  <p>The second topic is WordPress. The cache plugin WP Rocket has a critical flaw with a CVSS score of nine point eight, and it has been under attack since November twenty-fifth. A site is only vulnerable, though, if one of two options is turned on, and both are off by default. One of them is hosting fonts locally, which German sites in particular like to enable because of GDPR. Version three point twenty-four point two fixes the flaw, but it does not remove files that attackers have already planted.</p>
+  <p>Germany's BSI counts about twenty-one thousand five hundred self-operated Exchange servers in Germany whose web interface is exposed to the internet. Sixty percent of them run Exchange twenty nineteen or older, and those versions have received no security updates since October twenty twenty-five.</p>
+  <p>On the Windows side, an update for Windows eleven triggers a false firewall alarm, though the firewall itself keeps working. More annoying is the November update for Autodesk customers: downloads through the Desktop Connector can be corrupted, and the workaround is only available through Microsoft support.</p>
+  <p>On the stories we're following: the fixed Cacti version one point two point thirty-two still has not been released. For the USB stick flaw in Linux, Red Hat now assigns eight point four, while Ubuntu gives it only five point four. And today the US deadline for Rejetto HFS runs out.</p>
+  <p>Quickly, a few more. The NSA is pushing post-quantum cryptography, and the reason is AI-assisted cryptanalysis, not quantum computers. In Italy, a security company is paying a little over two million euros for tracking its guards by app every two minutes. And Mastodon five point oh is out, with a new interface.</p>
+  <p>On Monday, code.opensuse.org shuts down, and Tuesday is Patch Tuesday. Tomorrow we'll see whether Ionos says more about the attack and whether the VPN gateways are running again. See you tomorrow.</p>
+</div>
+
+</body>
+</html>
