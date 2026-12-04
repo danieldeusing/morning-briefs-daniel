@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-04</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-software">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Ausgabe 2026-12-04</span>
+  </div>
+  <h1 class="masthead-title">Linux-Firewall: 21 Jahre alte Lücke lässt IPv6-Pakete durch</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Freitag, und die Firewall im Linux-Kernel hat ein altes Loch. Ein Fehler in Netfilter, seit Kernel 2.6.15 im Code, lässt präparierte IPv6-Fragmente an Regeln vorbei, die auf Verbindungs-Tracking setzen. Red Hat sagt „kritisch“, Canonical sagt „mittel“. Dazu kommen kritische Lücken in TeamCity und vBulletin, ein neuer KEV-Eintrag für Acronis Backup und acht Lücken in Synologys Verwaltungs-Software. Unsere Sicht: Heute trifft es die Schichten, denen man am meisten vertraut, die Host-Firewall und den Build-Server.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Linux Netfilter</strong>: CVE-2026-139281, IPv6-Fragmente umgehen Conntrack-Regeln; Red Hat 9,1, Canonical 6,9; Berichte über Angriffe gibt es in den Quellen nicht. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>TeamCity On-Prem</strong>: CVE-2026-136858, CVSS 9,1, Angreifer geben sich als Build-Agent aus; Fix in 2026.1.7, 2026.2.3, 2026.3. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>vBulletin</strong>: CVE-2026-137330, CVSS 9,3, Code ohne Login; PoC öffentlich, Patch seit 19.11. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>KEV</strong>: Acronis Backup CVE-2026-87887 neu seit 03.12., Frist 17.12.; Vendor-Advisory nicht gefunden. <span class="chip">USA</span></li>
+      <li><span class="chip">Sec</span> <strong>Synology CMS</strong>: acht Lücken, fünf kritisch (bis CVSS 9,9); Updates sind da. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>WP Rocket</strong>: Quellen nennen verschiedene Versionsbereiche; sicher ist nur 3.24.2. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Cacti</strong>: Advisory nennt 1.2.32 als Fix, auf GitHub ist weiter 1.2.31 „Latest“. <span class="chip">Global</span></li>
+      <li><span class="chip">Infra</span> <strong>Supermarkt-Kühlung</strong>: Dobrindt spricht von „Schattenfront“; in Frankreich alte Danfoss-Steuerungen angegriffen. <span class="chip">DE</span> <span class="chip">EU</span></li>
+      <li><span class="chip good">Regulierung</span> <strong>UK</strong>: Behörden und kritische Infrastruktur sollen künftig kein Lösegeld mehr zahlen dürfen (angekündigt). <span class="chip">Global</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Fristen-Horizont</div>
+      <div class="timeline-sub">Fr 04.12 bis Do 17.12 — KEV-Fristen laut CISA-Katalog 2026.12.03 (abgerufen 04.12.)</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Fr 04.12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Heute</span><span>Linux-Distributionen bereiten Kernel-Updates für CVE-2026-139281 vor</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Mi 09.12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV-Frist: Mitel MiCollab CVE-2026-133311</span><span>KEV-Frist: Danfoss AK-SM 800A CVE-2025-41450</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Mo 14.12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV-Frist: TYPO3 CMS CVE-2026-125160</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Do 17.12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV-Frist: Acronis Backup CVE-2026-87887</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Linux: IPv6-Fragmente schlüpfen an der Firewall vorbei</h2>
+        <p>Im Linux-Kernel steckt CVE-2026-139281, ein Fehler im Connection Tracking von Netfilter. Präparierte IPv6-Fragmente mit langen Extension-Headern bringen beim Zusammensetzen eine Offset-Rechnung zum Überlauf; Red Hat beschreibt das als „causing an internal byte offset calculation to overflow and truncate“.<sup>[1]</sup><sup>[2]</sup> Danach ordnet Conntrack das Paket falsch ein, und es passiert Regeln, die auf diese Daten setzen. Das Beispiel bei BleepingComputer: Ein Paket erscheint im Log als UDP-Port 53 (DNS), landet aber auf UDP-Port 9999.<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Connection Tracking (Conntrack):</strong> Der Teil der Linux-Firewall, der sich jede laufende Verbindung merkt. Regeln wie „lass Antworten auf erlaubte Verbindungen rein“ hängen daran. Wie ein Türsteher mit Gästeliste: Wer auf der Liste steht, kommt ohne Kontrolle durch.
+        </div>
+        <div class="eli5">
+          <strong class="eli5-term">IPv6-Fragment:</strong> Ein großes Paket, das unterwegs in Stücke geteilt und beim Empfänger wieder zusammengesetzt wird. Wie eine Lieferung in mehreren Kartons: Liest der Türsteher das Etikett falsch ab, landet der Inhalt in einem Raum, für den er nie Zutritt bekommen hätte.
+        </div>
+        <p>Der Fehler kam mit Kernel 2.6.15 in den Code, also vor knapp 21 Jahren. Gefunden hat ihn laut BleepingComputer Jérémy Jean vom Krypto-Labor der französischen Behörde ANSSI.<sup>[2]</sup> Behoben ist er upstream in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 und 7.4-rc1.<sup>[2]</sup> Angriffe sind nicht bekannt; die Distributionen prüfen die Lücke laut BleepingComputer noch oder bereiten Updates vor: „Linux distributions are still evaluating the vulnerability or preparing security updates.“<sup>[2]</sup></p>
+        <p>Die Bewertung geht weit auseinander. Red Hat stuft mit CVSS 9,1 als kritisch ein, weil ein Angreifer aus dem Netz ohne Login handeln kann: „rated as Critical because an unauthenticated remote attacker“.<sup>[1]</sup> Canonical vergibt 6,9, „medium“, und sieht keinen Einfluss auf die Vertraulichkeit und nur einen begrenzten auf die Integrität.<sup>[2]</sup> Einen NVD-Wert gibt es noch nicht.<sup>[1]</sup></p>
+        <div class="callout warn"><span class="callout-label">Achtung</span> Bis das Kernel-Update der Distribution kommt, empfiehlt Red Hat, IPv6 auf Systemen abzuschalten, die es nicht brauchen (Red Hat Solution 8709).<sup>[1]</sup></div>
+        <div class="callout info"><span class="callout-label">Unsere Sicht</span> Beide Werte haben ihren Punkt. Die Lücke liest keine Daten; sie öffnet eine Tür, und was dahinter läuft, bestimmt den Schaden. Wichtig ist sie dort, wo die Host-Firewall die einzige Schicht ist: ein VPS mit öffentlicher IPv6-Adresse und Diensten, die nur „intern“ lauschen, weil eine nftables-Regel sie abschirmt. Wer davor eine Cloud-Firewall oder Security Group hat, die nur erlaubte Ports durchlässt, hat Luft. Also: prüfen, welche Server IPv6 von außen annehmen, und das Kernel-Update in den normalen Zyklus nehmen, nicht in die Nacht.</div>
+        <span class="src">[1] <a href="https://access.redhat.com/security/cve/CVE-2026-139281">access.redhat.com (abgerufen 04.12.)</a> · [2] <a href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/">bleepingcomputer.com (03.12.)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>TeamCity: Angreifer spielen Build-Agent</h2>
+        <p>In JetBrains TeamCity On-Premises steckt CVE-2026-136858, CVSS 9,1, kritisch. heise fasst es so: „Angreifer aus dem Netz können Build-Bots imitieren.“<sup>[1]</sup> Wer das schafft, bekommt Build-Aufträge zugeteilt, kann laut heise Secrets abgreifen und Builds manipulieren. Gemeldet hat die Lücke Jiawei Guo am 24.11.; behoben ist sie in 2026.1.7, 2026.2.3 und 2026.3. Angriffe sind nicht bekannt.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Build-Agent:</strong> Ein Rechner, der im Auftrag des TeamCity-Servers Code baut, testet und paketiert. Dafür bekommt er Zugangsdaten zu Repos, Registries und oft zur Produktion. Wie ein Koch, der die Bestellzettel der Küche abarbeitet: Wer sich als Koch ausgibt, bekommt die Zettel und die Schlüssel zum Kühlraum.
+        </div>
+        <p>Eine Einschränkung: Die Zahlen haben wir nur aus heise. Den JetBrains-Blog konnten wir nicht laden (403), die Seite mit den behobenen Fehlern lädt nur per JavaScript. Ein Vendor-Advisory haben wir also nicht gesehen.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Unsere Sicht</span> Ein CI-Server ist der Generalschlüssel einer Firma: Er kann deployen, signieren und publizieren. Eine Lücke, mit der man sich als Agent ausgibt, ist darum ein Lieferketten-Problem, kein Randthema. Wer TeamCity selbst betreibt: Version prüfen, aktualisieren, und den Server nicht offen ins Internet stellen. Agents brauchen den Server, das Internet braucht ihn nicht.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/JetBrains-TeamCity-Angreifer-koennen-durch-Luecke-Builds-manipulieren-11547802.html">heise.de (03.12., 13:52 Uhr; einzige Quelle)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>vBulletin2Shell: Code ohne Login</h2>
+        <p>Die Forums-Software vBulletin hat mit CVE-2026-137330 eine Lücke, über die Angreifer ohne Anmeldung Befehle ausführen können, CVSS 9,3.<sup>[1]</sup> Der Forscher (Duarte Santos) nennt sie „vBulletin2Shell“. Ein Proof of Concept ist öffentlich. Patch Level 1 für die Versionen 6.2.2, 6.2.3 und 6.2.4 gibt es seit 19.11.<sup>[1]</sup> Angriffe sind laut BleepingComputer nicht bekannt: „As of writing, no active in-the-wild exploitation of this issue has been reported.“<sup>[1]</sup></p>
+        <p>Wer nicht sofort patchen kann, blockt per WAF POST-Anfragen an <code>/ajax/render/contententry_editor</code>.<sup>[1]</sup> Nicht verwechseln: Die vBulletin-Lücke CVE-2026-61511 vom Juli ist eine andere, ältere.</p>
+        <div class="callout info"><span class="callout-label">Unsere Sicht</span> Öffentlicher PoC, keine Anmeldung, Foren-Software, die oft jahrelang ohne Pflege läuft: Das ist die Kombination, die in den nächsten Wochen im KEV-Katalog landet. Der Patch ist zwei Wochen alt. Wer ein vBulletin-Forum betreut, spielt PL1 ein und schaut in die Logs ab 19.11.</div>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/">bleepingcomputer.com (03.12.)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: Acronis Backup neu, ohne Advisory</h2>
+        <p>CISA hat am 03.12. einen Eintrag ergänzt: Acronis Backup, CVE-2026-87887, „Incorrect Authorization Vulnerability“. Die Frist für US-Bundesbehörden ist der 17.12.; ob Ransomware-Gruppen die Lücke nutzen, steht im Katalog als „Unknown“.<sup>[1]</sup> Ein Advisory von Acronis zu dieser CVE haben wir nicht gefunden. Welche Versionen betroffen sind und welche den Fix bringt, können wir darum nicht sagen.</p>
+        <p>Die offenen Fristen im Katalog (Version 2026.12.03):<sup>[1]</sup></p>
+        <table class="mini-table">
+          <thead><tr><th>Frist</th><th>Produkt</th><th>CVE</th></tr></thead>
+          <tbody>
+            <tr><td>09.12.</td><td>Mitel MiCollab</td><td>CVE-2026-133311</td></tr>
+            <tr><td>09.12.</td><td>Danfoss AK-SM 800A</td><td>CVE-2025-41450</td></tr>
+            <tr><td>14.12.</td><td>TYPO3 CMS</td><td>CVE-2026-125160</td></tr>
+            <tr><td>17.12.</td><td>Acronis Backup</td><td>CVE-2026-87887</td></tr>
+          </tbody>
+        </table>
+        <p>Die Frist für Rejetto HFS lief am 03.12. ab. WP Rocket steht weiter nicht im Katalog.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Unsere Sicht</span> Ein Backup-Produkt mit falscher Rechteprüfung ist ein Ransomware-Werkzeug: Wer die Sicherungen löscht, bevor er verschlüsselt, hat den Hebel. Wer Acronis Backup einsetzt, fragt den Support nach der Fix-Version, statt auf das Advisory zu warten.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov KEV-Feed (Version 2026.12.03, veröffentlicht 03.12., 17:50 UTC; abgerufen 04.12.)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Synology: acht Lücken im Central Management System</h2>
+        <p>Synology hat laut heise acht Lücken im Central Management System (CMS) geschlossen, fünf davon kritisch: „Gleich acht Schwachstellen meldet Synology aktuell im Central Management System.“<sup>[1]</sup> Vier SQL-Injections (CVE-2026-18919, -19214, -19215, -19216) haben CVSS 9,9; angemeldete Angreifer können damit beliebige Dateien lesen und schreiben. CVE-2026-13660 (CVSS 9,6) erlaubt wegen fehlender Rechteprüfung Schreibzugriffe auf Dateien. CVE-2026-19690, nur „hoch“, geht ohne Login und liest beliebige Dateien.<sup>[1]</sup></p>
+        <p>Die Fix-Versionen des CMS: 3.2.1-1259 für DSM 7.4, 7.3 und 7.2; 3.1.2-1025 für DSM 7.1; 2.1.5-0744 für DSM 6.2. Im Secure SignIn Service behebt 1.1.7-0455 drei weitere Lücken, die schwerste mit CVSS 8,5.<sup>[1]</sup> Angriffe auf die neuen Lücken meldet heise nicht.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Unsere Sicht</span> CMS verwaltet viele NAS von einer Stelle aus. Eine Datei-Schreib-Lücke dort trifft also nicht ein Gerät, sondern alle. Wer CMS bei Kunden betreibt, aktualisiert es vor den einzelnen NAS.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Synology-stopft-Luecken-in-Central-Management-System-und-Secure-SignIn-11547178.html">heise.de (03.12., 09:38 Uhr)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Fortsetzungen: WP Rocket und Cacti</h2>
+        <h3>WP Rocket: welche Versionen genau?</h3>
+        <p><span class="update-since">Update seit Do</span> Bei CVE-2026-125812 (CVSS 9,8) widersprechen sich die Quellen beim Bereich. Patchstack nennt alle Versionen „&lt; 3.24.2 (with LazyLoad for CSS background images or Host Fonts Locally enabled)“; heise schreibt 3.15 bis 3.24.1.<sup>[1]</sup><sup>[2]</sup> Ein Advisory des Herstellers haben wir nicht gesehen. Patchstack sah den ersten Angriff am 25.11. um 15:27 UTC.<sup>[1]</sup> Unser Rat: Jede Version unter 3.24.2 als betroffen behandeln; das kostet nichts, und der Fix ist derselbe.</p>
+        <h3>Cacti 1.2.32: im Advisory, nicht im Release</h3>
+        <p><span class="update-since">Update seit Do</span> Das GitHub-Advisory GHSA-5x85-g4vc-gq53 vom 29.11. nennt „Cacti 1.2.31 and earlier (&lt;= 1.2.31)“ als betroffen und 1.2.32 als Fix, CVSS 8,8.<sup>[3]</sup> Auf der Release-Seite von Cacti ist beim Abruf am 04.12. weiter 1.2.31 vom 15.06. als „Latest“ markiert.<sup>[4]</sup> Die Lücke wird laut heise und watchTowr angegriffen.<sup>[5]</sup> Der Rat aus den vorigen Ausgaben bleibt: Cacti nicht offen ins Internet, Gast-Zugang aus.</p>
+        <span class="src">[1] <a href="https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/">patchstack.com (27.11., abgerufen 04.12.)</a> · [2] <a href="https://www.heise.de/news/Kritische-Codeschmuggel-Luecke-in-WordPress-Plugin-WP-Rocket-wird-attackiert-11545323.html">heise.de (02.12.)</a> · [3] <a href="https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53">github.com/Cacti (29.11.)</a> · [4] <a href="https://github.com/Cacti/cacti/releases">github.com/Cacti/releases (abgerufen 04.12.)</a> · [5] <a href="https://www.heise.de/news/4HTTP2ROOT-Angriffe-auf-Luecke-in-Monitoring-Software-Cacti-11544009.html">heise.de (01.12.)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Kühltruhen als Angriffsziel</h2>
+        <p>In mehreren europäischen Ländern, auch in Deutschland, haben Angreifer in den letzten Wochen per Fernzugriff die Temperatur von Kühl- und Gefriertruhen in Supermärkten erhöht; die Ware verdarb.<sup>[1]</sup> In Frankreich nutzten sie laut heise Lücken in älteren, vernetzten Steuergeräten von Danfoss. Frankreich macht die iranischen Revolutionsgarden verantwortlich, Iran bestreitet das. Innenminister Dobrindt sagte der Rheinischen Post: „Wir sind nicht im Krieg, aber die Schattenfront führt mitten durch Deutschland und Europa“.<sup>[1]</sup></p>
+        <p>Dazu passt der KEV-Katalog: Am 25.11. kamen drei Lücken in der Danfoss-Steuerung AK-SM 800A dazu, die Frist für CVE-2025-41450 ist der 09.12.<sup>[2]</sup> Ob es dieselben Lücken sind wie in Frankreich, schreibt heise nicht.</p>
+        <div class="callout info"><span class="callout-label">Unsere Sicht</span> Operational Technology mit Web-Oberfläche im Internet ist kein Exot mehr, sondern ein Ziel. Wer Kunden mit Kühl-, Heiz- oder Gebäudetechnik hat: Steht die Steuerung direkt im Netz? Dann gehört sie hinter ein VPN.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Dobrindt-Staatliche-Akteure-hinter-Angriffen-auf-Supermaerkte-moeglich-11547067.html">heise.de (03.12., 07:01 Uhr)</a> · [2] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov KEV-Feed (abgerufen 04.12.)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Kurz notiert</h2>
+        <div class="eli5">
+          <strong class="eli5-term">Device-Code-Login:</strong> Ein Anmelde-Weg für Geräte ohne Tastatur. Das Gerät zeigt einen Code, man gibt ihn auf dem Handy ein und bestätigt. Wie beim Smart-TV: Wer den Code eintippt, meldet das Gerät des anderen an, und beim Phishing ist das Gerät das des Angreifers.
+        </div>
+        <ul>
+          <li><strong>Entra-Phishing:</strong> Eine laufende Device-Code-Kampagne hat laut BleepingComputer mehr als 400 fremde Windows-Geräte in 305 Entra-Tenants registriert.<sup>[1]</sup> Wer Microsoft-Tenants betreut: Device-Code-Flow per Conditional Access sperren, wo ihn niemand braucht.</li>
+          <li><strong>UK:</strong> Behörden und Betreiber kritischer Infrastruktur sollen kein Lösegeld mehr an Ransomware-Gruppen zahlen dürfen.<sup>[2]</sup> Wir kennen nur die Kurzfassung.</li>
+          <li><strong>Hafen Rotterdam:</strong> Die Hafenbehörde meldet nach einem Cyberangriff Zugriff auf persönliche Daten von Mitarbeitern.<sup>[3]</sup></li>
+          <li><strong>App Store:</strong> Apple hat 19 gefälschte Apps entfernt, die sich als Meta Ads Manager ausgaben und Facebook-Konten stahlen.<sup>[4]</sup></li>
+          <li><strong>Android 17 QPR2:</strong> Google baut Schutzfunktionen für Pixel und weitere Geräte aus.<sup>[5]</sup> Details haben wir nicht gelesen.</li>
+          <li><strong>AWS Continuum:</strong> Der Dienst prüft jetzt auch Softwarepakete der Lieferkette und eigenen Code.<sup>[6]</sup> Nur Anreißer gelesen; die KI-Agenten-Seite gehört in den ai-dev-Brief.</li>
+          <li><strong>Für die KI-Briefs:</strong> Drei Zero-Click-Angriffe namens „ReLeak“ auf Microsoft 365 Copilot und die Angriffe auf DoorDash und die American Bar Association, die beide als KI-gestützt beschrieben werden.<sup>[7]</sup> Die Einordnung steht in ai-usecases.</li>
+        </ul>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/">bleepingcomputer.com (03.12.; nur Anreißer)</a> · [2] <a href="https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/">bleepingcomputer.com (03.12.; nur Anreißer)</a> · [3] <a href="https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/">bleepingcomputer.com (03.12.; nur Anreißer)</a> · [4] <a href="https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/">bleepingcomputer.com (03.12.; nur Anreißer)</a> · [5] <a href="https://www.heise.de/news/Android-17-QPR2-Google-baut-Sicherheitsfunktionen-aus-11547868.html">heise.de (03.12., 14:05 Uhr; nur Anreißer)</a> · [6] <a href="https://www.heise.de/news/AWS-Continuum-prueft-Softwarepakete-und-erfasst-KI-Agenten-11548121.html">heise.de (03.12., 15:47 Uhr; nur Anreißer)</a> · [7] <a href="https://www.bleepingcomputer.com/news/security/">bleepingcomputer.com Security (abgerufen 04.12.)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Nicht geprüft</h2>
+        <ul>
+          <li>TeamCity: kein JetBrains-Advisory gelesen (Blog 403, Fehler-Liste nur per JavaScript); alle Zahlen aus heise.</li>
+          <li>Acronis CVE-2026-87887: kein Hersteller-Advisory gefunden; Versionen und Fix unbekannt.</li>
+          <li>Linux CVE-2026-139281: kein NVD-Wert; welche Distributionen schon Updates ausliefern, haben wir nicht einzeln geprüft.</li>
+          <li>WP Rocket: kein Hersteller-Advisory; Versionsbereich laut Patchstack und heise verschieden.</li>
+          <li>Heute ohne Daten: Chrome-Versionen, Java/Spring, Angular/React, Caddy, Docker, Tailscale, PostgreSQL, BR-Tech. thehackernews.com: 403.</li>
+        </ul>
+      </section>
+
+      <section class="news-item">
+        <h2>Die Liste für heute</h2>
+        <ol>
+          <li>Server mit öffentlicher IPv6-Adresse auflisten; Kernel-Update für CVE-2026-139281 einplanen, IPv6 aus, wo es niemand braucht.</li>
+          <li>TeamCity On-Prem: auf 2026.1.7, 2026.2.3 oder 2026.3.</li>
+          <li>vBulletin 6.2.x: Patch Level 1 einspielen oder POST auf <code>/ajax/render/contententry_editor</code> blocken.</li>
+          <li>Synology CMS bei Kunden aktualisieren, vor den einzelnen NAS.</li>
+          <li>WP Rocket: alles unter 3.24.2 aktualisieren.</li>
+          <li>Acronis Backup: beim Support nach dem Fix für CVE-2026-87887 fragen.</li>
+        </ol>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>Es ist Freitag, der vierte Dezember. Das Hauptthema heute ist eine alte Lücke in der Firewall des Linux-Kernels. Sie steckt seit knapp einundzwanzig Jahren im Code.</p>
+  <p>Der Fehler sitzt im Connection Tracking von Netfilter, also in dem Teil, der sich jede Verbindung merkt. Präparierte IPv6-Fragmente bringen beim Zusammensetzen eine Rechnung zum Überlauf. Danach ordnet die Firewall das Paket falsch ein und lässt es durch. Red Hat vergibt neun Komma eins Punkte, Canonical nur sechs Komma neun. Angriffe sind nicht bekannt, und die Distributionen bereiten Updates vor. Bis dahin rät Red Hat, IPv6 abzuschalten, wo es niemand braucht.</p>
+  <p>Zweites Thema ist der Build-Server TeamCity von JetBrains. Laut heise können sich Angreifer aus dem Netz als Build-Agent ausgeben, an Secrets kommen und Builds manipulieren. Die Lücke hat neun Komma eins Punkte, die Updates sind da. Die Zahlen kennen wir nur aus heise, ein Advisory von JetBrains konnten wir nicht laden.</p>
+  <p>Die Forums-Software vBulletin hat eine Lücke, über die man ohne Login Befehle ausführt, mit neun Komma drei Punkten. Ein Beispiel-Exploit ist öffentlich, der Patch ist seit dem neunzehnten November da. Angriffe meldet BleepingComputer noch nicht.</p>
+  <p>Im Katalog der US-Behörde CISA ist Acronis Backup neu, mit einer Frist bis zum siebzehnten Dezember. Ein Advisory von Acronis haben wir nicht gefunden. Synology schließt acht Lücken in seiner zentralen NAS-Verwaltung, fünf davon kritisch.</p>
+  <p>Bei den bekannten Geschichten: Für WP Rocket nennen Patchstack und heise verschiedene Versionsbereiche. Unser Rat ist einfach: Alles unter drei Punkt vierundzwanzig Punkt zwei aktualisieren. Und für Cacti nennt das Advisory die Version eins Punkt zwei Punkt zweiunddreißig als Fix, erschienen ist sie auf GitHub aber noch nicht.</p>
+  <p>Außerdem: In mehreren Ländern Europas haben Angreifer Kühltruhen in Supermärkten warm laufen lassen. In Frankreich trafen sie ältere Steuergeräte von Danfoss. Innenminister Dobrindt spricht von einer Schattenfront durch Deutschland und Europa. Und Großbritannien will Behörden verbieten, Lösegeld an Ransomware-Gruppen zu zahlen.</p>
+  <p>Nächste Woche laufen US-Fristen für Mitel und Danfoss ab. Morgen schauen wir, welche Distributionen das Kernel-Update für die Firewall-Lücke ausliefern. Bis morgen.</p>
+</div>
+
+</body>
+</html>
