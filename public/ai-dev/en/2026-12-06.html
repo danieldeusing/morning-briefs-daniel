@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — AI &amp; Coding · 2026-12-06</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-ai-dev">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>AI &amp; Coding</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-06</span>
+  </div>
+
+  <h1 class="masthead-title">Quiet Sunday: Claude Agents Now Available as Terraform Code</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Quiet today. There has been no new Claude Code version since Friday evening, and Codex is shipping only alphas with no notes. So I'm catching up on a Thursday item that got lost in the release flood: Anthropic has released a Terraform provider in beta. It lets you describe Managed Agents as code and review changes in a pull request. Plus the Claude Code week in one table.</p>
+    <ul>
+      <li><span class="chip good">Claude</span> <strong>Terraform provider (beta, Dec 3)</strong>: agents, environments and workspaces as code, source <code>anthropics/anthropic</code>. Deletion protection is on by default.</li>
+      <li><span class="chip">Claude</span> <strong>Beta really means beta here</strong>: resource types and arguments can change. Commit the lock file.</li>
+      <li><span class="chip">Claude</span> <strong>Claude Code</strong>: four versions from Dec 1 to Dec 4, a pause since. Current stays 2.1.337.</li>
+      <li><span class="chip">MCP</span> <strong><code>claude mcp add --web</code></strong> (2.1.335): adds a remote MCP server as a claude.ai connector, on paid plans.</li>
+      <li><span class="chip">OpenAI</span> <strong>Codex CLI</strong>: on Dec 6, alphas 0.176.0-alpha.22 through .24, without notes. Stable stays 0.174.0 from Dec 4.</li>
+      <li><span class="chip">Bench</span> <strong>Arena coding leaderboard</strong>: as of Nov 22, so 14 days old. The top eight are within 20 points.</li>
+      <li><span class="chip">Local</span> <strong>Qwen4-35B-A3B</strong> stays #1 in Hugging Face trending. No new local coding model.</li>
+      <li><span class="chip">Tool</span> <strong>Mandatory round</strong>: Cursor, Anthropic and OpenAI newsrooms without coding news.</li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Event Horizon</div>
+      <div class="timeline-sub">The week since Tuesday</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col">
+        <div class="tl-date">Tue 12/01</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Claude Code 2.1.334</span>
+          <span>Amazon Ergo (open weights)</span>
+          <span>Managed Agents on Bedrock: beta</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed 12/02</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Managed Agents on Bedrock: public preview</span>
+        </div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Thu 12/03</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Terraform provider for Claude (beta)</span>
+          <span>Claude Code 2.1.335 and 2.1.336</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Fri 12/04</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Claude Code 2.1.337</span>
+          <span>Codex CLI 0.174.0</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sat 12/05</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Quiet for coding</span>
+        </div>
+      </div>
+      <div class="tl-col today">
+        <div class="tl-date">Sun 12/06</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Today</span>
+          <span>Codex CLI 0.176.0-alpha.22 through .24</span>
+          <span>Qwen4-35B-A3B still #1 in HF trending</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Terraform Provider: Agents as Code <span class="h2-refs">[1][2]</span></h2>
+        <p>On Dec 3, Anthropic's Terraform provider came out as a beta. The release notes say: "manage Claude Platform resources as code".<sup>[2]</sup> It manages organization resources such as workspaces, service accounts and workload identity federation issuers, plus Managed Agents resources.<sup>[2]</sup> Two Claude Code versions shipped the same day, which is why the announcement got buried.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Terraform provider:</strong> Terraform is a blueprint in text form: you write down what should exist, and Terraform brings the real state in line. A provider is the adapter for a vendor. Like a power-outlet adapter: Terraform stays the same, only the plug now fits Anthropic's console.
+        </div>
+        <div class="eli5">
+          <strong class="eli5-term">Managed Agents:</strong> Anthropic runs the agent for you in a cloud container. You supply the model, system prompt and tools; Anthropic supplies the runtime.
+        </div>
+        <p><strong>What the docs example contains.</strong><sup>[1]</sup></p>
+        <ul>
+          <li><strong>Two resources:</strong> <code>anthropic_beta_environment</code> describes the container with restricted network. <code>anthropic_beta_agent</code> bundles model, prompt and tools.</li>
+          <li><strong>Versions:</strong> According to the docs, every change to the agent publishes a new server-side version. The <code>version</code> attribute can be used to pin it.</li>
+          <li><strong>Org binding:</strong> The provider block takes an <code>organization_id</code>. Every plan checks that the credentials belong to that organization, and aborts otherwise.</li>
+          <li><strong>Deletion protection:</strong> on by default. <code>terraform destroy</code> fails until you set <code>deletion_protection = false</code>. A destroy archives the agent instead of deleting it.</li>
+          <li><strong>Requirements:</strong> Terraform 1.11 or newer, the <code>ant</code> CLI, and access to Managed Agents for agent resources.</li>
+        </ul>
+        <div class="callout warn"><span class="callout-label">Heads up</span> The docs warn: "<code>anthropics/anthropic</code> is the only official source address for this provider." A provider from another address runs with your Anthropic credentials and could read them. Also: if <code>ANTHROPIC_API_KEY</code> or <code>ANTHROPIC_AUTH_TOKEN</code> is set in the shell, that variable overrides the login from <code>ant auth login</code>.<sup>[1]</sup></div>
+        <p>"Beta" is meant seriously here: "Resource types and their arguments can change during the beta."<sup>[1]</sup> The <code>beta_</code> in the resource name suggests the names will change later. The docs advise committing the lock file so you decide when a new provider version arrives.</p>
+        <p><span class="chip good">Try it</span> Why try it: if you already use Managed Agents, set up the quickstart example from the repo in an empty folder. After that, a second <code>terraform plan</code> must report "No changes". Otherwise, per the docs, it's a bug you should report in the repo.</p>
+        <p>My take: for teams this matters more than most of the week's Claude Code versions. Until now an agent has been configuration in a console: who changed the prompt, who opened the network? With Terraform that shows up in the diff, and a colleague sees it before the apply. At the same time it's a lock-in step: the resources describe Anthropic's Managed Agents, not a neutral agent. Nothing changes for local Claude Code settings. Since Dec 2, Managed Agents are also available on Amazon Bedrock as a public preview.<sup>[2]</sup> Whether the provider works there, the docs don't say.</p>
+        <span class="src">[1] <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform">platform.claude.com/docs — Terraform provider</a> — undated, retrieved 12/06/2026 · [2] <a href="https://releasebot.io/updates/anthropic">releasebot.io/updates/anthropic</a> — entries from 12/02 and 12/03/2026, retrieved 12/06/2026 · Repo: <a href="https://github.com/anthropics/terraform-provider-anthropic">github.com/anthropics/terraform-provider-anthropic</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Claude Code: The Week in One Table <span class="h2-refs">[1]</span></h2>
+        <p>Four versions arrived from Tuesday to Friday. Since 2.1.337 on Friday at 19:25 there has been a pause; no new version came out on Dec 6. The times come from the GitHub page, which doesn't state a time zone.</p>
+        <table>
+          <thead><tr><th>Version</th><th>Date</th><th>Highlights</th></tr></thead>
+          <tbody>
+            <tr><td>2.1.334</td><td>Tue 12/01 22:12</td><td>Search box in <code>/model</code> when the list has more than 25 models.</td></tr>
+            <tr><td>2.1.335</td><td>Thu 12/03 00:17</td><td><code>claude mcp add --web</code> adds a remote MCP server as a claude.ai connector, on paid plans. Tab completion for <code>/model</code>, <code>/effort</code>, <code>/mcp</code> and more.</td></tr>
+            <tr><td>2.1.336</td><td>Thu 12/03 20:16</td><td>Setting <code>allowedAdminConsoleOrgUUIDs</code> for Enterprise. Fixed: a freeze when an edit changed thousands of lines.</td></tr>
+            <tr><td>2.1.337</td><td>Fri 12/04 19:25</td><td><code>/plugin install</code> with a Git address. "Run in background" for running skills. <code>claude -p</code> exits with 1 when Auto Mode could not review an action.</td></tr>
+          </tbody>
+        </table>
+        <div class="eli5">
+          <strong class="eli5-term">MCP server:</strong> A plug through which an agent uses an outside tool, such as a ticket system or a database. "Remote" means the server runs on the network, not on your machine.
+        </div>
+        <p>For scripts only one line counts: the exit-1 change in 2.1.337, details in the Dec 5 brief. If you have nightly runs with <code>claude -p</code> and updated over the weekend, check the logs on Monday.</p>
+        <p>My take: <code>claude mcp add --web</code> is the underrated piece of the week. A remote MCP server you add in the terminal then also shows up in claude.ai as a connector. That way you maintain one server in one place instead of two.</p>
+        <span class="src">[1] <a href="https://github.com/anthropics/claude-code/releases">github.com/anthropics/claude-code/releases</a> — v2.1.334 to v2.1.337, page shows no year and no time zone, retrieved 12/06/2026</span>
+      </section>
+
+      <section class="news-item">
+        <h2>Codex CLI: Three Alphas, Zero Notes <span class="h2-refs">[1]</span></h2>
+        <p>On Dec 6, 0.176.0-alpha.22, .23 and .24 appeared. The note reads only "Release 0.176.0-alpha.24" and so on. Stable remains 0.174.0 from Dec 4 with <code>codex --cloud</code>. Many alphas on a Sunday show work on 0.176, but not what's in it. I'm waiting for the stable version.</p>
+        <span class="src">[1] <a href="https://github.com/openai/codex/releases">github.com/openai/codex/releases</a> — page shows date without year, retrieved 12/06/2026</span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Benchmark Note: An Old, Tight Leaderboard <span class="h2-refs">[1]</span></h2>
+        <p>The Arena text coding leaderboard carries the note "Last updated: Nov 22, 2026". So it is 14 days old, and newer models may be missing. In front is Gemini 4 Carbon (High) with 1,567 points; in 8th place is Claude Opus 4.6 (High) with 1,547.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Arena points:</strong> People compare two anonymous answers and pick the better one. From many such duels comes a rating like in chess.
+        </div>
+        <p>My calculation with the usual Elo formula: a 20-point gap means 1st place beats 8th in roughly 53 out of 100 duels. So the order of the top eight says little. It's hardly useful for choosing your coding model. We did not check SWE-bench Verified, LiveCodeBench and Aider today.</p>
+        <span class="src">[1] <a href="https://arena.ai/leaderboard/text/coding">arena.ai/leaderboard/text/coding</a> — as of 11/22/2026, retrieved 12/06/2026</span>
+      </section>
+
+      <section class="news-item">
+        <h2>Mandatory Round: Quiet in the Shadows</h2>
+        <ul>
+          <li><strong>Cursor</strong> — last entry still from Nov 6, voice chat with agents (as of Dec 5).<sup>[1]</sup></li>
+          <li><strong>Devin (Cognition)</strong> — Latent Space headlined on Dec 3 "Bots drive Cognition to $78B". We did not read the article.<sup>[2]</sup></li>
+          <li><strong>Anthropic, OpenAI</strong> — no coding news. The joint statement on cryptography from Dec 5 is in the Software brief.<sup>[3][4]</sup></li>
+          <li><strong>Simon Willison</strong> — no post on coding models. New is "Datasette Agent", an AI assistant for data in SQLite.<sup>[5]</sup></li>
+          <li><strong>Local</strong> — Qwen4-35B-A3B stays #1 in Hugging Face trending, the Unsloth GGUF version is at #3. Details in the Dec 5 brief.<sup>[6]</sup></li>
+          <li><strong>Google, Aider, Cline, Continue, OpenHands, GitHub Copilot, JetBrains AI, Bolt, Plandex</strong> — not checked today.</li>
+        </ul>
+        <span class="src">[1] <a href="https://cursor.com/changelog">cursor.com/changelog</a> — retrieved 12/05/2026 · [2] <a href="https://latent.space/news/">latent.space/news</a> · [3] <a href="https://www.anthropic.com/news">anthropic.com/news</a> · [4] <a href="https://openai.com/news/">openai.com/news</a> · [5] <a href="https://simonwillison.net/">simonwillison.net</a> · [6] <a href="https://huggingface.co/models?sort=trending">huggingface.co/models?sort=trending</a> · [2]–[6] retrieved 12/06/2026</span>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Sunday, December sixth. A quiet day: there's no new version of Claude Code, and Codex is shipping only preview builds with no notes. So we're catching up on a Thursday item that got lost in the flood of updates.</p>
+  <p>Anthropic has released a Terraform provider in beta. It lets you describe Managed Agents, meaning agents that Anthropic runs for you in the cloud, as code. Model, prompt, tools and network rules then live in one file, and every change goes through a pull request before it goes live. Deletion protection is on by default, and every change to the agent creates a new version you can pin.</p>
+  <p>Two warnings from the documentation. First, only the address anthropics slash anthropic is official, because a third-party provider could read your credentials. Second, resources and arguments can still change during the beta, so you should commit the lock file. My take: for teams this matters more than most of the week's Claude Code versions, even though it deepens the tie to Anthropic.</p>
+  <p>Claude Code had four versions from Tuesday to Friday, and has paused since. The underrated piece is a new command that adds a remote MCP server from the terminal and also makes it a connector in claude.ai. For scripts, one thing still applies: since version two point one point three thirty-seven, unattended runs exit with an error when Auto Mode couldn't review an action. If you updated over the weekend, check the logs on Monday.</p>
+  <p>Codex put out three alpha versions today with no description; stable stays the version from December fourth. The Arena coding leaderboard is fourteen days old, and the top eight models are only twenty points apart. By my math, first place beats eighth place in only about fifty-three out of a hundred duels. So the order says little.</p>
+  <p>Otherwise it's quiet. Cursor has had no new entry since November sixth, and Qwen four remains the most-watched open model on Hugging Face.</p>
+  <p>Tomorrow we'll see whether the stable Codex version zero point one seven six arrives and whether Claude Code ends its pause.</p>
+</div>
+
+</body>
+</html>

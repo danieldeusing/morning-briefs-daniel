@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-06</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-software">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Edição 06/12/2026</span>
+  </div>
+  <h1 class="masthead-title">Alerta de criptografia: Ed25519 e X25519 também entram na mira</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Domingo, e a história da criptografia ganha uma reviravolta que nos atinge diretamente. A Mozilla fala de um avanço na criptoanálise “clássica”, ou seja, não de computadores quânticos. O criptógrafo Filippo Valsorda lê o guia da NSA como se também X25519 e Ed25519 pudessem ser afetados, os algoritmos por trás do WireGuard e da maioria das chaves SSH. A NSA não confirma isso. Além disso: phishing de código de dispositivo em centenas de contas Microsoft 365, dois prazos do KEV vencem na segunda-feira, e o governo federal alemão substitui o Confluence pelo BlueSpice. Nossa visão: nada de rotação em pânico para RSA. Esquemas híbridos com ML-KEM protegem nos dois cenários, e já existem no Tailscale e no OpenSSH.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Fraqueza criptográfica</strong>: a Mozilla a chama de “clássica”; Valsorda inclui P-256, X25519 e Ed25519, a NSA não confirma. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Declaração conjunta</strong> de ONCD, NSA e CISA: segundo o PDF primário de 02/12, “nenhuma ameaça imediata e generalizada”. <span class="chip">EUA</span></li>
+      <li><span class="chip hot">Browser</span> <strong>Chrome</strong>: sem confiança em cadeias de CA com P-256 a partir de 15/03/2027, segundo The Register e heise; falta-nos uma publicação primária do Google. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Phishing de código de dispositivo</strong>: a Huntress conta 305 organizações e 468 dispositivos Entra de terceiros em novembro; redefinir a senha não basta. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>KEV</strong>: prazo para Azure API Management e PingIDM é seg 07/12; nenhuma entrada nova desde sexta. <span class="chip">EUA</span></li>
+      <li><span class="chip">Sec</span> <strong>TeamCity On-Prem</strong>: CVSS 9,1, build agents podem ser imitados; correção em 2026.1.7, 2026.2.3, 2026.3. <span class="chip">Global</span></li>
+      <li><span class="chip good">OSS</span> <strong>Governo federal</strong>: BlueSpice vira a plataforma de wiki, depois do OpenProject como issue tracker, no lugar de Confluence e Jira. <span class="chip">DE</span></li>
+      <li><span class="chip good">Lançamento</span> <strong>Quarkus 4.0</strong> com Java 21 e Vert.x 5; além de Next.js 16.5, Mastodon 5.0, NixOS 26.11. <span class="chip">Global</span></li>
+      <li><span class="chip">Infra</span> <strong>Linux 5.x</strong>: 5.15.227 e 5.10.276 são os últimos kernels da série. <span class="chip">Global</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Horizonte de prazos</div>
+      <div class="timeline-sub">Dom 06/12 a Qui 17/12 — prazos do KEV conforme catálogo da CISA 2026.12.04 (consultado em 06/12)</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Dom 06/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Hoje</span><span>Inventário: onde usamos Ed25519, X25519 e P-256?</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Seg 07/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Prazo KEV: Azure API Management CVE-2026-139934</span><span>Prazo KEV: PingIDM CVE-2026-80325 e CVE-2026-80326</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Ter 08/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Microsoft Patch Day (segunda terça-feira do mês)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Seg 14/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Prazo KEV: TYPO3 CMS CVE-2026-125160</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Qui 17/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Prazo KEV: Acronis Backup CVE-2026-87887</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Clássica, não quântica</h2>
+        <p><span class="update-since">Atualização desde sáb</span> A linha nova mais importante da semana vem da Mozilla. Os desenvolvedores Jackson e Schanck escrevem, segundo o The Register, que conhecem um “substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem”.<sup>[1]</sup> A palavra “classical” é o ponto: não se trata de um computador quântico que um dia vai chegar, mas de matemática nova que roda no hardware de hoje.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Criptoanálise clássica:</strong> Um ataque a um algoritmo de criptografia com computadores comuns e matemática melhor, sem computador quântico. Como um ladrão que não precisa de uma furadeira nova, só de um truque mais esperto para a mesma fechadura.
+        </div>
+        <p>O guia da NSA “Immediate Actions to Push Toward Post-Quantum” diz aos operadores que, no inventário, marquem “elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA”.<sup>[2]</sup> Segundo o CSO, Filippo Valsorda lê assim: a lista atinge, na prática, as curvas menores de 256 bits P-256, X25519 e Ed25519, que provavelmente estariam quebradas ou muito mais fracas do que se pensava. O CSO diz: “The NSA has not confirmed his reading.”<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">X25519 e Ed25519:</strong> Dois algoritmos sobre a mesma curva de 256 bits (Curve25519). O X25519 negocia chaves, por exemplo no handshake do WireGuard; o Ed25519 assina, por exemplo cada chave <code>ssh-ed25519</code>. Quando um tipo de chave está em quase toda caixa de ferramentas, uma falha nele não atinge uma ferramenta, e sim todas.
+        </div>
+        <p>Sobre a data da declaração conjunta de ONCD, NSA e CISA: o CSO a noticiou em 03/12, outros veículos citaram 02/12. O PDF primário da Casa Branca traz “December 2, 2026”.<sup>[3]</sup> Nele consta que empresas americanas relataram “discoveries that impact the security of some cryptography currently in use”; mas elas não seriam uma “immediate and widespread threat”.<sup>[3]</sup> Quais empresas e quais algoritmos, a declaração não diz. O lado de IA da história (os artigos de Anthropic sobre criptografia de reticulados de 30/11; a NSA não diz se há relação) pertence aos briefs de IA.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> A leitura de Valsorda é uma leitura, não uma constatação. Mas ela desloca a pergunta de “nossos certificados TLS” para “toda a nossa configuração”: chaves SSH, WireGuard, assinaturas Git, age. O reflexo errado agora seria migrar tudo para RSA: o RSA-2048 está nos mesmos 90 % dos certificados, e o Let's Encrypt já recomenda RSA-3072. O certo é híbrido: um algoritmo clássico mais ML-KEM. Isso se sustenta seja o ataque clássico ou quântico, e já existe no Tailscale e no OpenSSH (próxima seção).</div>
+        <span class="src">[1] <a href="https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707">theregister.com (04/12)</a> · [2] <a href="https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html">csoonline.com (03/12)</a> · [3] <a href="https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/">whitehouse.gov (declaração de 02/12; PDF lido em 06/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>O que já roda em modo híbrido, e em que se baseia o prazo do Chrome</h2>
+        <p>A situação dos projetos que tocam nossa stack:</p>
+        <table class="mini-table">
+          <thead><tr><th>Projeto</th><th>Situação</th><th>Fonte</th></tr></thead>
+          <tbody>
+            <tr><td>Tailscale</td><td>handshakes WireGuard com ML-KEM-768 a partir da 1.106; atual 1.106.4 (03/12)</td><td>Changelog<sup>[1]</sup></td></tr>
+            <tr><td>OpenSSH</td><td>login PQ híbrido por chave pública desde a 10.6 (início de 10/2026)</td><td>heise<sup>[2]</sup></td></tr>
+            <tr><td>Firefox</td><td>prefere X25519MLKEM768, fallback para P-384</td><td>The Register<sup>[3]</sup></td></tr>
+            <tr><td>Chrome</td><td>sem confiança em cadeias de CA com chaves P-256 a partir de 15/03/2027</td><td>The Register, heise<sup>[2]</sup><sup>[3]</sup></td></tr>
+            <tr><td>Let's Encrypt</td><td>não solicitar novos certificados P-256, e sim P-384 ou RSA-3072; MTCs esperados a partir de 02/2027</td><td>heise<sup>[2]</sup></td></tr>
+            <tr><td>Cloudflare</td><td>PQ em todos os componentes de chave no fim de 2026, totalmente seguro contra quânticos no fim de 2027 (antes 2029)</td><td>heise<sup>[2]</sup></td></tr>
+          </tbody>
+        </table>
+        <p>Sobre o prazo do Chrome, uma ressalva honesta: não encontramos um post do próprio Google. A data 15/03/2027 se apoia em dois veículos especializados independentes, The Register e heise, que coincidem.<sup>[2]</sup><sup>[3]</sup> A ordem de grandeza do problema vem da heise, com referência ao ctlogs.dev: cerca de 90 % dos certificados emitidos em novembro de 2026 usavam P-256 ou RSA-2048.<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">ML-KEM-768:</strong> Um algoritmo pós-quântico padronizado para troca de chaves; “768” é o nível de segurança. No modo híbrido ele roda ao lado do X25519: como duas fechaduras diferentes na mesma porta, um ladrão teria de arrombar as duas.
+        </div>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> Para uma configuração pequena, isso significa: Tailscale na 1.106 ou mais nova em todo lugar coloca a parte WireGuard em modo híbrido, sem configurar nada. No SSH, a troca de chaves é uma coisa e o login é outra; este exige OpenSSH 10.6 dos dois lados. As próprias chaves Ed25519 ainda não jogaríamos fora hoje, mas faríamos uma lista de onde estão. Se a confirmação vier, a troca leva uma hora, não uma semana.</div>
+        <span class="src">[1] <a href="https://tailscale.com/changelog">tailscale.com/changelog (consultado em 06/12)</a> · [2] <a href="https://www.heise.de/news/Nach-NSA-Warnung-Zahlreiche-Projekte-beschleunigen-PQC-Migration-erheblich-11549890.html">heise.de (04/12)</a> · [3] <a href="https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707">theregister.com (04/12)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Phishing de código de dispositivo: o atacante registra o próprio dispositivo</h2>
+        <p>A Huntress acompanhou em novembro uma onda de phishing contra o Microsoft 365: 305 organizações, 326 contas e 468 dispositivos de terceiros que os atacantes registraram no Entra ID.<sup>[1]</sup> A ferramenta é, segundo o The Register, o ROADtools; os dispositivos têm nomes no padrão “MH-” mais 16 caracteres hexadecimais.<sup>[1]</sup> A parte desagradável: trocar a senha não expulsa os atacantes. “Microsoft invalidates a PRT on a password change only when the token was obtained with the password”, e aqui o token veio pelo código de dispositivo.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Device-code flow:</strong> Um caminho de login para dispositivos sem teclado, como uma TV: o aparelho mostra um código e você o digita no celular. No phishing, o atacante envia o código, a vítima faz login de verdade, e o atacante fica com a sessão. Como um comprovante de entrega que você assina sem ver quem vai retirar a encomenda.
+        </div>
+        <div class="eli5">
+          <strong class="eli5-term">PRT (Primary Refresh Token):</strong> Um token de longa duração com o qual um dispositivo registrado obtém novos tokens de acesso. Como uma chave-mestra que continua servindo mesmo depois de você trocar o código da porta de entrada.
+        </div>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> Nos tenants de clientes, verificar duas coisas: procurar nomes “MH-” na lista de dispositivos do Entra e bloquear o device-code flow por Conditional Access onde ninguém o usa. Se algo for encontrado, redefinir a senha não basta: excluir o dispositivo e revogar as sessões.</div>
+        <span class="src">[1] <a href="https://www.theregister.com/security/2026/12/04/microsoft-365-phishers-make-themselves-at-home-in-hundreds-of-corporate-networks/5314595">theregister.com (04/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: na segunda vencem dois prazos</h2>
+        <p><span class="update-since">Atualização desde sáb</span> O catálogo da CISA continua na versão 2026.12.04; nada foi acrescentado desde sexta (consultado em 06/12).<sup>[1]</sup> Na seg 07/12 vencem os prazos para Azure API Management (CVE-2026-139934) e duas vezes PingIDM (CVE-2026-80325, CVE-2026-80326).<sup>[1]</sup></p>
+        <p>Novidade sobre o PingIDM: o securityonline.info indica para a CVE-2026-80326 CVSS 9,3, publicada em 02/12, advisory PingIDM-SECADV202607.<sup>[2]</sup> É uma fonte secundária; a exploração só é comprovada pela entrada do KEV. O número da CVE do Azure continuamos encontrando só no catálogo KEV, em nenhum outro lugar. Se ele pertence ao incidente no API Management “Classic” de novembro (planos v2 não afetados, segundo o BleepingComputer), não está comprovado.<sup>[3]</sup></p>
+        <span class="src">[1] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov feed KEV (versão 2026.12.04; consultado em 06/12)</a> · [2] <a href="https://securityonline.info/cve-watchtower/cve-2026-80326/">securityonline.info (consultado em 06/12)</a> · [3] <a href="https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/">bleepingcomputer.com (23/11)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>TeamCity: quem se passa por build agent constrói junto</h2>
+        <p>No TeamCity On-Premises há, com a CVE-2026-136858, uma falha com CVSS 9,1: atacantes podem se passar por um build agent e assim manipular builds.<sup>[1]</sup> Estão afetadas as versões anteriores a 2026.1.7, 2026.2.3 e 2026.3. Quem a reportou foi Jiawei Guo, em 24/11. heise: “Ataques ativos ainda não são conhecidos pela JetBrains.”<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> Um servidor de CI é uma peça da cadeia de suprimentos: quem constrói ali, assina junto. Nenhum ataque conhecido significa que há tempo para uma atualização organizada, não que dê para empurrá-la para janeiro.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/JetBrains-TeamCity-Angreifer-koennen-durch-Luecke-Builds-manipulieren-11547802.html">heise.de (03/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Continuações, situação de 04/12</h2>
+        <p>Sem novidade desde a edição de sábado:</p>
+        <ul>
+          <li><strong>Acronis Backup</strong> (cPanel/WHM, Plesk), CVE-2026-87887, CVSS 7,5, atacada: correção 1.9.3.1031 para cPanel, 1.8.12-659 para Plesk; para a 1.9.4 ainda não há correção. Prazo KEV 17/12.<sup>[1]</sup></li>
+          <li><strong>OpenEMR</strong>: a VulnCheck contou “more than 1,000 attacks from 12 IPs targeting 8 OpenEMR CVEs” em 23 dias; correção na 8.5.0; fora do KEV (situação de 04/12).<sup>[2]</sup></li>
+          <li><strong>Zimbra 10.1.22</strong> corrige cinco falhas no Nginx; continuam abertas a CVE-2026-93648 (CVSS 9,3, Stored XSS) e a CVE-2026-137843 (8,1). Ataques a elas não foram relatados.<sup>[3]</sup></li>
+        </ul>
+        <span class="src">[1] <a href="https://www.heise.de/news/Angriffe-auf-Acronis-Backup-fuer-cPanel-WHM-und-Plesk-11549272.html">heise.de (04/12)</a> · [2] <a href="https://www.theregister.com/security/2026/12/04/attackers-batter-open-source-medical-record-system-a-day-after-bugs-disclosed/5314810">theregister.com (04/12)</a> · [3] <a href="https://www.heise.de/news/Zimbra-Update-stopft-Nginx-Sicherheitslecks-laesst-kritische-Luecke-offen-11549549.html">heise.de (04/12)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>O governo federal monta seu kit substituto da Atlassian</h2>
+        <p>O ITZBund adjudicou a parte de wiki da sua licitação ao BlueSpice, da Hallo Welt! de Regensburg, segundo a heise de 05/12.<sup>[1]</sup> A parte de issue tracker havia sido vencida no início de novembro pela OpenProject GmbH. O contrato-quadro vale por quatro anos, com teto de 1.450 instâncias e 162.608 horas-pessoa.<sup>[1]</sup> O gatilho: a Atlassian encerra Jira e Confluence Data Center em 28/03/2029; depois disso as instâncias passam a funcionar só para leitura.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Data Center (Atlassian):</strong> A variante auto-hospedada de Jira e Confluence. Quando acaba, sobra só a nuvem da Atlassian. Como um prédio de aluguel cujo dono diz: a partir de 2029 vocês só moram no meu hotel.
+        </div>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> Esta é a notícia alemã mais interessante da semana para quem entrega software a órgãos públicos e médias empresas. Se o governo federal padroniza OpenProject e BlueSpice, estados e municípios vão atrás, e alguém precisa migrar, integrar e refazer plugins. 2029 parece longe; para uma migração de órgão público, é pouco tempo.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/BlueSpice-wird-Wiki-Plattform-des-Bundes-11550273.html">heise.de (05/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Quarkus 4.0: Java 21 agora é obrigatório</h2>
+        <p>O Quarkus lançou a versão 4.0 em 25/11. O blog cita como destaques “Java 21, Vert.x 5, Netty 4.2, HTTP/3, Jackson 3, Hibernate ORM 8”.<sup>[1]</sup> Segundo a heise, Java 21 é o mínimo e Java 25 a recomendação.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> Jackson 3 e Hibernate ORM 8 são o custo real de migração, não o Java 21. Quem mantém serviços Quarkus fica por ora na linha LTS 3.x, que em 02/12 ainda recebeu releases de manutenção (3.33.5, 3.40.2), e planeja o 4.0 como um projeto à parte.<sup>[1]</sup></div>
+        <span class="src">[1] <a href="https://quarkus.io/blog/">quarkus.io/blog (consultado em 06/12)</a> · [2] <a href="https://www.heise.de/news/Developer-Haeppchen-Laravel-wagt-Rust-Next-js-legt-beim-Build-Tempo-zu-11548021.html">heise.de (consultado em 06/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Releases da semana</h2>
+        <ul>
+          <li><strong>Next.js 16.5:</strong> o Turbopack compila, segundo a heise, até quatro vezes mais rápido; o número vem do fabricante.<sup>[1]</sup></li>
+          <li><strong>Laravel:</strong> um beta com base em Rust (Axum, Tokio).<sup>[1]</sup></li>
+          <li><strong>Rancher 2.16:</strong> suporta Kubernetes 1.37 e remove o 1.34.<sup>[1]</sup></li>
+          <li><strong>Python:</strong> a PSF publicou um roadmap de segurança para 2027; além disso PyPy 8.1.1 e CMake 4.5.1.<sup>[1]</sup></li>
+          <li><strong>Mastodon 5.0</strong> está disponível desde 02/12.<sup>[2]</sup></li>
+          <li><strong>NixOS 26.11</strong> (03/12): cerca de 8.500 pacotes novos, GNOME 51, GCC 16.<sup>[3]</sup></li>
+          <li><strong>Caddy:</strong> nenhum release novo; a versão atual continua sendo a v2.11.9 de 05/11.<sup>[4]</sup></li>
+        </ul>
+        <span class="src">[1] <a href="https://www.heise.de/news/Developer-Haeppchen-Laravel-wagt-Rust-Next-js-legt-beim-Build-Tempo-zu-11548021.html">heise.de (consultado em 06/12)</a> · [2] <a href="https://blog.joinmastodon.org/2026/12/mastodon-5.0/">blog.joinmastodon.org (02/12)</a> · [3] <a href="https://nixos.org/blog/announcements/2026/nixos-2611/">nixos.org (03/12)</a> · [4] <a href="https://api.github.com/repos/caddyserver/caddy/releases/latest">github.com/caddyserver (consultado em 06/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Linux 5.x é história</h2>
+        <p>Com 5.15.227 e 5.10.276, saíram em 01/12 os últimos kernels da série 5.x; os dois ramos chegaram ao fim.<sup>[1]</sup> Quem ainda opera servidores ou appliances com um kernel de distribuição dessa série passa a depender apenas dos backports da sua distribuição.</p>
+        <span class="src">[1] <a href="https://lwn.net/Articles/1110634/">lwn.net (01/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Em resumo</h2>
+        <ul>
+          <li><strong>Windows 11:</strong> revisões de build acima de 9999 podem driblar regras de conformidade do Intune que contam com um número fixo de dígitos.<sup>[1]</sup></li>
+          <li><strong>Nutanix</strong> lança uma virtualização de servidores própria, voltada a quem está saindo da VMware.<sup>[2]</sup></li>
+          <li><strong>AWS Continuum</strong> agora também verifica cadeia de suprimentos, código próprio e agentes de IA.<sup>[3]</sup></li>
+          <li><strong>Raspberry Pi OS:</strong> Chromium e Firefox saem das imagens de download.<sup>[4]</sup></li>
+          <li><strong>Fortnite</strong> roda no Linux, em beta.<sup>[5]</sup></li>
+        </ul>
+        <span class="src">[1] <a href="https://www.theregister.com/os-platforms/2026/12/03/windows-11-counts-past-9999-and-catches-intune-policies-short/5314232">theregister.com (03/12)</a> · [2] <a href="https://www.theregister.com/virtualization/2026/12/04/nutanix-goes-low-with-its-own-not-a-cloud-server-virtualization-offering/5314521">theregister.com (04/12)</a> · [3] <a href="https://www.heise.de/news/AWS-Continuum-prueft-Softwarepakete-und-erfasst-KI-Agenten-11548121.html">heise.de (03/12)</a> · [4] <a href="https://lwn.net/Articles/1110588/">lwn.net (30/11)</a> · [5] <a href="https://www.theregister.com/os-platforms/2026/12/04/good-news-everyone-fortnite-on-linux-is-in-beta/5314701">theregister.com (04/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Não verificado</h2>
+        <ul>
+          <li>Prazo do Chrome 15/03/2027: nenhuma publicação primária do Google ou da Mozilla encontrada; baseia-se em The Register e heise.</li>
+          <li>Azure APIM CVE-2026-139934: só no catálogo KEV, em nenhum outro lugar.</li>
+          <li>“ruby2ßhell” (bug do Ruby com ß, segundo a chamada da heise afeta GitLab e Mastodon): vimos só a manchete, detalhes não verificados.</li>
+          <li>Advisory do Zimbra: segundo a própria heise, inacessível.</li>
+          <li>Spring, Angular, React, PostgreSQL, versões do Chrome, regulação da UE: não verificados hoje.</li>
+          <li>BR-Tech: hoje sem dados (tecnoblog.net e bleepingcomputer.com responderam com 403).</li>
+        </ul>
+      </section>
+
+      <section class="news-item">
+        <h2>A lista para a semana</h2>
+        <ol>
+          <li>Inventário: onde Ed25519 (SSH, assinaturas Git), X25519 (WireGuard) e P-256 (certificados) estão em uso.</li>
+          <li>Tailscale em todos os nós na 1.106 ou mais nova.</li>
+          <li>OpenSSH na 10.6, onde a distribuição oferecer.</li>
+          <li>Solicitar novos certificados com P-384 em vez de P-256.</li>
+          <li>Tenants de clientes: procurar “MH-” nos dispositivos Entra, bloquear o device-code flow.</li>
+          <li>TeamCity On-Prem na 2026.1.7, 2026.2.3 ou 2026.3.</li>
+        </ol>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>Hoje é domingo, seis de dezembro. A história de criptografia da semana ganhou uma reviravolta que atinge quase todo desenvolvedor. Ao que tudo indica, não se trata de computadores quânticos, e sim de matemática nova.</p>
+  <p>Segundo o The Register, dois desenvolvedores da Mozilla falam de um grande avanço na criptoanálise clássica, ou seja, com computadores comuns. A NSA recomenda que, no inventário, sejam marcadas todas as curvas elípticas, exceto P-384 e P-521. O criptógrafo Filippo Valsorda interpreta isso, segundo o CSO, como um sinal de que X25519 e Ed25519 também podem ser afetados. São os algoritmos por trás do WireGuard e da maioria das chaves SSH. A NSA não confirma essa leitura.</p>
+  <p>A declaração conjunta de ONCD, NSA e CISA tem, segundo o documento primário, a data de dois de dezembro. Ela diz que há descobertas que afetam parte da criptografia usada hoje, mas nenhuma ameaça imediata e generalizada. Quais algoritmos, ela não diz.</p>
+  <p>Os esquemas híbridos com ML-KEM já existem. O Tailscale os usa a partir da versão um ponto um zero seis no handshake do WireGuard, e o OpenSSH a partir da versão dez ponto seis no login. O Chrome, segundo The Register e heise, deixa de confiar em cadeias de certificados P-256 a partir de quinze de março de dois mil e vinte e sete. Não encontramos um post do Google sobre isso. Segundo a heise, cerca de noventa por cento dos certificados de novembro usavam P-256 ou RSA de dois mil e quarenta e oito bits.</p>
+  <p>A Huntress relata uma onda de phishing contra o Microsoft trezentos e sessenta e cinco. Em novembro, atacantes registraram quatrocentos e sessenta e oito dispositivos próprios em trezentas e cinco organizações. Trocar a senha não os expulsa. É preciso excluir o dispositivo e revogar as sessões.</p>
+  <p>Na segunda-feira vencem, no catálogo da agência americana CISA, os prazos para Azure API Management e PingIDM. No TeamCity On-Premises há uma falha crítica de nove vírgula um pontos; não há ataques conhecidos.</p>
+  <p>Da Alemanha: o ITZBund adjudica a parte de wiki da sua licitação ao BlueSpice, depois de a OpenProject já ter vencido o issue tracker. Os dois substituem Confluence e Jira, cuja versão auto-hospedada a Atlassian encerra em março de dois mil e vinte e nove.</p>
+  <p>Além disso: o Quarkus quatro ponto zero exige Java vinte e um, o Next.js dezesseis ponto cinco compila mais rápido, e a série cinco do Linux recebeu seus últimos kernels. Amanhã vamos ver se alguém confirma a fraqueza criptográfica e o que a segunda-feira traz no catálogo da CISA. Até amanhã.</p>
+</div>
+
+</body>
+</html>
