@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-08</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-software">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Edição 08/12/2026</span>
+  </div>
+  <h1 class="masthead-title">Chaves de assinatura da HashiCorp aparentemente vazaram</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Terça-feira, Patch Day. Segundo a empresa de segurança Aikido, invasores assumiram em 05/12 duas contas de bot da HashiCorp e, ao que tudo indica, levaram também as chaves usadas para assinar Terraform, Vault e Packer. A própria HashiCorp não havia se manifestado até o fechamento das matérias da imprensa especializada. Há ainda uma falha no Exchange que já está sendo atacada e só tem um paliativo, e uma falha no TeamViewer com CVSS 10,0. Nossa visão: quem atualiza providers do Terraform automaticamente deve desligar isso hoje. No momento, uma assinatura válida não prova muita coisa.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>HashiCorp</strong>: segundo a Aikido, as chaves de assinatura de releases provavelmente foram expostas; fixe versões, pare os auto-upgrades. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Exchange Server</strong>: zero-day CVE-2026-145693 sob ataque, só há paliativo; prazo KEV qui 10/12. <span class="chip">EUA</span></li>
+      <li><span class="chip hot">Sec</span> <strong>TeamViewer</strong>: CVE-2026-125690, CVSS 10,0, correção na 15.84.7; sem ataques conhecidos. <span class="chip">DE</span></li>
+      <li><span class="chip">Infra</span> <strong>Ionos</strong>: os primeiros gateways VPN internos começam a subir; próxima atualização hoje às 11:00 UTC. <span class="chip">DE</span></li>
+      <li><span class="chip">Sec</span> <strong>Ataques</strong> contra Veeam Service Provider Console, TeamCity e Azure API Management. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Apereo CAS</strong>: servidores de SSO invadidos em três empresas, falha sem CVE. <span class="chip">EUA</span></li>
+      <li><span class="chip">Sec</span> <strong>Criptografia</strong>: Ethereum Foundation declara a BN254 insegura. <span class="chip">Global</span></li>
+      <li><span class="chip good">Release</span> <strong>JDK 28</strong> em Rampdown Phase One; Datadog libera um proxy para Postgres. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Porto de Santos</strong>: 30 dias após o ataque, nenhuma palavra sobre vazamento de dados. <span class="chip">BR</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Horizonte de prazos</div>
+      <div class="timeline-sub">Ter 08/12 a qui 17/12 — prazos KEV segundo o catálogo da CISA, Ionos segundo status.ionos.cloud</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Ter 08/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Patch Day da Microsoft e da SAP (segunda terça-feira do mês)</span><span>Ionos: próxima atualização de status anunciada para 11:00 UTC (08:00 BRT)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Qua 09/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Prazo KEV: Mitel MiCollab CVE-2026-133311</span><span>Prazo KEV: Danfoss AK-SM 800A CVE-2025-41450</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Qui 10/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Prazo KEV: Exchange Server CVE-2026-145693</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Seg 14/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Prazo KEV: TYPO3 CMS CVE-2026-125160</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Qui 17/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Prazo KEV: Acronis Backup CVE-2026-87887</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>HashiCorp: quando a assinatura não prova mais nada</h2>
+        <p>Segundo BleepingComputer e The Register, ambos com base na empresa de segurança Aikido, invasores assumiram em 05/12 duas contas de bot no GitHub da HashiCorp: “hc-github-team-secure-vault-core” e “hashibot-web”.<sup>[1]</sup><sup>[2]</sup> Com essas contas, criaram em 12 repositórios branches com workflows próprios do GitHub Actions. De pelo menos seis deles extraíram credenciais, entre eles Vault, Packer, os providers do Terraform para AWS, Google e Azure e o portal de desenvolvedores.<sup>[1]</sup></p>
+        <p>O que ficou exposto, segundo a Aikido: as chaves de assinatura de releases de produção e staging, acessos ao serviço de assinatura, um token do Artifactory, um token de sincronização do Terraform Registry, tokens do GitHub e um token da Vercel.<sup>[1]</sup> O BleepingComputer repassa o conselho: “future releases with a valid digital signature should not be automatically trusted”.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Chave de assinatura de releases:</strong> o fabricante assina digitalmente cada versão, e o Terraform ou o gerenciador de pacotes confere essa assinatura antes de instalar. Quem tem a chave consegue assinar os próprios arquivos de modo que pareçam autênticos. É como um carimbo de empresa roubado: a carta parece oficial, mesmo que um estranho a tenha escrito.
+        </div>
+        <p>A boa notícia: a Aikido não encontrou código malicioso nos branches padrão e de release nem nos releases publicados.<sup>[1]</sup> Segundo o The Register, os invasores tiraram os segredos por logs públicos de jobs, driblando o mascaramento do GitHub. Segundo o BleepingComputer, depois apagaram a maioria dos branches.<sup>[1]</sup> Não havia posicionamento da HashiCorp nem da IBM no fechamento das duas matérias. Tudo aqui se baseia em uma única fonte de pesquisa.</p>
+        <div class="callout warn"><span class="callout-label">Atenção</span> A Aikido recomenda, segundo o BleepingComputer: fixar versões, parar upgrades automáticos, manter os arquivos de lock do Terraform.<sup>[1]</sup> Na prática: <code>.terraform.lock.hcl</code> no repositório, nada de <code>terraform init -upgrade</code> na pipeline e, por enquanto, sem merge automático de PRs do Renovate ou Dependabot para providers da HashiCorp.</div>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> É o caso mais incômodo da cadeia de suprimentos: o que quebrou não é o código, e sim a confiança na verificação. Até a HashiCorp trocar as chaves e dizer isso publicamente, só vale o que já está no lock file. E para quem usa GitHub Actions: workflows que rodam em branches de terceiros não recebem secrets. É uma linha de configuração e exatamente a porta usada aqui.</div>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/">bleepingcomputer.com (07/12)</a> · [2] <a href="https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969">theregister.com (07/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Exchange: zero-day com paliativo, sem patch</h2>
+        <p>Em 07/12, às 17:52 UTC, a CISA incluiu a CVE-2026-145693 no catálogo KEV como “Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability”. O prazo termina na qui 10/12.<sup>[1]</sup> Segundo o BleepingComputer, a Microsoft informa: “Exploitation has been detected”. O que existe é “an emergency mitigation, not a permanent security update”.<sup>[2]</sup></p>
+        <p>Segundo o The Register, o Exchange Server Subscription Edition é afetado “at every update level”; o Exchange Online não.<sup>[3]</sup> O ataque usa um e-mail preparado que alguém abre no Outlook na Web (OWA). Exchange 2016 e 2019 estão fora de suporte; o BleepingComputer também os considera vulneráveis e, segundo o The Register, esses servidores “should be considered permanently vulnerable”.<sup>[2]</sup><sup>[3]</sup> Nenhuma das duas fontes informa a nota CVSS.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Emergency Mitigation Service (EM):</strong> um serviço no servidor Exchange que busca regras de proteção da Microsoft e as aplica sozinho antes de existir um patch. Ele muda a forma como o servidor trata as requisições, em vez de corrigir o erro no código. É como uma tábua na janela quebrada: segura a chuva, mas o vidro continua quebrado.
+        </div>
+        <p>Segundo as duas matérias, o serviço EM aplica a regra automaticamente a partir da atualização de junho de 2026; caso contrário, a ferramenta EOMT resolve. É a mesma regra da CVE-2026-42897. Efeitos colaterais: não é possível imprimir calendários no OWA, imagens embutidas podem sumir, calendários publicados retornam HTTP 500. Quem abre o OWA com o Internet Explorer ou o modo IE do Edge não está protegido.<sup>[2]</sup><sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> Não se sabe se o Patch Day de hoje trará uma correção de verdade. Conferir se a regra EM está ativa leva cinco minutos. Quem ainda roda 2016 ou 2019 não tem um problema de patch, e sim de migração.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov catálogo KEV (versão 2026.12.07)</a> · [2] <a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/">bleepingcomputer.com (07/12)</a> · [3] <a href="https://www.theregister.com/on-prem/2026/12/07/exchange-gets-another-emergency-workaround-as-attackers-exploit-unpatched-flaw/5314998">theregister.com (07/12)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>TeamViewer: CVSS 10,0, a correção já saiu</h2>
+        <p>heise e The Register relatam uma cadeia de falhas no TeamViewer, reunidas na CVE-2026-125690 com CVSS 10,0: ataque pela rede, sem login, sem ação do usuário.<sup>[1]</sup><sup>[2]</sup> Segundo o heise, a correção para Full, Host, Portable (só Windows) e QuickSupport em Windows, macOS e Linux está na 15.84.7. Ramos mais antigos (14.7, 13.2, Windows 7/8), Android Host e iOS QuickSupport têm versões corrigidas próprias, listadas pelo heise. DEX, Frontline e Engage não são afetados.<sup>[1]</sup></p>
+        <p>Segundo o heise, não há ataques conhecidos. Quem não puder atualizar deve parar os serviços do TeamViewer. A TeamViewer também aplicou uma restrição no lado do servidor para que dispositivos vulneráveis só aceitem parceiros com quem já se conectaram; isso não substitui a atualização.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> O risco está nas instalações esquecidas: o QuickSupport na casa dos pais, o Host no PC da oficina.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/TeamViewer-Kritische-Schwachstellenkette-erlaubt-Codeausfuehrung-ohne-Anmeldung-11551723.html">heise.de (07/12, 12:43)</a> · [2] <a href="https://www.theregister.com/security/2026/12/07/max-severity-teamviewer-bug-chain-gives-attackers-rce-patch-now/5315077">theregister.com (07/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Ionos: os primeiros gateways começam a subir</h2>
+        <p><span class="update-since">Atualização desde seg 07/12</span> Em 07/12, às 16:28 UTC, a Ionos informou que os primeiros gateways VPN internos estavam sendo ligados para preparar a recuperação para os clientes. O componente continua como “Major Outage”. A próxima atualização está anunciada para hoje às 11:00 UTC, ou seja, 08:00 no horário de Brasília.<sup>[1]</sup> Pela manhã (10:26 UTC), a Ionos ainda trabalhava em VPN, NAT Gateway e Load Balancer. Quem não consegue criar novos recursos no data center virtual (VDC) deve usar a API ou o IonosCTL para VMs, storage e redes de VMs.<sup>[1]</sup> No Managed Kubernetes, ainda não é possível criar novos clusters; onze localidades estão como “Degraded Performance”.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> “Os gateways internos estão rodando” ainda não significa “meu túnel está rodando”. O túnel substituto da edição de ontem fica de pé até o seu próprio gateway voltar sem problemas, com novas pre-shared keys.</div>
+        <span class="src">[1] <a href="https://status.ionos.cloud/">status.ionos.cloud (acesso em 08/12; último registro 07/12, 16:28 UTC)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Ataques a ferramentas de administração</h2>
+        <h3>Veeam Service Provider Console</h3>
+        <p>Segundo o heise, as falhas atacadas estão no Service Provider Console. A CVE-2026-58073 (CVSS 9,5) permite, sem login, se passar por um agente e capturar credenciais; a CVE-2026-58072 (CVSS 9,0) permite gravar arquivos arbitrários. A correção está na 9.3.0.35057, com atualizações disponíveis desde agosto.<sup>[1]</sup></p>
+        <h3>TeamCity</h3>
+        <p>A CVE-2026-136858 (CVSS 9,1) está sendo atacada, segundo a watchTowr; os ataques começaram um dia após o patch.<sup>[1]</sup> Versões corrigidas: 2026.1.7, 2026.2.3, 2026.3 (veja a edição de 06/12). Segundo o heise, a watchTowr recomenda procurar em <code>teamcity-server.log</code> um agente conhecido que apresente um token de autenticação diferente.<sup>[1]</sup></p>
+        <h3>Azure API Management e PingIDM</h3>
+        <p><span class="update-since">Atualização desde seg 07/12</span> Agora há detalhes sobre a falha do Azure CVE-2026-139934: CVSS 9,8, corrigida pela Microsoft em 19/11. Quem tem uma instância exposta na camada Classic deve rotacionar as credenciais e os secrets do Key Vault referenciados.<sup>[1]</sup> Segundo o BleepingComputer, a falha serviu para roubar credenciais de API.<sup>[2]</sup> As duas falhas do PingIDM (CVE-2026-80325, -80326) têm CVSS 9,3 cada; o prazo KEV delas venceu ontem.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> Console de backup, servidor de build, gateway de API: os invasores vão aonde ficam as chaves de todo o resto. Esses sistemas devem ficar atrás de VPN ou acesso zero trust, não abertos na internet.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Luecken-in-Azure-OpenEMR-PingIDM-TeamCity-und-Veeam-attackiert-11551162.html">heise.de (07/12, 10:18)</a> · [2] <a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/">bleepingcomputer.com (07/12, apenas o resumo do feed)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Apereo CAS: servidor de SSO como porta de entrada</h2>
+        <p>Segundo o The Register, com análises da CrowdStrike, invasores assumiram entre 04/10 e 09/10 servidores Apereo CAS em três empresas: uma operadora logística dos EUA, uma seguradora multinacional e uma seguradora dos EUA.<sup>[1]</sup> O caminho provável foi uma injeção SpEL sem autenticação, que não tem número CVE; a matéria não cita as versões afetadas. Na seguradora, segundo a matéria, foram perdidos cerca de 9.000 seeds TOTP, keytabs Kerberos e material de assinatura para SAML e OAuth/JWT.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Injeção SpEL:</strong> SpEL é a linguagem de expressões do Spring, com a qual uma aplicação avalia pequenas fórmulas em tempo de execução. Se a entrada do usuário cai sem verificação numa fórmula dessas, o servidor executa o que o invasor escrever. É como uma calculadora que não só calcula, mas também aceita comandos digitados.
+        </div>
+        <p>A CrowdStrike acredita “with moderate confidence” que o invasor usou um modelo de linguagem próprio; para nós, o que importa é o lado do software.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> Um servidor de SSO é a chave mestra. Quem opera CAS ou outro serviço de identidade baseado em Spring: separe as interfaces de administração da internet e, depois de atualizar, troque os seeds TOTP e as chaves de assinatura se houver qualquer dúvida.</div>
+        <span class="src">[1] <a href="https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159">theregister.com (07/12)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Criptografia: a BN254 está fora</h2>
+        <p>A Ethereum Foundation escreve, segundo o The Register: “BN254 should now be treated as insecure, including against classical, non-quantum attackers.”<sup>[1]</sup> A curva está no Tornado Cash, Railgun, Privacy Pools e outros sistemas de provas; segundo a matéria, carteiras comuns provavelmente não são afetadas. Vitalik Buterin considera que a BLS12-381 também pode ser insegura. O conselho aos usuários: “Do not panic and do not rush: withdrawal is one transaction per deposit.”<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">BN254:</strong> uma curva elíptica usada por muitos sistemas de conhecimento zero porque o Ethereum consegue verificá-la de forma direta e barata. Se a curva for fraca, provas podem ser falsificadas. É como uma fechadura que todos os chaveiros da cidade instalaram: se ela falha, todas as portas se abrem de uma vez.
+        </div>
+        <p>Além disso, segundo o heise: OpenAI e Anthropic afirmam em um comunicado conjunto que encontraram vulnerabilidades de forma independente, mas não veem perigo imediato para o público; não apresentam evidências.<sup>[2]</sup> Segundo a Reuters, citada pelo heise, a NSA avalia restrições amplas à pesquisa em criptografia assistida por IA; isso não está confirmado.<sup>[2]</sup> Os detalhes do lado da IA estão no brief ai-dev. No Brasil, Bradesco e USP desenvolveram uma solução pós-quântica com métodos do NIST, segundo o Convergência Digital.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa visão</span> A BN254 não é a curva por trás do SSH ou do TLS. Mas a semana mostra que agora as curvas caem uma a uma. A Tailscale tem handshakes híbridos com ML-KEM-768 desde a 1.106.3, e a partir da 1.106.4 o <code>tailscale status</code> mostra <code>hybrid-pq</code>.<sup>[4]</sup> Esse é o caminho: híbrido, sem correria.</div>
+        <span class="src">[1] <a href="https://www.theregister.com/security/2026/12/07/ethereum-foundation-flags-bn254-as-insecure-and-urges-tornado-cash-withdrawals/5314941">theregister.com (07/12)</a> · [2] <a href="https://www.heise.de/news/KI-und-Kryptografie-OpenAI-und-Anthropic-aeussern-sich-nebuloes-11551086.html">heise.de (07/12, 07:07)</a> · [3] <a href="https://convergenciadigital.com.br/inovacao/bradesco-e-usp-desenvolvem-solucao-de-criptografia-pos-quantica/">convergenciadigital.com.br (07/12, apenas o resumo do feed)</a> · [4] <a href="https://tailscale.com/changelog">tailscale.com/changelog (02/12 a 04/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Downloads envenenados</h2>
+        <h3>G.Skill</h3>
+        <p>De 30/11 a 05/12, downloads da G.Skill entregaram um trojan backdoor, segundo o heise: Lighting Control 1.00.31 a 1.00.38 e o software do teclado Ripjaws KM570. Sinais: o domínio gskill.cfd, 105 MB em vez de 7,5 MB, uma pasta “TechMaxliteTechSoft”. Recomendação: tirar o computador da rede e trocar as senhas a partir de um dispositivo limpo. Para o heise, melhor ainda seria reinstalar o Windows por completo.<sup>[1]</sup></p>
+        <h3>Repositórios falsos no GitHub</h3>
+        <p>Segundo o BleepingComputer, invasores criaram em 22/11, em 39 minutos, 214 contas com repositórios de supostos apps para Windows e estrelas infladas artificialmente. O GitHub removeu 213 delas em quatro dias; uma segunda onda, com 270 contas, veio em 27/11 e 28/11. A isca é o ClickFix: a página pede para colar um comando PowerShell que baixa um infostealer.<sup>[2]</sup></p>
+        <span class="src">[1] <a href="https://www.heise.de/news/G-Skill-Downloads-schleusten-eine-Woche-lang-Backdoor-Trojaner-ein-11552157.html">heise.de (07/12, 17:36)</a> · [2] <a href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/">bleepingcomputer.com (07/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Outros incidentes</h2>
+        <ul>
+          <li><strong>NHN Cloud (Coreia do Sul)</strong>: segundo o BleepingComputer, invasores chegaram ao hypervisor por falhas no driver de GPU da NVIDIA; primeira tentativa em 29/11, confirmação em 06/12. Quais das cinco CVEs publicadas em 30/09 foram usadas segue em aberto segundo a matéria: “remain unknown at this time”. Não há vazamento de dados pessoais confirmado.<sup>[1]</sup></li>
+          <li><strong>LG Energy Solution</strong>: após um ataque em 06/12, todas as 15 fábricas pararam; sete voltaram a operar em 07/12 às 15:00 KST; ransomware não está confirmado.<sup>[2]</sup></li>
+          <li><strong>DoorDash</strong>: o Have I Been Pwned contabiliza 273,9 milhões de endereços de e-mail únicos no vazamento.<sup>[3]</sup></li>
+        </ul>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/">bleepingcomputer.com (07/12)</a> · [2] <a href="https://www.theregister.com/cyber-crime/2026/12/07/lg-battery-biz-pulls-plug-on-factories-worldwide-after-cyberattack/5314932">theregister.com (07/12)</a> · [3] <a href="https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992">theregister.com (07/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Stack: Java, Postgres, Linux</h2>
+        <ul>
+          <li><strong>JDK 28</strong> está em Rampdown Phase One com 12 recursos, “no additional JEPs will be added”; GA em março de 2027. A JSR 404 para o JDK 29 foi aprovada, GA em setembro de 2027.<sup>[1]</sup> Novidade: a JEP 546, com a qual o ZGC escolhe sozinho o tamanho do heap, por opt-in.<sup>[2]</sup></li>
+          <li><strong>Releases Java</strong>: JHipster 9.5.0 com Spring Boot 4.2.0 (último 9.x planejado), JobRunr 9.1.0 com Quarkus 4, Apache Camel 4.24.0, MicroProfile 7.2.<sup>[1]</sup></li>
+          <li><strong>Datadog PG Proxy</strong>: um proxy para Postgres em Go, agora open source, com transaction pooling, prepared statements, roteamento de leitura/escrita e vários núcleos, ao contrário do PgBouncer, que é single-threaded. Segundo a Datadog, ele sustenta mais de 600.000 conexões de clientes abertas. A InfoQ não informa a licença.<sup>[3]</sup></li>
+          <li><strong>Ecossistema Postgres</strong>: Pgpool-II 4.8 beta1 e HypoPG 1.4.6 (07/12), pgBadger 13.4 (05/12).<sup>[4]</sup></li>
+          <li><strong>systemd</strong>: segundo a LWN, novos recursos provavelmente só virão via Varlink, deixando o D-Bus; lemos apenas o resumo do feed.<sup>[5]</sup></li>
+          <li><strong>Raspberry Pi 5</strong> ganha suspend-to-RAM (beta, Pi OS 64 bits Trixie, <code>systemctl suspend</code>): segundo a c't, 230 a 370 mW em vez de 1,8 W após um desligamento normal.<sup>[6]</sup></li>
+        </ul>
+        <span class="src">[1] <a href="https://www.infoq.com/news/2026/12/java-news-roundup-nov30-2026/">infoq.com (07/12)</a> · [2] <a href="https://www.infoq.com/news/2026/12/jep-546-jdk-28/">infoq.com (07/12)</a> · [3] <a href="https://www.infoq.com/news/2026/12/datadog-pg-proxy/">infoq.com (06/12)</a> · [4] <a href="https://www.postgresql.org/about/newsarchive/">postgresql.org (acesso em 08/12)</a> · [5] <a href="https://lwn.net/Articles/1107815/">lwn.net (07/12, artigo para assinantes)</a> · [6] <a href="https://www.heise.de/news/Stromsparen-Raspberry-Pi-5-lernt-Suspend-to-RAM-11551837.html">heise.de (07/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Mercado, justiça, Brasil</h2>
+        <ul>
+          <li><strong>OpenText</strong> vende Webroot, Carbonite e Zix para a Securonix por US$ 800 milhões, metade em dinheiro, metade em nota promissória.<sup>[1]</sup> <span class="chip">M&amp;A</span></li>
+          <li><strong>Apple</strong> vai a julgamento na França em 2027 por “obsolescência programada”; lemos apenas a manchete.<sup>[2]</sup> <span class="chip">UE</span></li>
+          <li><strong>Porto de Santos</strong>: 30 dias após o ataque de 06/11, os principais serviços voltaram, alguns secundários ainda não; se houve vazamento de dados continua sem confirmação. A Polícia Federal investiga desde 10/11.<sup>[3]</sup> <span class="chip">BR</span></li>
+          <li><strong>Taxação das big techs</strong>: o governo retoma a Cide sobre big techs; a proposta prevê até R$ 29,6 bilhões até 2030.<sup>[4]</sup> <span class="chip">BR</span></li>
+          <li><strong>Banco Guanabara</strong> migra cerca de 60 VMs e mais de 20 TB para a IBM Cloud VPC; segundo o banco, o tempo de processamento cai pela metade e a infraestrutura custa 15% menos.<sup>[5]</sup> <span class="chip">BR</span></li>
+        </ul>
+        <span class="src">[1] <a href="https://www.theregister.com/security/2026/12/07/opentext-offloads-webroot-carbonite-and-zix-to-private-equity-backed-securonix/5315073">theregister.com (07/12)</a> · [2] <a href="https://www.heise.de/news/Apple-vor-Gericht-Frankreich-verhandelt-2027-ueber-geplante-Obsoleszenz-11539883.html">heise.de (07/12)</a> · [3] <a href="https://convergenciadigital.com.br/mercado/trinta-dias-depois-do-ataque-hacker-porto-de-santos-nao-confirma-se-houve-vazamento-de-dados/">convergenciadigital.com.br (07/12)</a> · [4] <a href="https://convergenciadigital.com.br/mercado/governo-retoma-projeto-de-taxar-big-techs-receita-pode-chegar-a-r-296-bilhoes-ate-2030/">convergenciadigital.com.br (07/12)</a> · [5] <a href="https://convergenciadigital.com.br/mercado/banco-guanabara-migra-ambiente-critico-para-nuvem-e-moderniza-plataforma-de-pagamentos/">convergenciadigital.com.br (07/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Não verificado</h2>
+        <ul>
+          <li>HashiCorp: apenas uma fonte de pesquisa (Aikido, via BleepingComputer e The Register); não encontramos o próprio texto da Aikido nem um posicionamento da HashiCorp.</li>
+          <li>Exchange: nenhuma fonte primária da Microsoft lida, sem nota CVSS, nenhum alerta do BSI encontrado.</li>
+          <li>Notas CVSS de TeamViewer, Veeam, TeamCity, Azure APIM: apenas da imprensa.</li>
+          <li>Prazos KEV de 09/12, 14/12 e 17/12: da edição de 07/12, sem nova consulta.</li>
+          <li>Patch Day, SAP Patch Day e a atualização da Ionos: ainda não publicados no momento da redação.</li>
+          <li>Spring, Angular, React, Docker: não verificados. O Caddy continua na v2.11.9. Nenhum tema de regulação da UE encontrado.</li>
+        </ul>
+      </section>
+
+      <section class="news-item">
+        <h2>A lista da semana</h2>
+        <ol>
+          <li>Terraform e Packer: versione os lock files e pause os upgrades de providers até a HashiCorp se manifestar.</li>
+          <li>GitHub Actions: rode workflows de branches de terceiros sem secrets.</li>
+          <li>Exchange SE: confira o serviço EM e o paliativo; prazo qui 10/12.</li>
+          <li>Leve as instalações do TeamViewer para a 15.84.7 ou o ramo correspondente.</li>
+          <li>Veeam SPC, TeamCity, Azure APIM: confira a versão e rotacione as credenciais.</li>
+        </ol>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>Hoje é terça-feira, oito de dezembro, e é Patch Day. A segunda trouxe três grandes assuntos de segurança: um suposto roubo de chaves de assinatura na HashiCorp, uma falha no Exchange sem correção e uma falha no TeamViewer com a nota máxima.</p>
+  <p>Segundo a empresa de segurança Aikido, em relatos do BleepingComputer e do The Register, invasores assumiram no dia cinco de dezembro duas contas de bot no GitHub da HashiCorp. Com workflows próprios, eles retiraram credenciais, provavelmente também as chaves que assinam Terraform, Vault e Packer. A Aikido não achou código malicioso nas versões publicadas. A HashiCorp ainda não se pronunciou. Nosso conselho: fixe as versões, mantenha os lock files e desligue por enquanto as atualizações automáticas de providers.</p>
+  <p>No Exchange Server Subscription Edition, uma falha no acesso por webmail já está sendo explorada. A agência americana CISA incluiu o problema no seu catálogo, com prazo até quinta-feira, dia dez. Não há correção, só uma regra de proteção que o serviço de emergência do Exchange aplica automaticamente. Exchange 2016 e 2019 estão fora de suporte e, segundo o BleepingComputer, também são vulneráveis.</p>
+  <p>O TeamViewer corrigiu uma cadeia de falhas com nota dez de dez. Um invasor poderia executar código sem fazer login, mas não há ataques conhecidos. A versão atual é a quinze ponto oitenta e quatro ponto sete.</p>
+  <p>Na Ionos, os primeiros gateways VPN internos começam a voltar. A próxima atualização sai hoje às oito da manhã, horário de Brasília. Os ataques também continuam contra o Veeam Service Provider Console, o TeamCity e o Azure API Management. E em três empresas, duas delas nos Estados Unidos, invasores tomaram servidores de login único com Apereo CAS por uma falha na linguagem de expressões do Spring que não tem número CVE.</p>
+  <p>Na criptografia, a Ethereum Foundation declarou insegura a curva BN254, mesmo contra ataques clássicos. Ela é usada em serviços como o Tornado Cash, não no SSH nem no TLS. A Tailscale já usa handshakes híbridos pós-quânticos.</p>
+  <p>No mundo do desenvolvimento: o JDK vinte e oito entrou na primeira fase de rampdown e sai em março. A Datadog abriu o código de um proxy para Postgres escrito em Go. E no Brasil, trinta dias depois do ataque, o Porto de Santos ainda não diz se houve vazamento de dados.</p>
+  <p>Amanhã vamos ver o que o Patch Day traz, se a HashiCorp se pronuncia e como anda a Ionos. Até amanhã.</p>
+</div>
+
+</body>
+</html>
