@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-10</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-software">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-10</span>
+  </div>
+  <h1 class="masthead-title">HashiCorp suspends HCP Terraform</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Thursday, two days after Patch Tuesday. The HashiCorp case has grown: an attack on the CI systems has turned into a break-in at the HCP Terraform cloud, and HashiCorp has suspended the service. At Patch Tuesday, the situation tips for IIS servers: the .NET flaw NemesIIS is under attack and has been in the KEV catalog since yesterday, and iis2bleed is a second IIS flaw with a lab exploit out in the open. Also: a breach at the bare-metal host Latitude.sh, a critical Ivanti flaw and the end of Linux kernels 5.10 and 5.15. Our take: today what counts is the machine where foreign code arrives. That means Terraform pipelines and IIS hosts, not the laptop.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>HashiCorp</strong>: HCP Terraform suspended after unauthorized access; self-managed not affected, according to HashiCorp. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>NemesIIS</strong>: .NET CVE-2026-142748 (CVSS 9.8) is under attack; KEV deadline Sat Dec 12. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>iis2bleed</strong>: CVE-2026-145705 reads memory from http.sys; in the lab, RCE in 39 requests. No attacks reported so far. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>KEV</strong>: six additions on Dec 9, including Cisco Secure Email Gateway, F5 BIG-IP APM and a Linux kernel bug. <span class="chip">USA</span></li>
+      <li><span class="chip">Sec</span> <strong>Exchange</strong>: KEV deadline for CVE-2026-145693 ends today; patch still missing according to heise. <span class="chip">Global</span></li>
+      <li><span class="chip">Infra</span> <strong>Latitude.sh</strong>: attackers on 20 physical customer servers; customer database affected. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Ivanti ITSM</strong>: CVE-2026-126124, deserialization without login, maximum severity. <span class="chip">USA</span></li>
+      <li><span class="chip">Infra</span> <strong>Linux 5.10 and 5.15</strong> have reached end of life; over 2,200 open CVEs each. <span class="chip">OSS</span></li>
+      <li><span class="chip good">Release</span> <strong>SQLite 3.55.0</strong> (Dec 7) and <strong>Python 3.15.3</strong> (Dec 8) were released. <span class="chip">OSS</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline Horizon</div>
+      <div class="timeline-sub">Thu Dec 10 to Wed Dec 23 — KEV deadlines per the CISA catalog (retrieved Dec 10)</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Thu Dec 10</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today</span><span>KEV deadline: Exchange Server CVE-2026-145693</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Sat Dec 12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: .NET Framework CVE-2026-142748</span><span>Cisco Secure Email Gateway, F5 BIG-IP APM, Linux kernel</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu Dec 17</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: Acronis Backup CVE-2026-87887</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 23</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: F5 AI Guardrails, WhatsApp</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>HashiCorp: Now the cloud is hit</h2>
+        <p><span class="update-since">Update since Wed Dec 9</span> According to BleepingComputer, HashiCorp has suspended HCP Terraform after attackers gained “unauthorized access to the environment”.<sup>[1]</sup> The notice came on Dec 9 as an update to bulletin HCSEC-2026-64. When the attackers got into the cloud, whether they saw customer data and how many customers are affected, HashiCorp does not say.<sup>[1]</sup> Whether the break-in is linked to the CI attack of Dec 5 is open. Whether the service is running again is not in the report.</p>
+        <div class="eli5">
+          <strong class="eli5-term">HCP Terraform:</strong> The cloud version of Terraform run by HashiCorp. It stores the state of the infrastructure and runs <code>plan</code> and <code>apply</code>, often with cloud credentials as workspace variables. Like a general contractor who keeps the blueprints and the keys to every construction site in the office: whoever breaks in there gets in everywhere.
+        </div>
+        <p>The good news is in the same bulletin. Self-managed and on-prem installations are not affected, according to HashiCorp. For Dec 4 to 8, the review found “no successful unauthorized signing activity”, and the signing key Signore1 is not compromised, according to HashiCorp.<sup>[1]</sup> HashiCorp has checked the releases of Vault, Terraform, Packer, Boundary, Consul and Nomad as well as the Terraform providers and Vault plugins.<sup>[1]</sup></p>
+        <p>This contrasts with the first report of Dec 7: via two bot accounts, attackers reached twelve repositories. Credentials are said to have leaked from at least six, including release keys, an Artifactory token and a sync token for the Terraform Registry.<sup>[2]</sup> Aikido found no malicious code on any default branch.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> The signing question is answered for now, the cloud question is not. If you keep cloud credentials as variables in HCP Terraform, plan the rotation now and do not wait for HashiCorp's findings. Swapping a key takes an hour; cleaning up an abused cloud account takes weeks. HashiCorp's own advice stands: lock files, providers only from official sources, no automatic upgrades.<sup>[1]</sup></div>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/">bleepingcomputer.com (Dec 9)</a> · [2] <a href="https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software">bleepingcomputer.com (Dec 7)</a> · [3] <a href="https://www.theregister.com/a/5314969">theregister.com (Dec 7)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>IIS: Two flaws, one under attack</h2>
+        <h3>NemesIIS: From risk to attack</h3>
+        <p><span class="update-since">Update since Wed Dec 9</span> At release, Microsoft knew of no exploits for CVE-2026-142748. Today it is an attack: VulnCheck has built a proof of concept, and GreyNoise sees attacks, according to heise.<sup>[1]</sup> The flaw in the .NET Framework has CVSS 9.8 and affects versions 3.5 to 4.8.1; the fix came with Patch Tuesday. CISA added it to the KEV catalog on Dec 9, deadline Sat Dec 12.<sup>[2]</sup></p>
+        <h3>iis2bleed: Read memory, find keys</h3>
+        <p>CVE-2026-145705 sits in http.sys, the kernel driver for HTTP under IIS. A crafted request over HTTP/2 or HTTP/3 reads past the end of a cached file; HTTP/1.1 is not affected.<sup>[3]</sup> heise gives CVSS 7.5.<sup>[1]</sup> The memory can contain the ASP.NET machineKey, database passwords and source code.</p>
+        <div class="eli5">
+          <strong class="eli5-term">machineKey and ViewState:</strong> ASP.NET signs the page state (ViewState) with a secret key from the <code>web.config</code>. The server believes everything that carries this signature. Like an agency's official stamp: whoever has the stamp can make any form “official”.
+        </div>
+        <p>In the lab against DNN 10.4.1, the researchers had the key after 36 requests (0.3 seconds) and code execution after 39 requests.<sup>[3]</sup> The flaw was found by Pietro Foroni of HWG Sababa and reported on Nov 21. According to BleepingComputer, no attacks have been reported; according to heise, Microsoft also knows of no exploits.<sup>[1]</sup><sup>[3]</sup></p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> The patch does not invalidate stolen keys. If you had HTTP/2 open on an unpatched IIS, you should swap the machineKey.<sup>[3]</sup> Without the patch: turn off HTTP/2 and HTTP/3 in http.sys. Trace in the logs: 404 on short file names, followed by 206 from the same client.<sup>[3]</sup></div>
+        <div class="callout info"><span class="callout-label">Our take</span> Yesterday's order of priority holds, just with more pressure: .NET update on all IIS, Exchange and SharePoint hosts before the weekend. Two flaws in the same stack in one week means researchers are digging there right now. More finds are likely.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/NemesIIS-und-iis2bleed-Admins-muessen-Microsoft-IIS-patchen-11554135.html">heise.de (Dec 9, 9:00 AM)</a> · [2] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV catalog (retrieved Dec 10)</a> · [3] <a href="https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/">bleepingcomputer.com (Dec 9)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Exchange: Deadline today, patch missing</h2>
+        <p>The KEV deadline for CVE-2026-145693 ends today, Thu Dec 10.<sup>[1]</sup> According to heise of Dec 9, there is still no patch. Protection comes from the Exchange Emergency Mitigation Service (Exchange Server Subscription Edition only, as of the June 2026 update), and on older builds from the EOMT tool.<sup>[2]</sup> The flaw in Outlook Web Access is under attack.</p>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV catalog (retrieved Dec 10)</a> · [2] <a href="https://www.heise.de/news/Microsoft-Patchday-Attacken-auf-Azure-Patch-fuer-Exchange-Luecke-fehlt-noch-11554223.html">heise.de (Dec 9, 9:50 AM)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>KEV: Six new entries <span class="h2-refs">[1]</span></h2>
+        <p>On Dec 9, CISA added six flaws to the catalog of actively exploited vulnerabilities. Four have a deadline of just three days, until Sat Dec 12:</p>
+        <ul>
+          <li><strong>Cisco Secure Email Gateway</strong>, CVE-2026-131530: code injection via dynamically evaluated code.</li>
+          <li><strong>F5 BIG-IP APM</strong>, CVE-2026-145717: “Eval Injection”.</li>
+          <li><strong>Microsoft .NET Framework</strong>, CVE-2026-142748: NemesIIS, see left.</li>
+          <li><strong>Linux kernel</strong>, CVE-2026-52910: race condition in BPF Reuseport.</li>
+        </ul>
+        <p>F5 AI Guardrails and Red Team (CVE-2026-144435, server-side request forgery) and WhatsApp (CVE-2026-23871, improper input validation) run until Wed Dec 23.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Eval Injection:</strong> A program runs text as code, and an attacker can influence that text. Like a calculator that computes any input, even “delete everything”.
+        </div>
+        <div class="callout info"><span class="callout-label">Our take</span> A three-day deadline shows how urgently CISA sees these cases. A mail gateway and a VPN portal are the devices at the edge of the network that anyone on the internet can reach. For the Cisco, F5 and Linux entries we found no CVSS scores and no fix versions; the vendor advisories are the source of choice.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV catalog (retrieved Dec 10)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Latitude.sh: Breach at the bare-metal host <span class="h2-refs">[1]</span></h2>
+        <p>At the cloud and bare-metal provider Latitude.sh, an attacker had access to a back-office database with customer data. Of about 13,000 customer servers checked, 20 physical servers showed unauthorized access, and five of them are compromised. About 3,000 servers had not yet been checked at the time of the report.</p>
+        <p>Latitude.sh locked the API, control plane and VMs. On Dec 9 at 05:47 UTC, the API and portal were running again with restrictions; the VMs were not. Latitude.sh has belonged to Megaport since November 2025. How the attacker got in is open.</p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> Latitude.sh advises customers: change root passwords, check <code>authorized_keys</code> for foreign SSH keys, rotate secrets on the servers. The provider has reset all user access keys.</div>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/">bleepingcomputer.com (Dec 9)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Ivanti ITSM: Maximum severity, fix since November <span class="h2-refs">[1]</span></h2>
+        <p>CVE-2026-126124 is a deserialization flaw in Ivanti IT Service Management. Attackers need no login, and the attack is simple. BleepingComputer calls it “maximum-severity”; the report gives no CVSS score. Ivanti updated the cloud version on Nov 8. On-prem customers need the security update of November 2026 for 2025.3, 2025.4, 2026.1 or 2026.2.</p>
+        <p>Ivanti knows of no attacks. Previdian sees attack attempts on an ITSM honeypot but does not know which flaw is the target.</p>
+        <span class="src">[1] <a href="https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/">bleepingcomputer.com (Dec 9)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Linux 5.10 and 5.15: End of life <span class="h2-refs">[1]</span></h2>
+        <p>The kernel series 5.10 and 5.15 no longer get updates from kernel.org. The last versions are 5.10.276 and 5.15.227. According to heise, 2,366 and 2,264 CVEs respectively remain without a fix. The CIP project maintains 5.10 as SLTS until January 2031. The other LTS series: 6.1 and 6.6 until December 2027, 6.12 and 6.18 until December 2028.</p>
+        <div class="eli5">
+          <strong class="eli5-term">LTS and SLTS:</strong> LTS means the kernel developers maintain a version with fixes for several years. SLTS (Super Long Term) is taken over by the industry initiative CIP for devices that run ten years and longer. Like a car: first the brand's workshop repairs it, afterward only a classic-car specialist.
+        </div>
+        <div class="callout info"><span class="callout-label">Our take</span> For servers with a distribution kernel, the distribution's support counts, not kernel.org. <code>uname -r</code> shows where you stand. If you run a self-built 5.x on an appliance or a router, you now have a real problem.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Linux-Kernel-5-10-und-5-15-RIP-11552971.html">heise.de (Dec 8, 1:05 PM)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>SQLite 3.55.0: Fewer extensions, more tests <span class="h2-refs">[1]</span></h2>
+        <p>SQLite 3.55.0 was released on Dec 8, the previous version 3.54.1 in October. The release removes the extensions <code>dbdump.c</code> and <code>vtshim.c</code>. The project has about 156,000 lines of C code and around 92 million lines of test material. The Register calls it “the project's first release that isn't entirely human-written”; the AI side of that belongs in the ai-dev briefing.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> For SQLite, “not written only by humans” means little as long as the test suite is almost 600 times larger than the code. If you compile in <code>dbdump</code> or <code>vtshim</code>: check the build before updating. We have not read the release notes on sqlite.org.</div>
+        <span class="src">[1] <a href="https://www.theregister.com/databases/2026/12/08/sqlite-3550-ends-the-databases-entirely-human-written-run/5315367">theregister.com (Dec 8)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Python 3.15.3 <span class="h2-refs">[1]</span></h2>
+        <p>Addendum: Python 3.15.3 was released on Dec 8; we missed it yesterday. It is the current stable version. The PSF plans Python 3.16 for Oct 6, 2027. We have not read a changelog.</p>
+        <span class="src">[1] <a href="https://www.python.org/downloads/">python.org/downloads (retrieved Dec 10)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Postgres and Spring: Small steps</h2>
+        <p>No new Postgres core release. In the ecosystem: IvorySQL 6.0 is based on PostgreSQL 19.0 (Dec 5), Pgpool-II 4.8 is in beta 1 (Dec 7), plus pgbadger 13.4 (Dec 5) and HypoPG 1.4.6 (Dec 7).<sup>[1]</sup> At Spring, Spring Tools 5.5.0 for VS Code arrived on Dec 9; Spring Boot and Spring Framework have nothing new.<sup>[2]</sup></p>
+        <span class="src">[1] <a href="https://www.postgresql.org/about/newsarchive/">postgresql.org news archive (retrieved Dec 10)</a> · [2] <a href="https://spring.io/blog">spring.io/blog (retrieved Dec 10)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In brief</h2>
+        <ul>
+          <li><strong>Azure Center for SAP</strong>: CVE-2026-133300 with CVSS 10.0, fixed in the cloud; customers need to do nothing.<sup>[1]</sup> <span class="chip">Global</span></li>
+          <li><strong>Adobe Patch Tuesday</strong>: 116 flaws, including in ColdFusion and Acrobat. Headline only read.<sup>[2]</sup> <span class="chip">Global</span></li>
+          <li><strong>Greens</strong>: data breach around the party convention. Headline only read.<sup>[2]</sup> <span class="chip">DE</span></li>
+          <li><strong>Tails 7.19</strong> has been released.<sup>[2]</sup> <span class="chip">OSS</span></li>
+          <li><strong>c't</strong>: guide to quantum-safe SSH and web.<sup>[2]</sup> <span class="chip">DE</span></li>
+          <li><strong>Emperador</strong>: new ransomware with a tool called SystemKiller. Headline only read.<sup>[3]</sup> <span class="chip">Global</span></li>
+          <li><strong>ClickFix</strong>: A campaign against crypto users abuses the real app OpenCode to give AI agents malicious instructions. The tool as an attack surface is our topic; more in the ai-dev briefing.<sup>[3]</sup> <span class="chip">Global</span></li>
+          <li><strong>LibreOffice</strong>: downloads and donations are rising because Europe distrusts US software. Headline only read.<sup>[4]</sup> <span class="chip">EU</span></li>
+          <li><strong>SAP ECC</strong>: Many customers will run past the end of support in 2027. Headline only read.<sup>[4]</sup> <span class="chip">DE</span></li>
+          <li><strong>Anthropic</strong> blocks AI-assisted cryptanalysis; details in the ai-dev briefing.</li>
+        </ul>
+        <span class="src">[1] <a href="https://www.heise.de/news/Microsoft-Patchday-Attacken-auf-Azure-Patch-fuer-Exchange-Luecke-fehlt-noch-11554223.html">heise.de (Dec 9)</a> · [2] <a href="https://www.heise.de/security/">heise.de/security (Dec 8 to 9)</a> · [3] <a href="https://www.bleepingcomputer.com/news/security/">bleepingcomputer.com/news/security (Dec 9)</a> · [4] <a href="https://www.theregister.com/software/">theregister.com/software (Dec 8)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not checked</h2>
+        <ul>
+          <li>Patch Tuesday figures and the IIS scores come from heise; we did not read the Microsoft list or NVD.</li>
+          <li>Whether HCP Terraform is running again is open. We did not read the bulletin itself today, only the report about it.</li>
+          <li>No CVSS scores for the KEV entries on Cisco, F5, Linux and WhatsApp; no numeric score for Ivanti.</li>
+          <li>Not checked: Java/OpenJDK, Angular, React, Docker, Caddy, Tailscale, EU regulation, Brazil.</li>
+        </ul>
+      </section>
+
+      <section class="news-item">
+        <h2>The list for the week</h2>
+        <ol>
+          <li>HCP Terraform: inventory cloud credentials in workspace variables, plan the rotation.</li>
+          <li>.NET update on all IIS, Exchange and SharePoint hosts before Sat Dec 12.</li>
+          <li>IIS with HTTP/2 before the patch: swap the machineKey.</li>
+          <li>Exchange: check whether the EEMS or EOMT rule is active.</li>
+          <li>Latitude.sh customers: check <code>authorized_keys</code> and root passwords.</li>
+          <li><code>uname -r</code> on everything that has its own kernel.</li>
+        </ol>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Thursday, December tenth. Two days after Patch Tuesday, the biggest story isn't a Microsoft flaw. It's HashiCorp. The case has widened, from the build systems into the cloud.</p>
+  <p>According to BleepingComputer, HashiCorp has suspended its HCP Terraform service. Attackers had gained unauthorized access to the environment. HashiCorp doesn't say when they got in or whether they saw customer data. Self-managed installations are not affected, HashiCorp says, and its review found no unauthorized signing activity. Our advice: if you keep cloud credentials in HCP Terraform, plan to rotate them now.</p>
+  <p>At Microsoft, things are tipping for IIS servers. The .NET flaw NemesIIS, rated nine point eight, is under attack, according to heise. CISA has added it to its catalog of actively exploited flaws, with a deadline of Saturday.</p>
+  <p>Then there's iis2bleed, a flaw in the Windows HTTP driver. Over HTTP two or HTTP three, an attacker can read memory, including the secret key ASP.NET uses to sign its forms. In the lab, thirty-nine requests were enough to get to code execution. No attacks have been reported yet. One important point: the patch does not invalidate a key that has already been stolen.</p>
+  <p>For Exchange, CISA's deadline runs out today, and according to heise there is still no patch. CISA also added six new flaws yesterday, including ones at Cisco, at F5 and in the Linux kernel.</p>
+  <p>At the bare-metal host Latitude.sh, an attacker had access to a customer database and to twenty physical customer servers. Customers are being told to change root passwords and check their SSH keys. Ivanti reports a critical flaw in its IT service software; the fix has been available since November.</p>
+  <p>From the stack: Linux kernels five point ten and five point fifteen have reached end of life, with more than twenty-two hundred open CVEs each, according to heise. SQLite three point fifty-five and Python three point fifteen point three have been released.</p>
+  <p>Tomorrow we'll check whether HashiCorp reopens the service, and whether Microsoft finally delivers a patch for Exchange.</p>
+</div>
+
+</body>
+</html>
