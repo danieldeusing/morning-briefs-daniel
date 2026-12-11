@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-11</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-software">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-11</span>
+  </div>
+  <h1 class="masthead-title">Palo Alto Firewalls: SAML Flaw Under Attack</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Friday, Dec 11. On Dec 10, CISA added four new entries to the KEV catalog: a firewall, a web server, a management console and a build server. For Palo Alto, the vendor itself reports attack attempts. For three of the four entries, the CISA deadline ends this Sunday. On top of that come a first attack attempt on Ivanti ITSM and a breach at DHL. The dev side is quieter: Datadog open-sources its Postgres proxy, and Eclipse and WordPress ship new versions. Our take: this week, the devices at the edge of the network and the CI servers matter most. The keys sit there, and that is where attackers arrive first.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>PAN-OS</strong>: CVE-2026-0342 in SAML login, CVSS 8.3; Palo Alto sees attack attempts. KEV deadline Thu Dec 24. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>FortiAnalyzer/FortiManager</strong>: CVE-2026-147577, CVSS 9.6, no login needed. KEV deadline Sun Dec 13. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>IIS</strong>: CVE-2026-105519, code execution via path tricks, CVSS 8.1. KEV deadline Sun Dec 13. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>TeamCity</strong>: agent takeover CVE-2026-136858 (CVSS 9.1) is now under attack. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Ivanti</strong>: first attack attempt on an ITSM decoy system; VTM has a critical login flaw. <span class="chip">USA</span></li>
+      <li><span class="chip">Sec</span> <strong>DHL</strong>: unauthorized parties reached internal data through two employee accounts; DHL says operations were not disrupted. <span class="chip">DE</span></li>
+      <li><span class="chip good">OSS</span> <strong>PG Proxy</strong>: Datadog releases its Postgres pooler under Apache 2.0. <span class="chip">Global</span></li>
+      <li><span class="chip good">Release</span> <strong>Eclipse 2026-12</strong> with Java 27 without an add-on, <strong>WordPress 7.2</strong> with the "Ipsum" theme. <span class="chip">OSS</span></li>
+      <li><span class="chip">Regulation</span> <strong>CRA</strong>: reporting obligation since Sep 11; from Dec 11, 2027 also for open-source stewards. <span class="chip">EU</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline Horizon</div>
+      <div class="timeline-sub">Fri Dec 11 to Thu Dec 24 — KEV deadlines per the CISA catalog (retrieved Dec 11)</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Fri Dec 11</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today</span><span>Assess the four KEV additions from Dec 10</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sat Dec 12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: .NET Framework CVE-2026-142748</span><span>Cisco Secure Email Gateway, F5 BIG-IP APM, Linux kernel</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Sun Dec 13</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: IIS CVE-2026-105519</span><span>FortiAnalyzer/FortiManager CVE-2026-147577, TeamCity CVE-2026-136858</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 23</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: F5 AI Guardrails, WhatsApp</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu Dec 24</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: PAN-OS CVE-2026-0342</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>PAN-OS: The SAML Check Can Be Tricked</h2>
+        <p>Palo Alto published CVE-2026-0342 on Dec 9 and updated the advisory on Dec 10. The flaw sits in the SAML login of PAN-OS: the firewall does not verify a signature correctly. An attacker without an account can trigger a denial of service. If they repeat the attack, the firewall restarts and goes into maintenance mode.<sup>[1]</sup> The vendor rates the flaw CVSS 4.0 8.3 and the highest urgency. The exploit status is "ATTACKED": Palo Alto knows of attack attempts on unpatched devices without mitigations.<sup>[1]</sup> CISA added the flaw to the KEV catalog on Dec 10, with a deadline of Thu Dec 24.<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">SAML:</strong> A standard for single sign-on. An identity service (such as Entra ID or Okta) issues a signed confirmation: "This person is logged in." The firewall believes it because the signature checks out. Like a bouncer who checks a stamp on your hand. If he checks the stamp badly, a painted stamp at least gets you to the door.
+        </div>
+        <p>Affected are PAN-OS 10.2 to 12.2 and Prisma Access, but not Cloud NGFW. Fixed versions per maintenance release, the newest in each case: 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8 and 10.2.18-h16; older maintenance trains have their own hotfixes; according to the advisory, some fixes are only announced for around Dec 16.<sup>[1]</sup> If you cannot update right away, you have three options: switch SAML profiles for GlobalProtect, management access and Captive Portal to another method; enable threat IDs 510056, 510059 and 510060; restrict access to the management interface to internal addresses. For SAML traffic to the management interface, the threat IDs work only with SSL Decryption enabled; GlobalProtect portal, gateway and Clientless VPN need no decryption. According to Palo Alto, they do not protect the Captive Portal.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> A DoS sounds harmless until the firewall hangs in maintenance mode and the whole office is offline. If you run GlobalProtect with SAML, you are in the target group. The good news: Palo Alto ships a hotfix and a workaround for every branch. A firewall hotfix is a maintenance window, not a project.</div>
+        <span class="src">[1] <a href="https://security.paloaltonetworks.com/CVE-2026-0342">security.paloaltonetworks.com (Dec 9, updated Dec 10)</a> · [2] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (retrieved Dec 11)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: Three Deadlines on Sunday <span class="h2-refs">[1]</span></h2>
+        <div class="eli5">
+          <strong class="eli5-term">KEV catalog:</strong> The list from the US agency CISA of flaws that are proven to be under attack. US federal agencies must patch by a deadline. For everyone else, the list is a good filter: this is not about "could happen" but about "is happening".
+        </div>
+        <p>Besides PAN-OS, three entries were added on Dec 10. For all three, CISA gives only three days, until Sun Dec 13.<sup>[1]</sup></p>
+
+        <h3>IIS: Code Execution via Path Tricks</h3>
+        <p>CVE-2026-105519 is listed in the catalog as a Windows flaw, but it sits in Internet Information Services. According to Microsoft's CVE entry, an attacker without a login can execute code through faulty resolution of equivalent paths. Microsoft gives CVSS 8.1 with high attack complexity.<sup>[2]</sup> The entry appeared on Dec 10 and names fix builds for Windows 10 1607 through Windows Server 2025, for example 10.0.20348.6019 for Server 2022. CISA rates exploitation as "active".<sup>[2]</sup> This is not iis2bleed (CVE-2026-145705) from the Dec 10 brief, but another IIS flaw.</p>
+
+        <h3>FortiAnalyzer and FortiManager: Admin Commands Without Login</h3>
+        <p>CVE-2026-147577 is a login flaw. An attacker without an account can execute code or commands with crafted HTTP or HTTPS requests.<sup>[3]</sup> Fortinet rates it CVSS 9.6. Affected are FortiAnalyzer, FortiManager and the cloud variants in 8.0.1 to 8.0.2 and 7.6.8. According to the CVE entry, an update to 8.0.3 or later, or 7.6.9 or later, fixes it; the entry points to advisory FG-IR-26-290, which itself was not readable.<sup>[3]</sup> The entry appeared on Dec 9, and one day later the flaw was in the KEV catalog.</p>
+
+        <h3>TeamCity: Rogue Build Agents</h3>
+        <p><span class="update-since">Update since Fri Dec 4</span> TeamCity's CVE-2026-136858 was already known as critical; now it is under attack. When a build agent registers, the login can be bypassed; this lets an attacker take over authorized agents. JetBrains gives CVSS 9.1.<sup>[4]</sup> Fixed versions are 2026.3, 2026.2.3 and 2026.1.7.<sup>[4]</sup> CISA warns that builds and secrets can be exposed this way.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> After HashiCorp this week, TeamCity is the second CI case. A build agent gets repo access, signing keys and deploy tokens. Whoever fakes an agent gets them too. A TeamCity server does not belong openly on the internet.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (retrieved Dec 11)</a> · [2] <a href="https://cveawg.mitre.org/api/cve/CVE-2026-105519">cve.org CVE-2026-105519 (Dec 10)</a> · [3] <a href="https://cveawg.mitre.org/api/cve/CVE-2026-147577">cve.org CVE-2026-147577 (Dec 9)</a> · [4] <a href="https://cveawg.mitre.org/api/cve/CVE-2026-136858">cve.org CVE-2026-136858 (Dec 2)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Ivanti: First Attack Attempt on a Decoy <span class="h2-refs">[1]</span></h2>
+        <p><span class="update-since">Update since Thu Dec 10</span> There is a new report on the ITSM flaw CVE-2026-126124 (CVSS 10.0, code execution without login). According to heise, security researchers at Previdian documented an attack attempt on an ITSM decoy system. They do not yet know which flaw the attacker wanted to use. According to heise, Ivanti itself currently knows of no attacks.<sup>[1]</sup></p>
+        <p>Because the flaw is open, heise advises also checking the September fixes for CVE-2026-12744 and CVE-2026-12745. Ivanti updated cloud instances itself on Nov 8; on-prem customers need the November patches for 2025.3, 2025.4, 2026.1 and 2026.2.<sup>[1]</sup></p>
+        <p>The Virtual Traffic Manager is also new. CVE-2026-141275 is critical: an attacker on the network bypasses login and becomes admin. CVE-2026-142393 then lets an admin execute code. Affected is VTM up to 22.9R6; the fix is 22.9R7. Ivanti also advises making the admin interface reachable only internally.<sup>[1]</sup> The CERT-FR bulletin of Dec 9 also confirms the VTM fix.<sup>[2]</sup></p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Sicherheitsupdates-Attacken-auf-Ivanti-ITSM-koennten-bevorstehen-11556066.html">heise.de (Dec 10)</a> · [2] <a href="https://www.defconlevel.com/alert/2026-12-09-multiple-vulnerabilities-in-ivanti-products-09-december-2026">CERT-FR CERTFR-2026-AVI-1704 via defconlevel.com (Dec 9)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Data Incidents in Germany</h2>
+        <h3>DHL: Access via Two Employee Accounts</h3>
+        <p>DHL Group reported unauthorized access to internal systems on Dec 10. According to the dpa report at heise, the unauthorized parties reached information through two employee accounts. A limited amount of business customer data is affected; DHL plans to inform these customers.<sup>[1]</sup> According to DHL, day-to-day operations were not impaired. DHL has stopped the access; the investigation is still ongoing. The report gives no figures on records.<sup>[1]</sup></p>
+        <h3>NIUS: Customer and Payment Data in the Leak</h3>
+        <p>At the NIUS portal, according to heise on Dec 10, several thousand customer records with account numbers and contracts have surfaced. Activists may have used an old vulnerability.<sup>[2]</sup></p>
+        <h3>Greens: Delegate Sees Other People's Data</h3>
+        <p>At the Greens' party conference, a delegate gained access to other people's personal data, heise reports on Dec 9.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> Two employee accounts are enough at DHL, an old vulnerability at NIUS. No zero-day, no state actor. The boring basics remain the way in: MFA, access rights as needed, patches for old systems.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/DHL-meldet-illegalen-Zugriff-auf-interne-Systeme-11556848.html">heise.de (Dec 10)</a> · [2] <a href="https://www.heise.de/news/Neues-Leck-beim-Portal-NIUS-Kunden-und-Bezahldaten-abgeflossen-11556766.html">heise.de (Dec 10)</a> · [3] <a href="https://www.heise.de/news/Datenschutzvorfall-bei-Parteitag-der-Gruenen-11555297.html">heise.de (Dec 9)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>CRA: Exactly This Kind of Case Must Be Reported <span class="h2-refs">[1]</span></h2>
+        <p>Since Sep 11, 2026, manufacturers must report actively exploited vulnerabilities and severe incidents under the Cyber Resilience Act. Reports go through ENISA's Single Reporting Platform, which has run since the same day. A manufacturer reports once; the report goes to the CSIRT of its headquarters, and in most cases ENISA receives it at the same time.<sup>[1]</sup> A year from today, on Dec 11, 2027, open-source stewards join: from then on, reporting obligations under Article 24(3) apply to them as well.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Open-source steward:</strong> An organization that supports an open-source project long term without selling it as a product, for example a foundation. Like a caretaker who maintains the building but does not rent out apartments. The CRA gives it lighter obligations than a manufacturer.
+        </div>
+        <p>Our take: the KEV week shows what the CRA means in practice. Palo Alto, Fortinet, Microsoft and JetBrains have actively exploited flaws. For products on the EU market, since September this is a reportable case. If you sell software in the EU yourself, you should practice the reporting route once before the first real case arrives.</p>
+        <span class="src">[1] <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting">digital-strategy.ec.europa.eu (retrieved Dec 11)</a></span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>PG Proxy: Datadog's Postgres Pooler Goes Open Source <span class="h2-refs">[1][2]</span></h2>
+        <p>On Dec 9, Datadog released PG Proxy under Apache 2.0. The proxy is written in Go and combines connection pooling and read routing for PostgreSQL. Internally at Datadog it replaced PgBouncer, HAProxy and Envoy and runs in front of thousands of database hosts.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Connection pooler:</strong> A service between app and database that keeps a few real connections open and spreads many app requests over them. Postgres starts its own process for each connection, which is expensive. Like a taxi stand: instead of every guest buying their own car, everyone shares the ten taxis.
+        </div>
+        <p>What sets it apart from PgBouncer: it uses multiple CPU cores, optionally sends read-only transactions to replicas and can mirror live traffic to a second database. Tracing goes through OpenTelemetry. Building requires Go 1.26 and CGO.<sup>[1]</sup> heise names the limits openly: early stage, configuration and APIs may change, no SCRAM-SHA-256-PLUS, no direct TLS, no reload on SIGHUP.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> Interesting to test, not for production. PgBouncer is old and single-threaded, but stable. Mirroring live traffic is the real gain: it lets you check a Postgres upgrade against real traffic before you switch over.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Datadog-gibt-seinen-Connection-Pooler-fuer-PostgreSQL-als-Open-Source-frei-11554887.html">heise.de (Dec 9)</a> · [2] <a href="https://github.com/DataDog/pg-proxy">github.com/DataDog/pg-proxy</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Eclipse IDE 2026-12: Java 27 Without an Add-on <span class="h2-refs">[1]</span></h2>
+        <p>According to heise on Dec 10, Java 27 support, still a separate preview add-on in September, is now built in. Java 27 projects can be created, started, debugged and checked for test coverage without extras.<sup>[1]</sup> New is the "Change Record Signature" refactoring: add, delete or reorder the components of a record, and Eclipse adjusts every usage. JUnit measures run times more precisely and shows whether a test is computing or waiting. Git submodules can be updated automatically when switching branches. The packages ship with Java 25.<sup>[1]</sup></p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Eclipse-IDE-2026-12-Java-27-Record-Refactoring-und-besseres-JUnit-Tooling-11556024.html">heise.de (Dec 10)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>WordPress 7.2: "Ipsum" Theme and a Random Endpoint <span class="h2-refs">[1]</span></h2>
+        <p>WordPress 7.2 has been released, according to heise on Dec 10. The new default theme is called Ipsum, the first without a year since Twenty Ten. Appending <code>/?random</code> to the URL opens a random post; it can only be turned off in code via the filter <code>wp_enable_random_content_redirect</code>.<sup>[1]</sup> More important for plugin developers: SVG icons replace the Dashicons icon font in the menu and admin bar, so custom CSS may break. The Abilities API is expanded, and 7.2 supports PHP 8.6.<sup>[1]</sup></p>
+        <span class="src">[1] <a href="https://www.heise.de/news/WordPress-7-2-Neues-Theme-Ipsum-und-Zufalls-Endpunkt-fuer-Blogs-11556156.html">heise.de (Dec 10)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Angular 22.3.3: Fix for SSR Dependency <span class="h2-refs">[1]</span></h2>
+        <p>Angular 22.3.3 was released on Dec 9. The patch updates the domino dependency to prevent a CSS property injection, and fixes a bug where a streaming resource got stuck in the "reloading" state.<sup>[1]</sup> Domino is the DOM implementation Angular uses to build HTML on the server during server-side rendering. If you use SSR, take the patch. On Dec 10, 22.4.0-next.1 followed as a preview.<sup>[1]</sup></p>
+        <span class="src">[1] <a href="https://github.com/angular/angular/releases">github.com/angular/angular/releases (retrieved Dec 11)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Android: One Comes to the Browser, One Goes</h2>
+        <h3>Wasmdroid: Android 17 in a Browser Tab</h3>
+        <p>According to heise on Dec 10, the Wasmdroid project runs Android 17 entirely in a browser tab, with no installation. It is based on the open-source project unkernel.<sup>[1]</sup> An exciting route for app testing without an emulator, but still an experiment for production.</p>
+        <h3>HTC Closes HTCdev</h3>
+        <p>HTC is closing its developer portal HTCdev. Software downloads and bootloader unlocking end there, heise reports on Dec 10.<sup>[2]</sup> For old HTC devices, the road to custom ROMs is practically shut.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Wasmdroid-laesst-Android-17-komplett-im-Browsertab-laufen-11555640.html">heise.de (Dec 10)</a> · [2] <a href="https://www.heise.de/news/HTC-stellt-Unterstuetzung-fuer-Android-Entwickler-ein-11556952.html">heise.de (Dec 10)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In Brief</h2>
+        <p><strong>Exchange CVE-2026-145693:</strong> According to heise on Dec 9, only a workaround and no patch was available on Patch Day.<sup>[1]</sup> We did not check for a newer status today.</p>
+        <p><strong>Post-quantum for web servers:</strong> A heise guide of Dec 9 (heise+) describes how to move Nginx, Caddy, Traefik and OpenSSH to quantum-safe methods.<sup>[2]</sup> We covered the topic in depth on Dec 5.</p>
+        <p><strong>Patch Day in numbers:</strong> The counts differ. Krebs cites at least 1,326 flaws, 105 of them critical.<sup>[3]</sup></p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Microsoft-Patchday-Attacken-auf-Azure-Patch-fuer-Exchange-Luecke-fehlt-noch-11554223.html">heise.de (Dec 9)</a> · [2] <a href="https://www.heise.de/ratgeber/Schilde-hoch-Webserver-und-SSH-auf-quanten-sichere-Verschluesselung-umstellen-11551192.html">heise.de (Dec 9)</a> · [3] <a href="https://krebsonsecurity.com/?p=74762">krebsonsecurity.com (Dec 8)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not Checked</h2>
+        <div class="callout warn"><span class="callout-label">Gaps</span> Chrome: Google published an "Early Stable Update for Desktop" on Dec 9; version numbers and the number of fixes were not readable on the page. NVD values for the four KEV additions: not retrievable, the scores above come from the vendors (CNA). PostgreSQL, JDK, React, Docker, SQLite and BR-Tech: not checked today.</div>
+      </section>
+
+      <section class="news-item">
+        <h2>This Week's List</h2>
+        <ul>
+          <li>PAN-OS with SAML: apply the hotfix or switch SAML profiles.</li>
+          <li>FortiAnalyzer/FortiManager 8.0.1–8.0.2 and 7.6.8: update to 8.0.3+ or 7.6.9+ (reference: advisory FG-IR-26-290).</li>
+          <li>IIS hosts: check the fix build for CVE-2026-105519.</li>
+          <li>TeamCity: move to 2026.3, 2026.2.3 or 2026.1.7.</li>
+          <li>Ivanti VTM: move to 22.9R7; ITSM on-prem: November patch.</li>
+        </ul>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Friday, December eleventh. Today's software news is all about security: CISA has added four new flaws to its catalog of actively exploited vulnerabilities, and for three of them the deadline falls this Sunday.</p>
+  <p>The biggest story comes from Palo Alto. The SAML login in the PAN-OS firewall software has a flaw that mishandles signature checks. An attacker with no account can knock the firewall offline, until it restarts and gets stuck in maintenance mode. Palo Alto itself is aware of attack attempts. There are hotfixes for every branch, and as a stopgap, you can move away from SAML.</p>
+  <p>The three Sunday deadlines cover a flaw in Microsoft's IIS web server, a critical flaw in FortiAnalyzer and FortiManager with a score of nine point six, and TeamCity. With TeamCity, an attacker can pose as a build agent. After HashiCorp, that's the second attack on CI systems this week.</p>
+  <p>There's an update on Ivanti. Researchers at Previdian spotted a first attack attempt on a decoy ITSM system. Ivanti says it knows of no attacks yet. New is a critical flaw in the Virtual Traffic Manager; the fix is version twenty-two point nine R seven.</p>
+  <p>In Germany, DHL reports unauthorized access to internal systems. The attackers got in through two employee accounts, and business customer data is affected. According to DHL, parcel operations kept running normally.</p>
+  <p>On the developer side, Datadog is releasing its PostgreSQL proxy, PG Proxy, under the Apache license. At Datadog it replaces PgBouncer, and it can mirror live traffic to a second database. It's still early, but interesting for upgrade testing. Also out: Eclipse 2026-12 with Java twenty-seven built in, and WordPress seven point two with the new Ipsum theme.</p>
+  <p>And one date to remember: a year from today, on December eleventh, twenty twenty-seven, open-source stewards also become subject to reporting obligations under the Cyber Resilience Act. Manufacturers have been reporting since September.</p>
+  <p>The first KEV deadlines run out tomorrow and over the weekend. The next brief will check whether Palo Alto, Fortinet and Microsoft share new details about the attacks.</p>
+</div>
+
+</body>
+</html>
