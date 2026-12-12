@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-12</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-software">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-12</span>
+  </div>
+  <h1 class="masthead-title">Vite Dev Server: CISA Reports Active Attacks</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Saturday, Dec 12. A frontend tool from the daily routine of almost every web developer is now in the KEV catalog: on Dec 11, CISA added the Vite flaw CVE-2026-140097. The fix has been out since November; the risk sits in a dev server that is exposed to the network. HashiCorp has new details on the breach, Samba closes a critical hole in SMB authentication, and four KEV deadlines expire today. Our view: this week showed that attackers strike where developers work, in CI, build agents, and now the dev server. The developer machine is production infrastructure.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Vite</strong>: CVE-2026-140097, CVSS 4.0 9.1, code execution through a network-exposed dev server. In KEV since Dec 11, deadline Mon Dec 14. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>HashiCorp</strong>: HCP Terraform and HCP Waypoint offline since Dec 9; HashiCorp sees no compromised packages. Advice: pin versions, pause auto-updates. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Samba 4.25.3 / 4.24.10 / 4.23.14</strong>: re-authenticate SMB sessions as another user, CVSS 9.8 according to heise. <span class="chip">OSS</span></li>
+      <li><span class="chip">Sec</span> <strong>KEV deadlines today</strong>: NemesIIS (.NET/IIS), Cisco Secure Email Gateway, F5 BIG-IP APM, Linux kernel. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Exchange CVE-2026-145693</strong>: CVE record updated on Dec 11, but still names no fix status. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Greece</strong>: attacks on ministries and the Taxisnet tax platform; password change as a precaution. <span class="chip">EU</span></li>
+      <li><span class="chip">Infra</span> <strong>Post-quantum</strong>: Bitcoin "cracked in 21 seconds" – on paper only. Tailscale has protected handshakes with ML-KEM-768 since 1.106. <span class="chip">Global</span></li>
+      <li><span class="chip">OSS</span> <strong>oss-security</strong>: new reports on Xen, Apache Velocity, Apache Camel Kamelets and Perl XML modules. <span class="chip">Global</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline Horizon</div>
+      <div class="timeline-sub">Sat Dec 12 to Thu Dec 24 — KEV deadlines per the CISA catalog (version 2026.12.11, retrieved Dec 12)</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Sat Dec 12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today: four KEV deadlines</span><span>.NET Framework CVE-2026-142748 (NemesIIS), Cisco Secure Email Gateway CVE-2026-131530</span><span>F5 BIG-IP APM CVE-2026-145717, Linux kernel CVE-2026-52910</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Sun Dec 13</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: IIS CVE-2026-105519</span><span>FortiAnalyzer/FortiManager CVE-2026-147577, TeamCity CVE-2026-136858</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Mon Dec 14</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: Vite CVE-2026-140097</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 23</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: F5 AI Guardrails CVE-2026-144435, WhatsApp CVE-2026-23871</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu Dec 24</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: PAN-OS CVE-2026-0342</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Vite: The Dev Server Is Under Attack</h2>
+        <p>CISA added CVE-2026-140097 to the KEV catalog on Dec 11 and gives US federal agencies until Mon Dec 14.<sup>[1]</sup> That means the flaw counts as actively exploited. The entry does not say who is attacking or how.</p>
+        <div class="eli5">
+          <strong class="eli5-term">KEV catalog:</strong> The list from the US agency CISA of flaws that are proven to be under attack. For everyone outside US government, it is a good filter. Like a weather service that does not report "storm possible" but "storm is here".
+        </div>
+        <p>The bug sits in the dev server. For two virtual modules (<code>__vite-browser-external:</code> and <code>__vite-optional-peer-dep:</code>), Vite embeds module IDs from the request into generated JavaScript without escaping them. An unauthenticated attacker can use this to read local files and run code in the dev server process.<sup>[2]</sup> GitHub rates it CVSS 4.0 9.1 ("critical").<sup>[2]</sup> Affected are Vite from 4.0.0; the fixes are 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7, plus vite-plus 1.5.1.<sup>[2][3]</sup> The GitHub advisory dates from Nov 10, the NVD entry from Nov 30.<sup>[2][3]</sup></p>
+        <p>The key condition: only a dev server that you deliberately expose to the network is vulnerable, that is, with <code>--host</code> or <code>server.host</code>.<sup>[3]</sup> The advisory lists no workaround. For Vite 8.3.7 and 8.2.5, the fix depends on Rolldown 1.2.17.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our view</span> "Only with <code>--host</code>" sounds like an edge case. It is not. In Docker and devcontainer setups, the dev server has to listen on 0.0.0.0, or the browser cannot reach it. Add preview environments and the dev server on a cloud VM, "just for a quick test". If you use Angular, React or Vue with Vite: check your version today, update the lockfile. A dev server never belongs openly on the internet, not even through a tailnet with devices you do not control.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097">cisa.gov KEV (Dec 11, retrieved Dec 12)</a> · [2] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097">nvd.nist.gov (Nov 30)</a> · [3] <a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7">GHSA-p4f5-76q4-ffq7 (Nov 10)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>HashiCorp: What Terraform and Vault Users Should Do Now <span class="h2-refs">[1][2][3]</span></h2>
+        <p><span class="update-since">Update since Thu Dec 10</span> heise summarizes the situation on Dec 11. On Dec 5, sensitive data leaked at HashiCorp. Two bot accounts pushed crafted branches into GitHub repositories, according to heise at Consul, Vault, HCP and others. The targets were GitHub tokens, passwords and package-signing keys. On Dec 9 at around 5 p.m., HashiCorp took HCP Terraform and HCP Waypoint offline.</p>
+        <p>Aikido counts twelve affected repositories; from the CI of six of them (including Vault, Packer and the AWS, Google and Azure providers), credentials leaked. Aikido headlines it as "stolen release keys". According to heise, HashiCorp sees no compromised packages and no unauthorized use of the signing key. Both can be true: stolen does not mean used. According to HashiCorp's status page (Dec 12), a small subset of customers is affected and was notified directly; HCP Terraform stays suspended.<sup>[3]</sup> Whether data actually leaked is not confirmed.</p>
+        <p>Both sources give the same advice: pause automatic updates, pin versions, keep <code>.terraform.lock.hcl</code>, use only packages from before Dec 5, and check your own logs for unusual access. Anyone who runs Terraform or Vault themselves was not affected by the HCP access.</p>
+        <div class="callout info"><span class="callout-label">Our view</span> The lockfile is your best friend this week. Otherwise a <code>terraform init -upgrade</code> in the CI pipeline pulls exactly the provider that nobody can trust right now. Upgrades wait until HashiCorp reports the incident as resolved.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/HashiCorp-Angreifer-kapern-Bot-Accounts-und-greifen-GitHub-Repositories-an-11558108.html">heise.de (Dec 11, 3:23 p.m.)</a> · [2] <a href="https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk">aikido.dev (as of Dec 10)</a> · [3] <a href="https://status.hashicorp.com/">status.hashicorp.com (Dec 12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: Four Deadlines End Today <span class="h2-refs">[1]</span></h2>
+        <p>For four entries from Dec 9, the CISA deadline ends today, Sat Dec 12.<sup>[1]</sup></p>
+        <h3>NemesIIS: .NET Flaw in IIS</h3>
+        <p><span class="update-since">Update since Thu Dec 10</span> CVE-2026-142748 is a code injection in the .NET Framework, NVD score CVSS 9.8 (source: Microsoft). An unauthenticated attacker can exploit it over the network (vector AV:N/PR:N).<sup>[2]</sup> Affected are IIS with ASP.NET Framework on Windows Server 2012 through 2025; according to Help Net Security, VulnCheck speaks of millions of reachable hosts, and watchTowr saw attack attempts.<sup>[3]</sup> The fix came on Patch Tuesday, Dec 8.</p>
+        <h3>Cisco Secure Email Gateway: Root via SMTP Header</h3>
+        <p>CVE-2026-131530: according to the KEV entry, crafted SMTP headers lead to commands as root without authentication.<sup>[1]</sup> The fix: Anti-Spam engine 3.13.3-118 or later (Cisco advisory cisco-sa-esa-code-inj-8zUTerfW, published Dec 9). If auto-update is off, update the engine manually.<sup>[4]</sup></p>
+        <h3>F5 BIG-IP APM and Linux Kernel</h3>
+        <p>CVE-2026-145717 is an eval injection in the VDI profile of BIG-IP APM. CVE-2026-52910 is a race with use-after-free in BPF reuseport in the Linux kernel; a local attacker uses it to escalate privileges.<sup>[1]</sup></p>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (retrieved Dec 12)</a> · [2] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">nvd.nist.gov (Dec 8)</a> · [3] <a href="https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748-december-2026-patch-tuesday/">helpnetsecurity.com (Dec 9)</a> · [4] <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW">cisco.com (Dec 9)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Samba: Sessions with a Different User</h2>
+        <p>On Dec 10, Samba released the security releases 4.25.3, 4.24.10 and 4.23.14. The project page lists four CVEs: CVE-2026-110538, CVE-2026-120972, CVE-2026-126983 and CVE-2026-120378.<sup>[1]</sup> On Dec 11, heise lists further entries and the scores:<sup>[2]</sup></p>
+        <ul>
+          <li><strong>CVE-2026-120972</strong> (CVSS 9.8): Clients can re-authenticate an existing SMB session as a different user.</li>
+          <li><strong>CVE-2026-110538</strong> (CVSS 8.8): In Samba AD, normal machine accounts with LDAP access read and change entries.</li>
+          <li><strong>CVE-2026-126983</strong> (CVSS 8.1): Nonce reuse with AES-128-GMAC, which Samba has preferred for SMB 3.1.1 signatures since 4.15.</li>
+          <li><strong>CVE-2026-125628</strong> (CVSS 7.5): The LDAP server in the AD DC crashes without authentication.</li>
+          <li>Plus three medium flaws in LDAP and winbindd.</li>
+        </ul>
+        <div class="eli5">
+          <strong class="eli5-term">Nonce:</strong> A number that an encryption scheme may use only once. Like a one-time passcode: if the same one shows up twice, an attacker can learn something about the secret from the two operations. With GMAC, in the worst case they can then forge signatures.
+        </div>
+        <div class="callout info"><span class="callout-label">Our view</span> If you run Samba as an AD domain controller, most of this list applies to you. If you only have Samba as a file share in a NAS, wait for the vendor's firmware update and check whether the share is reachable from outside the LAN at all.</div>
+        <span class="src">[1] <a href="https://www.samba.org/samba/latest_news.html">samba.org (Dec 10)</a> · [2] <a href="https://www.heise.de/news/Sicherheitsreleases-Samba-Updates-stopfen-kritische-Sicherheitsluecke-11557639.html">heise.de (Dec 11, 1:16 p.m.)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Microsoft: What Is Still Open After Patch Tuesday</h2>
+        <h3>IIS: Unscheduled Update</h3>
+        <p><span class="update-since">Update since Fri Dec 11</span> On Dec 11, heise reports an out-of-band Windows update for another actively attacked IIS flaw: CVE-2026-105519, CVSS 8.1, rated critical by Microsoft.<sup>[1]</sup> It is a path-equivalence bug in IIS; an unauthenticated attacker can execute code. It is exploitable only with ASP.NET Forms authentication plus configured access restrictions. The flaw has been in the KEV catalog since Dec 10, deadline Sun Dec 13.<sup>[2]</sup></p>
+        <h3>Exchange: Still No Fix Status</h3>
+        <p>The CVE record for CVE-2026-145693 (OWA, CVSS 9.3) was updated on Dec 11 at 8:51 p.m. UTC. It still lists Exchange Server Subscription Edition only as "affected" and names no fix version.<sup>[3]</sup> According to Borncity from Dec 9, there is only the mitigation via EOMS/EOMT.<sup>[4]</sup> A crafted email runs script in the OWA session; the KEV deadline expired on Dec 10.</p>
+        <h3>Patch Tuesday: Three Counts</h3>
+        <p>How big Patch Tuesday on Dec 8 was depends on the source: Techgefrickel (via Borncity) counts 1,329 flaws, 107 of them critical; Tenable 1,323, 102 of them critical; BleepingComputer 1,541.<sup>[4]</sup> All agree on one thing: over 1,300.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Admin-Sonderschichten-Weitere-IIS-Luecke-mit-ungeplantem-Windows-Update-11557012.html">heise.de (Dec 11)</a> · [2] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (retrieved Dec 12)</a> · [3] <a href="https://cveawg.mitre.org/api/cve/CVE-2026-145693">cve.org CVE-2026-145693 (updated Dec 11)</a> · [4] <a href="https://borncity.com/news/microsoft-patchday-1-329-sicherheitsluecken-und-zwei-aktive-zero-days/">borncity.com (Dec 9)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Greece: Attacks on E-Government <span class="h2-refs">[1]</span></h2>
+        <p>According to heise on Dec 11, cyberattacks hit the foreign and justice ministries as well as core systems for digital administration and taxes. At the center is the General Secretariat GGPS, which runs the technology for gov.gr and the Taxisnet tax portal. Around 8.9 million taxpayers use Taxisnet. The authorities ask people to change their passwords but call it a pure precaution; a data leak is not confirmed. According to heise, the attack on the foreign ministry was attributed to Chinese groups; the current wave is largely unexplained.</p>
+        <div class="callout info"><span class="callout-label">Our view</span> One login for all government services is convenient and a single target. That goes for BundID and ELSTER just as much. If you have such an account: your own password, a second factor, and phishing emails about "change your password" are guaranteed in the coming days.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Cyberangriffe-in-Griechenland-Millionen-Buerger-sollen-Passwoerter-aendern-11558340.html">heise.de (Dec 11, 7:35 p.m.)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Post-Quantum: Paper Attack, Real Protection</h2>
+        <h3>Bitcoin "in 21 Seconds"</h3>
+        <p>According to a c't report at heise on Dec 11, networked quantum computers could break the cryptography behind Bitcoin in 21 seconds, per a research manuscript. The required hardware does not exist.<sup>[1]</sup> The title says it itself: "on paper".</p>
+        <h3>Tailscale 1.106.5</h3>
+        <p>Tailscale released version 1.106.5 on Dec 11. Since 1.106.3 (Dec 2), WireGuard handshakes between peers from 1.106 on use ML-KEM-768 against "store now, decrypt later".<sup>[2]</sup> For the Kubernetes operator, security fix TS-2026-019 requires at least 1.106.3 of tailscale/k8s-proxy.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Our view</span> The 21 seconds is a headline, not a danger today. The real danger is traffic recorded today and decrypted in ten years. ML-KEM helps against that, and with Tailscale you get it with an update. Bring all nodes to 1.106+, and the tailnet is post-quantum protected.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Google-knackt-Bitcoin-in-21-Sekunden-auf-dem-Papier-11557804.html">heise.de (Dec 11, 2:39 p.m.)</a> · [2] <a href="https://tailscale.com/changelog">tailscale.com/changelog (as of Dec 11)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>From oss-security: Xen, Velocity, Perl <span class="h2-refs">[1]</span></h2>
+        <p>The oss-security mailing list carried these reports from Dec 10 to Dec 12. We checked only the subject lines; scores and fix versions are in the emails.</p>
+        <ul>
+          <li><strong>Xen</strong>: XSA-544 to XSA-547 (CVE-2026-145923 to CVE-2026-145927) affect not the hypervisor but the Linux front-end and back-end drivers in Xen guests and Dom0. For the hypervisor itself, XSA-549 to XSA-551 (CVE-2026-142566 to CVE-2026-142568, x86) came out on Dec 11. Relevant for anyone who runs their own Xen hosts.</li>
+          <li><strong>Apache Velocity</strong>: CVE-2026-136121. The template engine is inside many older Java applications.</li>
+          <li><strong>Apache Camel Kamelets</strong>: CVE-2026-132172, TLS verification turned off.</li>
+          <li><strong>Perl</strong>: XML::Parser CVE-2026-149992, XML::LibXML CVE-2026-8246.</li>
+        </ul>
+        <span class="src">[1] <a href="https://www.openwall.com/lists/oss-security/">openwall.com/lists/oss-security (retrieved Dec 12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In Brief</h2>
+        <p><strong>Passport data:</strong> A US security researcher claims to have access to passport data of politicians and celebrities; the British government is looking into the case, heise reports on Dec 11.<sup>[1]</sup></p>
+        <p><strong>FortiAnalyzer/FortiManager score:</strong> For CVE-2026-147577, the NVD lists CVSS 9.8 (source: Fortinet PSIRT).<sup>[2]</sup> Yesterday we cited 9.6 from the CVE record. The flaw is critical either way; the KEV deadline ends Sun Dec 13.</p>
+        <p><strong>Python:</strong> 3.15.3 and 3.14.11 on python.org since Dec 8.<sup>[3]</sup> We had that on Dec 10.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Passdaten-von-Politikern-und-Promis-London-prueft-moegliches-Datenleck-11557767.html">heise.de (Dec 11)</a> · [2] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577">nvd.nist.gov (Dec 9)</a> · [3] <a href="https://www.python.org/downloads/">python.org/downloads (retrieved Dec 12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not Checked</h2>
+        <div class="callout warn"><span class="callout-label">Gaps</span> Chrome 153: reports of a V8 zero-day without a dated primary source, so not included here. IIS2Bleed (CVE-2026-145705): from search snippets only. PostgreSQL news (404), OpenJDK advisories (403), React, Docker, SQLite, BSI and BR-Tech: not retrieved today. The KEV catalog was only partly read.</div>
+      </section>
+
+      <section class="news-item">
+        <h2>The Weekend List</h2>
+        <ul>
+          <li>Vite: update to 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7; do not expose the dev server to the open network with <code>--host</code>.</li>
+          <li>Terraform/Vault: keep the lockfile, no provider upgrades, pause auto-updates.</li>
+          <li>Samba: update to 4.25.3, 4.24.10 or 4.23.14; AD DCs first.</li>
+          <li>IIS with ASP.NET Framework: check the December patch and the unscheduled update.</li>
+          <li>Exchange with OWA: keep the EOMS/EOMT mitigation active.</li>
+          <li>Tailscale: all nodes on 1.106+.</li>
+        </ul>
+      </section>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Saturday, December twelfth. Today we're looking at a tool that almost every web developer starts every day: the Vite dev server. Since yesterday, the US agency CISA has listed a Vite flaw in its catalog of actively exploited vulnerabilities.</p>
+  <p>The bug is in the dev server. If you expose it to the network with the host option, you open the door to an attacker who doesn't need to log in: they can read local files and run code. GitHub rates it nine point one out of ten. Fixes have been out since November for every branch from six to eight. And a warning: in Docker and devcontainers, the dev server almost always listens on the network. The agency's deadline ends Monday.</p>
+  <p>There are new details on HashiCorp. According to heise, sensitive data leaked on December fifth, two bot accounts attacked GitHub repositories, and HCP Terraform has been offline since Wednesday. So far, HashiCorp sees no tampered packages. According to its status page, a small subset of customers is affected and was notified directly. The advice stands: pin your versions, keep your lockfile, and let upgrades wait.</p>
+  <p>Samba has released new versions. According to heise, the most serious flaw lets someone re-authenticate an existing SMB session as a different user, with a score of nine point eight. If you run Samba as a domain controller, update that first.</p>
+  <p>Four deadlines in the catalog expire today, including the NemesIIS flaw in the dot-net Framework and a root flaw in Cisco's email gateway; there, an update of the anti-spam engine helps. For Exchange, there's still no confirmed fix, only Microsoft's mitigation.</p>
+  <p>In Greece, cyberattacks hit ministries and the Taxisnet tax portal. Authorities are asking people to set new passwords as a precaution. A data leak is not confirmed.</p>
+  <p>And on the subject of quantum: a manuscript calculates that networked quantum computers could crack Bitcoin in twenty-one seconds. The hardware for that doesn't exist. More important for today: Tailscale already protects its connections against future quantum attacks, starting with version one point one-oh-six.</p>
+  <p>Tomorrow the deadlines for IIS, Fortinet and TeamCity run out. The next brief will look at whether Microsoft delivers an Exchange fix and whether HashiCorp brings HCP Terraform back online.</p>
+</div>
+
+</body>
+</html>
