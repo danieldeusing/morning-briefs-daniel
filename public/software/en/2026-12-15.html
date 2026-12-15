@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-15</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+<body class="cat-software">
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-15</span>
+  </div>
+  <h1 class="masthead-title">HCP Terraform: six days offline, restart announced</h1>
+</header>
+<main class="shell">
+  <section class="tldr">
+    <p class="lead">Tuesday, Dec 15. HashiCorp shut down HCP Terraform on Dec 9 after a breach. Its return was announced for Monday evening (US East Coast); when we checked today, the incident still read "Investigating". We also catch up on what piled up over the last few days: Microsoft's Patch Tuesday with an unpatched Exchange flaw, Chrome's farewell to P-256 CA keys, Firefox 162 and new Python releases. Our take: this week shows the same pattern twice. A central service everyone trusts (an infrastructure SaaS, a mail server) becomes the way in. If you use such services, know beforehand which keys live there.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>HCP Terraform</strong>: shut down since Dec 9 after unauthorized access. Restart announced for Mon Dec 14, 8 p.m. ET. Self-managed Terraform and Vault not affected, per HashiCorp. <span class="chip">USA</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Microsoft Patch Tuesday Dec 8</strong>: over 1,300 fixes, the counts differ. The Exchange zero-day CVE-2026-145693 has no fix yet, only a mitigation. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>France</strong>: attack on the Direction générale du Trésor via a "récente faille critique" in a Microsoft application. <span class="chip">EU</span></li>
+      <li><span class="chip">Web</span> <strong>Chrome</strong> will distrust CA keys with ECDSA P-256 from March 15, 2027. Let's Encrypt is not affected; ACME clients are switching to P-384. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>KEV</strong>: no new entries since Dec 11. Next deadlines: Acronis (Dec 17), F5 and WhatsApp (Dec 23), PAN-OS (Dec 24). <span class="chip">USA</span></li>
+      <li><span class="chip">Sec</span> <strong>Kryptos Logic</strong>: a US firm allegedly supplied exploits for the Predator spyware, according to Lighthouse and Amnesty. <span class="chip">USA</span></li>
+      <li><span class="chip good">Browser</span> <strong>Firefox 162</strong> (Dec 8): streaming uploads with <code>fetch()</code>, push messages without a service worker. <span class="chip">Global</span></li>
+      <li><span class="chip good">Release</span> <strong>Python 3.15.3 and 3.14.11</strong> (Dec 8): maintenance releases, not a security release per python.org. <span class="chip">OSS</span></li>
+      <li><span class="chip">OSS</span> <strong>Linux 7.4-rc7</strong>: Torvalds wants to wrap up before the holidays. 7.4 or rc8 expected on Sun Dec 20. <span class="chip">OSS</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline Horizon</div>
+      <div class="timeline-sub">Tue 12/15 to Thu 12/24 — KEV deadlines per CISA catalog 2026.12.11, kernel date is an estimate</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today hot">
+        <div class="tl-date">Tue 12/15</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today: check whether HCP Terraform is running again</span><span>Announced for Mon 12/14, 8 p.m. ET (Tue 12/15, 2 a.m. CET / Mon 10 p.m. Brasília)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu 12/17</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: Acronis Backup CVE-2026-87887</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sun 12/20</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Expected: Linux 7.4 or an rc8</span><span>Estimate based on the Sunday cadence, not a date from Torvalds</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed 12/23</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadlines: F5 AI Guardrails CVE-2026-144435, WhatsApp CVE-2026-23871</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu 12/24</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: PAN-OS CVE-2026-0342</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>HCP Terraform: breach, six days of downtime</h2>
+        <p>The chain starts on Dec 5 at 13:59 UTC. According to Aikido, two bot accounts (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) pushed workflows and Go tests that harvest secrets into 12 HashiCorp repositories. In at least six of them, credentials left the CI, including Vault, Packer and the Terraform providers for AWS, Google and Azure.<sup>[1]</sup> HashiCorp published bulletin HCSEC-2026-64 on Dec 7. On Dec 8 the company said there was no evidence that a signing key had leaked.<sup>[1]</sup></p>
+        <p>On Dec 9 at 16:13 UTC came the second notice: unauthorized access in the HCP Terraform environment itself. HashiCorp shut the service down to contain it. How the attacker got in and whether he read secrets or state is open. HashiCorp does not say whether the two incidents are connected.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Terraform state:</strong> The file where Terraform records which servers, databases and networks it has built. Like a warehouse's inventory book. The catch: that book often also holds passwords and API tokens, for example a database's initial password.
+        </div>
+        <p><span class="update-since">As of Dec 15</span> The status page says: "We expect return to service will be achieved by 8pm Eastern/5pm Pacific on Monday December 14, 2026." When we checked today, the incident still read "Investigating", and we saw no restart notice.<sup>[2]</sup> HCP Vault Dedicated is also running with limits: existing clusters work, but new clusters, restores and upgrades are blocked.<sup>[2]</sup> On Hacker News, "HCP Terraform is still down after the weekend" stood at 596 points today.<sup>[3]</sup></p>
+        <p>Not affected, per HashiCorp: "Self-managed and on-premises Vault, Terraform, Packer, Boundary, Consul and Nomad". Releases on releases.hashicorp.com and the HashiCorp providers in the registry were checked, per the bulletin.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> Six days without <code>plan</code> and <code>apply</code> is an outage for any team. The bigger risk, though, is the state: put it in a SaaS and you put secrets there too. Two things make sense today, even if you are not an HCP customer. First: a list of all credentials sitting in workspaces, variable sets and state, with an owner and a way to rotate each. Second: commit <code>.terraform.lock.hcl</code> and pause automatic provider upgrades until the situation is clear.<sup>[1]</sup> Your own state backend (S3-compatible, with locking) is no cure-all, but an outage there only hits you.</div>
+        <span class="src">[1] <a href="https://aikido.dev/blog/hcp-terraform-unauthorized-access">aikido.dev (Dec 9, retrieved Dec 15)</a> · [2] <a href="https://status.hashicorp.com">status.hashicorp.com (retrieved Dec 15)</a> · [3] <a href="https://news.ycombinator.com/">news.ycombinator.com (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Microsoft Patch Tuesday: lots of volume, one open hole</h2>
+        <p>The last Patch Tuesday of the year came on Dec 8. The counts differ: Security Affairs reports 1,329 flaws, BleepingComputer, via Windows Report, 1,541 flaws and four zero-days.<sup>[1][2]</sup> The sources apparently count differently; we give no number of our own. They agree on two flaws that are already under attack.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Zero-day:</strong> A flaw that attackers exploit before a fix exists. The vendor had "zero days" of lead time. Like a burglar who copied the key before the landlord knows there's a problem.
+        </div>
+        <p><strong>Exchange, CVE-2026-145693:</strong> cross-site scripting in Exchange Server and Outlook on the web, exploitable without login. Microsoft disclosed the flaw on Dec 6; there is no fix yet. Per a ZDI quote at Security Affairs: "There is a mitigation that you need to apply while they continue working on a fix."<sup>[1]</sup> CISA added it to the KEV catalog on Dec 7.<sup>[3]</sup></p>
+        <p><strong>Azure API Management, CVE-2026-139934:</strong> broken authorization in the Classic tiers; attackers reached admin actions and secrets, including from linked Key Vaults. Microsoft fixed it on the cloud side. Customers should still rotate possibly exposed credentials.<sup>[1]</sup></p>
+        <p>On top of that comes a .NET Framework flaw (CVE-2026-142748, code injection), in the KEV since Dec 9. CISA marks it "Known" for ransomware use.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> The patch count is noise. The news is Exchange: a mail server that can be attacked through the browser without login, and no date yet for the fix. If you still run your own Exchange, set the mitigation today and then check that it still holds. For APIM: the fix in the cloud does not delete stolen keys.</div>
+        <span class="src">[1] <a href="https://securityaffairs.com/205030/security/microsoft-december-patch-tuesday-fixes-1329-vulnerabilities-including-two-zero-days.html">securityaffairs.com (Dec 9)</a> · [2] <a href="https://windowsreport.com/microsoft-fixed-1541-vulnerabilities-and-four-zero-days-with-december-2026-patch-tuesday-updates/">windowsreport.com (Dec. 2026)</a> · [3] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV 2026.12.11 (retrieved Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>France: attack on the Treasury <span class="h2-refs">[1]</span></h2>
+        <p>On Dec 11 (press release no. 1323), the French Ministry of the Economy reported a cyberattack on the IT system of the Direction générale du Trésor. It took place in the night of Dec 9 to 10. The attacker "a exploité une récente faille critique liée à un applicatif Microsoft". Services were taken offline as a precaution. The release does not say whether data was exfiltrated.</p>
+        <p>The ministry does not say which Microsoft product it was. The Exchange flaw above is close in time, but a connection is not documented.</p>
+        <span class="src">[1] <a href="https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/">presse.economie.gouv.fr (Dec 11)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Chrome and P-256: what breaks on March 15, 2027</h2>
+        <p>Google announced on Dec 3: from March 15, 2027, Chrome will no longer trust CA keys with ECDSA P-256.<sup>[2]</sup> Google has contacted all affected CAs.<sup>[1]</sup> For website operators this means: check your certificate chain. If an intermediate certificate with P-256 sits there, a replacement from the CA or host is needed.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Certificate chain:</strong> Your server certificate is signed by an intermediate CA, which in turn is signed by a root CA. The browser checks every link. Like an ID that is only valid if the issuing authority is genuine too. Chrome will soon declare authorities with a certain stamp type (P-256) invalid.
+        </div>
+        <p>Let's Encrypt is not affected, per SSLBoard: the ECDSA chain runs through YE1 or YE2 and root YE to ISRG Root X2, all P-384.<sup>[2]</sup> The only P-256 key is then your own server key. The March rule does not touch it, but Google writes: "We strongly encourage website operators to migrate their own server's keys away from ECDSA P-256".<sup>[1]</sup> On Dec 3, Let's Encrypt asked ACME clients to default to 384 bits for ECDSA. Certbot, acme.sh, lego and instant-acme have already switched their default, per SSLBoard.<sup>[2]</sup></p>
+        <p>In practice: with Certbot, <code>--key-type ecdsa --elliptic-curve secp384r1</code> forces a P-384 key, with acme.sh <code>--keylength ec-384</code>. Heads up with <code>reuse_key</code>: the old key then survives the renewal.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> If you use Let's Encrypt, you have no problem on March 15. If you have certificates from commercial CAs or from corporate PKIs with a public root, look at the chain now, not in March. Moving your own server key to P-384 costs almost nothing at the next renewal. In Caddy, the global option <code>key_type</code> controls it. Caddy has had no new release since 2.11.9 (Nov 5).<sup>[3]</sup></div>
+        <span class="src">[1] <a href="https://helpnetsecurity.com/2026/12/04/google-chrome-ca-trust-changes">helpnetsecurity.com (Dec 4)</a> · [2] <a href="https://sslboard.com/blog/p384-certificates-lets-encrypt.md/">sslboard.com (Dec 12)</a> · [3] <a href="https://github.com/caddyserver/caddy/releases">github.com/caddyserver (retrieved Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV situation: quiet since Friday <span class="h2-refs">[1]</span></h2>
+        <p>The catalog is at version 2026.12.11, so there have been no new entries since Friday. From Dec 3 to 11, 16 were added. Besides the Microsoft flaws above, it lists, among others: Cisco Secure Email Gateway (CVE-2026-131530), F5 BIG-IP APM (CVE-2026-145717), a race condition in the Linux kernel at BPF reuseport (CVE-2026-52910), FortiManager and FortiAnalyzer (CVE-2026-147577) and Windows (CVE-2026-105519). For these, the deadlines have passed.</p>
+        <p>Still open: Acronis Backup (CVE-2026-87887, deadline Dec 17), F5 AI Guardrails (SSRF, CVE-2026-144435) and WhatsApp (CVE-2026-23871, both Dec 23), and PAN-OS (CVE-2026-0342, Dec 24).</p>
+        <p><span class="update-since">Update since Mon Dec 14</span> The deadline for Vite (CVE-2026-140097) ran out yesterday. Yesterday's status holds: fixes in 6.4.6, 7.3.8, 8.1.7, 8.2.6 and 8.3.7; there is no fix for Vite 4 and 5.</p>
+        <span class="src">[1] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov KEV JSON 2026.12.11 (retrieved Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Kryptos Logic: exploits from the US for Predator <span class="h2-refs">[1]</span></h2>
+        <p>On Dec 14, Lighthouse Reports published an investigation with Amnesty International, Mother Jones, Inside Story and Haaretz. The core claim: the US security firm Kryptos Logic supplied the exploits that Intellexa's Predator spyware used to get around security fixes. According to Amnesty, the firm supplied them "until at least 2024". The basis is court files from an Israeli case, internal documents and code analyses. The report names no CVE numbers.</p>
+        <p>Kryptos Logic confirms a past business relationship. The firm says it ended the cooperation after the US Treasury sanction. The allegations contained "assertions that are inaccurate".</p>
+        <div class="callout info"><span class="callout-label">Our take</span> This is a supply-chain story, just from the other side. Spyware is a product assembled from supplier parts, and one of those parts came from a firm that presents itself as a cybersecurity firm. For us as developers it means: mobile zero-days are a market. Fast OS updates on company phones are therefore not optional.</div>
+        <span class="src">[1] <a href="https://www.lighthousereports.com/investigation/hidden-exploits/">lighthousereports.com (Dec 14)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Firefox 162: streaming uploads <span class="h2-refs">[1]</span></h2>
+        <p>Firefox 162 has been on the release channel since Dec 8. Two points matter for developers. First: "Firefox now supports streaming uploads with the Fetch API." So a request body can be a <code>ReadableStream</code>. Second: Firefox accepts declarative push messages that appear as a notification without a service worker. In addition, the Back and Forward mouse buttons now fire <code>mousedown</code>, <code>mouseup</code> and <code>auxclick</code> with button values 3 and 4. The release notes list the security fixes only as "Various security fixes".</p>
+        <div class="eli5">
+          <strong class="eli5-term">Streaming upload:</strong> Instead of loading a file completely into memory first and then sending it, the browser sends it piece by piece. Like a conveyor belt instead of a truck that must be fully loaded first.
+        </div>
+        <span class="src">[1] <a href="https://www.firefox.com/en-US/firefox/162.0/releasenotes/">firefox.com (Dec 8)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Python 3.15.3 and 3.14.11 <span class="h2-refs">[1][2]</span></h2>
+        <p>Both versions came out on Dec 8. 3.15.3 is "the third maintenance release of Python 3.15" with "around 423 bugfixes, build improvements and documentation changes from 169 contributors". The release page lists no CVEs and no security fixes.<sup>[2]</sup> For context: 3.10 has been end-of-life since 2026-10-01, and 3.11 gets security fixes until October 2027.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> No reason to rush. If you still have containers on 3.10, put that on the January plan: there are no more fixes for 3.10, not even for the next interpreter flaw.</div>
+        <span class="src">[1] <a href="https://www.python.org/downloads/">python.org/downloads (retrieved Dec 15)</a> · [2] <a href="https://www.python.org/downloads/release/python-3153/">python.org 3.15.3 (Dec 8)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Linux 7.4-rc7: the holidays are sacred <span class="h2-refs">[1]</span></h2>
+        <p>Linus Torvalds released 7.4-rc7 on Sun Dec 13. "So we're still on track", he writes, and to the maintainers: "If it didn't happen before the holidays, it sure as hell shouldn't happen during the holidays." He does not say whether 7.4 arrives this coming Sunday or whether there will be another rc8. Anyone with nothing ready for the next merge window should "just admit it, and then let it go".</p>
+        <span class="src">[1] <a href="https://lwn.net/Articles/1113255/">lwn.net (Dec 13)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In brief</h2>
+        <p><strong>Spring:</strong> No new advisories since the big round on Nov 19. That one included three high-severity flaws in Spring Security (CVE-2026-59330, -59331, -59333).<sup>[1]</sup> If you haven't applied them yet, do it now. <span class="chip">Release</span></p>
+        <p><strong>Arm reference stays online:</strong> The community site arm.jonpalmisc.com (instructions and system registers for Armv8-A and Armv9-A) had received a takedown notice. After a lot of community support, Arm gave permission to keep it running.<sup>[2]</sup> <span class="chip">OSS</span></p>
+        <p><strong>.NET 11:</strong> heise developer starts a blog series on Dec 11 about what's new in the current .NET release.<sup>[3]</sup> <span class="chip">DE</span></p>
+        <p><strong>Nubank:</strong> The Brazilian bank announces an MCP server for AI agents.<sup>[4]</sup> That is the ai-dev brief's turf. <span class="chip">BR</span></p>
+        <p><strong>EU regulation:</strong> On the Cyber Resilience Act we found nothing new for December. The reporting duty for exploited flaws via the ENISA platform has applied since 2026-09-11.<sup>[5]</sup> <span class="chip">EU</span></p>
+        <span class="src">[1] <a href="https://spring.io/security">spring.io/security (retrieved Dec 15)</a> · [2] <a href="https://arm.jonpalmisc.com/?date=20261214">arm.jonpalmisc.com (Dec 14)</a> · [3] <a href="https://www.heise.de/blog/Neu-in-NET-11-0-1-Start-der-neuen-Blogserie-11556381.html">heise.de (Dec 11, 09:51)</a> · [4] <a href="https://nu-mcp.nubank.com.br/?lang=en">nubank.com.br (Dec 15)</a> · [5] <a href="https://helpnetsecurity.com/2026/09/14/enisa-cra-single-reporting-platform">helpnetsecurity.com (Sep 14)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not verified</h2>
+        <p><strong>Headlines only:</strong> "300 Server offline: Schlag gegen Ransomwarebande Akira" (heise, Dec 15, 05:05). We could not load the article, and we found no second source for an operation in 2026. Also on Hacker News: a Microsoft 365 outage on Dec 14 and the project "keytremor", which aims to read keystrokes through the MacBook's motion sensor.<sup>[1][2]</sup></p>
+        <p><strong>Research gaps:</strong> openjdk.org (403), tecnoblog.net (403) and the article at The Hacker News (403) could not be retrieved. Java/OpenJDK, Docker, PostgreSQL core and the Brazilian tech press are therefore missing today. Chrome: the release blog shows an early stable update on Dec 9; we did not read versions and fixes. We could not confirm whether HCP Terraform is running again by now.</p>
+        <span class="src">[1] <a href="https://www.heise.de/security/">heise.de/security (retrieved Dec 15)</a> · [2] <a href="https://news.ycombinator.com/">news.ycombinator.com (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Today's list</h2>
+        <p><strong>HCP Terraform:</strong> Check the status page. Build a list of the secrets in workspaces and state, and compare logs against the IoCs from HCSEC-2026-64.</p>
+        <p><strong>Exchange:</strong> Set the mitigation for CVE-2026-145693 and wait for the fix.</p>
+        <p><strong>Azure APIM (Classic):</strong> Rotate possibly exposed secrets.</p>
+        <p><strong>TLS:</strong> Check certificate chains for P-256 CAs; at the next renewal, move the server key to P-384.</p>
+        <p><strong>Vite:</strong> Yesterday's status holds; Vite 4/5 has no fix.</p>
+      </section>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>Good morning. It's Tuesday, December fifteenth. The biggest story today is an outage that has now run six days: HashiCorp pulled the plug on its cloud service HCP Terraform after a break-in.</p>
+  <p>It started on December fifth. According to the security firm Aikido, two hijacked bot accounts pushed code into twelve HashiCorp repositories that siphoned credentials out of the build pipeline. On December ninth, HashiCorp reported unauthorized access inside HCP Terraform itself and shut the service down. Its status page promised a return Monday evening, eight p.m. Eastern. But when we checked this morning, the incident still read "Investigating". HashiCorp says self-managed Terraform and Vault are not affected. Our advice: make a list of every credential sitting in your Terraform state and workspaces, and know how to swap them out fast.</p>
+  <p>Microsoft shipped the last Patch Tuesday of the year on December eighth. Depending on the source, that was a little over thirteen hundred fixes, or a little over fifteen hundred. What matters more is a flaw with no fix: Exchange and Outlook on the web can be attacked without a login, and so far there's only a mitigation. Along those lines, France's economy ministry reports an attack on its Treasury through a critical flaw in a Microsoft application. It doesn't say which one.</p>
+  <p>There's a date to mark on the calendar for certificates. Starting March fifteenth, twenty twenty-seven, Chrome will no longer trust certificate authorities that use P-two-fifty-six keys. If you use Let's Encrypt, you're fine, since its whole chain is already P-three-eighty-four. Google does recommend moving your own server key too. Certbot and other clients are already doing that by default.</p>
+  <p>It's been quiet in CISA's catalog since Friday. The next deadlines hit Acronis on Thursday, F5 and WhatsApp on the twenty-third, and PAN-OS on Christmas Eve. Separately, an investigation by Lighthouse Reports and Amnesty accuses the US firm Kryptos Logic of supplying exploits for the Predator spyware. The company disputes parts of that account.</p>
+  <p>In release news: Firefox one sixty-two can now stream uploads with fetch. Python three-fifteen-three and three-fourteen-eleven are pure maintenance releases. And Linus Torvalds says Linux seven-point-four is on track. He wants everything wrapped up before the holidays.</p>
+  <p>Tomorrow we'll check whether HCP Terraform is really back, and what HashiCorp says about how the attacker got in. We'll catch up on Java and the Brazilian tech press then.</p>
+</div>
+
+</body>
+</html>

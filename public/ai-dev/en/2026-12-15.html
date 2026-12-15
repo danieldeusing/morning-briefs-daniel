@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — AI &amp; Coding · 2026-12-15</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-ai-dev">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>AI &amp; Coding</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-15</span>
+  </div>
+
+  <h1 class="masthead-title">Quiet Tuesday: the agent shell is still the construction site</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Tuesday, and it's quiet: no new model, no new Claude Code release, no independent benchmark number. What's left is a pattern of the week. Claude Code and Gemini CLI are both fixing how they read shell commands. Sarah Drasner proposes the other route: run agent code in a WebAssembly sandbox that can do nothing by default. Plus a second look at Claude Code 2.1.347, with a silent change for anyone who writes their own skills.</p>
+    <ul>
+      <li><span class="chip hot">Tool</span> <strong>Shell parsing under construction</strong>: Claude Code (Dec 14) no longer applies Bash rules to <code>xargs</code>. Gemini CLI nightlies from Dec 14 and 15 fix shell parsing and "command safety".</li>
+      <li><span class="chip good">OSS</span> <strong>WASM sandbox instead of a rule list</strong>: Sarah Drasner (Dec 12): a WASM module has "no ambient authority". In her view, AI removes the toolchain hurdle.</li>
+      <li><span class="chip hot">Claude</span> <strong><code>$N</code> in skills</strong>: <code>$N</code> is now a single digit. From the tenth argument on, use <code>$ARGUMENTS[10]</code>. Listed only under "Fixed", not under "breaking".</li>
+      <li><span class="chip good">Claude</span> <strong>Releasing a blocked Auto Mode action</strong>: when Auto Mode blocks a command, <code>ctrl+x y</code> always allows it, <code>ctrl+x o</code> allows it once.</li>
+      <li><span class="chip">MCP</span> <strong>MCP tasks in forks and subagents</strong>: long-running tool calls now work there too, can be turned off with <code>CLAUDE_CODE_DISABLE_MCP_TASKS=1</code>.</li>
+      <li><span class="chip">Bench</span> <strong>No independent Terminal-Bench number</strong>: tbench.ai renders its table only via JavaScript. The Neon contradiction (65.2% vs. 61.2%) stays open.</li>
+      <li><span class="chip">Bench</span> <strong>SWE-bench Verified</strong>: llm-stats counts 0 verified and 126 self-reported results. Astra, Fable 5.2 and Opus 5.5 aren't in the visible top 50.</li>
+      <li><span class="chip">OSS</span> <strong>Mandatory round</strong>: Codex newest builds only alphas (0.179.0-alpha.3, Dec 15; stable: 0.177.4 on Dec 12), OpenHands v1.54.0 (Dec 12), Cline silent since Nov 26. Local: quiet today.</li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Event Horizon</div>
+      <div class="timeline-sub">The last seven days, Wednesday to Tuesday</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col">
+        <div class="tl-date">Wed 12/09</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Claude Code 2.1.341: sandbox no longer reads SSH and cloud logins</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu 12/10</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Claude Code 2.1.345: <code>/changelog</code></span>
+          <span>OpenHands v1.52.0</span>
+        </div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Fri 12/11</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>GPT-6.3 Astra in ChatGPT, Codex and API</span>
+          <span>Claude Code 2.1.346: <code>sandbox.allowNewRepositories</code></span>
+          <span>OpenHands v1.53.0</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sat 12/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Sarah Drasner: "Recalculating How We Use WebAssembly"</span>
+          <span>OpenHands v1.54.0</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sun 12/13</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Simon Willison: <code>shot-scraper video</code> for agents</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Mon 12/14</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Claude Code 2.1.347</span>
+          <span>Gemini CLI nightly: shell parsing like bash</span>
+          <span>Codex: alphas 0.178 and 0.179</span>
+        </div>
+      </div>
+      <div class="tl-col today">
+        <div class="tl-date">Tue 12/15</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Today: quiet</span>
+          <span>Gemini CLI v0.74.0-preview.1 (patch release) and nightly with a "command safety" fix</span>
+          <span>Codex 0.179.0-alpha.3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Patch the shell rules, or go straight to the sandbox?</h2>
+        <p>Two major coding agents worked on the same spot this week: the question of what a shell command really does. Claude Code 2.1.347 (Dec 14) no longer applies rules like <code>Bash(rm *)</code> "when <code>xargs</code> runs them". In Agent SDK apps and GitHub Actions, read-only commands "with shell syntax, such as <code>$</code> or brackets" now need permission.<sup>[1]</sup></p>
+        <p>Gemini CLI follows in its nightlies. Dec 14: "align shell comment and line-continuation parsing with bash word boundaries". Dec 15: "validate base64 options and paths in command safety".<sup>[2]</sup> Two different teams, the same kind of hole.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Allow rule and command parser:</strong> The agent checks a command against a list such as "<code>rm</code> is allowed". To do that, it has to read the command exactly as bash does. Like a doorman who reads the name on an ID differently than the cash register does: the wrong person gets in. A comment, a line break with <code>\</code> or an <code>xargs</code> is enough for such a mismatch.
+        </div>
+
+        <p><strong>The other route: WebAssembly.</strong> Sarah Drasner writes on Dec 12 that WASM is worth a fresh look, "especially as more teams execute untrusted or agent-generated code". The core: "A module has no ambient authority: no filesystem, no network, no spawning child processes."<sup>[3]</sup> In the past, WASM often failed on the effort involved. According to Drasner, AI now removes "a lot of the toolchain and FFI/binding friction".<sup>[3]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Ambient authority:</strong> Rights a program simply has because it is running, such as access to all of the user's files. A normal script is like a guest with a master key. A WASM module gets no key, only the doors you explicitly open for it.
+        </div>
+        <p>Drasner doesn't hide the catch: "Your sandbox is only as strong as the runtime enforcing it." As an example she names a Cranelift codegen bug in Wasmtime from 2023.<sup>[3]</sup></p>
+
+        <p><span class="chip good">Try it</span> Why try it: Claude Code's sandbox has lost two typical reasons to switch it off. Since 2.1.341, sandboxed commands no longer read "saved SSH, cloud and similar logins" by default. Since 2.1.346, on macOS they can clone or create repos in the project with <code>sandbox.allowNewRepositories</code>.<sup>[1]</sup></p>
+
+        <p>My take: allow lists over shell text are a race the harness will lose in the long run. bash is too flexible, and every week someone finds a new way to spell things. This week's fixes are right, but they show the pattern. The sturdier boundary doesn't depend on the agent reading the command correctly: an OS sandbox for the agent itself, and for generated code that has to run, possibly WASM. Unattended <code>claude -p</code> runs belong in the sandbox, not just behind allow rules.</p>
+        <span class="src">[1] <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog</a> (2.1.341 from Dec 9, 2.1.346 from Dec 11, 2.1.347 from Dec 14, 2026) · [2] <a href="https://github.com/google-gemini/gemini-cli/releases">github.com/google-gemini/gemini-cli/releases</a> — Dec 14/15, 2026 · [3] <a href="https://sarah.dev/blog/recalculating-how-we-use-webassembly/">sarah.dev — Recalculating How We Use WebAssembly</a> — Dec 12, 2026, via <a href="https://simonwillison.net/2026/Dec/14/">simonwillison.net</a> · all retrieved Dec 15, 2026</span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Claude Code 2.1.347, second look: what got lost yesterday <span class="h2-refs">[1]</span></h2>
+        <p>Yesterday was about the breaking changes. The Dec 14 version also has "7 improvements" and "62 bug fixes". Some of them hit people with their own skills, hooks and parallel sessions more directly than the flagged changes.</p>
+
+        <p><strong>1. <code>$N</code> in skills and commands.</strong> Verbatim: "<code>$N</code> is now one digit, so use <code>$ARGUMENTS[10]</code> for later ones". The trigger: prices like <code>$20</code> in skills were being replaced by arguments. In addition, a <code>$N</code> right after one or two capital letters, such as <code>ID$1</code>, now stays as written. Use <code>$ARGUMENTS[1]</code> for that.</p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> This change is listed under "Fixed" and "Changed", not under "breaking". If a skill uses <code>$10</code> or higher, it no longer gets the tenth argument. If you write <code>ID$1</code>, no argument is substituted anymore. A quick check: <code>grep -rnE '\$[0-9]{2}|[A-Z]{1,2}\$[0-9]' ~/.claude/skills ~/.claude/commands .claude/</code></div>
+
+        <p><strong>2. Auto Mode: release without a detour.</strong> When Claude stops because Auto Mode blocked an action, a prompt now appears. In the terminal: "press <code>ctrl+x y</code> to always allow it or <code>ctrl+x o</code> to allow it once". <span class="chip good">Try it</span> Why try it: Until now a block usually meant writing the rule into settings by hand. Now one key is enough. Afterwards, check what "always" wrote into your settings.</p>
+
+        <p><strong>3. MCP tasks in forks and subagents.</strong> New: "MCP tasks (long-running tool calls) in forks, in subagents in VS Code and Claude Desktop", also on Bedrock, Vertex and Foundry. Turn it off with <code>CLAUDE_CODE_DISABLE_MCP_TASKS=1</code>.</p>
+        <div class="eli5">
+          <strong class="eli5-term">MCP task:</strong> MCP is the standard plug an agent uses to connect external tools. A normal MCP call is like a phone call: the agent waits on the line until the tool is done. A task is like package tracking: hand over the job, get a number, check back later. Good for builds, exports or long searches.
+        </div>
+
+        <p><strong>4. <code>/code-review</code> counts differently.</strong> Findings about security or about your <code>REVIEW.md</code> now carry a label. "Important" is gone, "because any finding with no label is important". Without a target, <code>/code-review</code> in a Graphite or git-town stack checks only the current branch.</p>
+
+        <p><strong>5. Small fixes with a big impact.</strong></p>
+        <ul>
+          <li>Memory: "Fixed Claude overwriting saved memories that it hadn't read, or lines that another session had added to <code>MEMORY.md</code>". Important when several sessions run in parallel.</li>
+          <li>Subagents could not write <code>.md</code> files whose names start with report, summary, findings or analysis. That was a bug, not a safeguard.</li>
+          <li>Plan Mode now asks more often before it plans when the goal is unclear.</li>
+          <li>After <code>/compact</code>, Claude was told to keep working on the last task without asking. That is fixed.</li>
+        </ul>
+
+        <p>My take: the <code>$N</code> change is the most dangerous one in this version, precisely because it isn't marked "breaking". It is right, since <code>$20</code> as a price is more common than a twentieth argument. But anyone who maintains many skills should run the grep above once. The memory fix is the quiet good news for everyone with several sessions on one project.</p>
+        <span class="src">[1] <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog, version 2.1.347</a> — Dec 14, 2026 · retrieved Dec 15, 2026</span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Benchmarks: no new independent number today</h2>
+        <p>Yesterday's question here was whether an independent board measures Astra and Neon on Terminal-Bench itself. Today's answer: we can't say. The leaderboard on tbench.ai loads its table via JavaScript. Our fetch showed only the column headers (Rank, Model, Agent, Resolution Rate, Cost, Tokens), no rows.<sup>[1]</sup></p>
+        <p>So the contradiction stays open: Google cites 65.2% for Gemini 4 Neon on Terminal-Bench 4.1 (Nov 18), OpenAI's comparison table 61.2% (Dec 11).<sup>[2]</sup><sup>[3]</sup> Both are vendor figures. We pick neither.</p>
+        <p>Artificial Analysis shows the same top as yesterday on Dec 15: Fable 5.2 Max 65, GPT-6.3 Astra Max 64, Gemini 4 Neon Xhigh 62. The page carries no date. The index is general, not a pure coding score.<sup>[4]</sup></p>
+
+        <p><strong>SWE-bench Verified is a self-reporting board.</strong> llm-stats.com (as of Dec 15) counts "0 verified results and 126 self-reported results". Claude Fable 5 tops it with 95.0%. Fable 5.2, Opus 5.5 and Astra aren't in the visible top 50.<sup>[5]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Self-reported:</strong> The vendor ran the test itself and only reported the number. Nobody re-checked the result. Like a test that the student grades themselves.
+        </div>
+        <p>My take: for everyday model choice, SWE-bench Verified in this form is no longer a signal. A board without a single verified row mostly measures who likes to report numbers. Until an independent Terminal-Bench run shows up, the best test remains a real task from your own repo.</p>
+        <span class="src">[1] <a href="https://www.tbench.ai/leaderboard">tbench.ai — Leaderboard</a> · [2] <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">blog.google — Introducing Gemini 4 Neon</a> — Nov 18, 2026 · [3] <a href="https://openai.com/index/introducing-gpt-6-3-astra/">openai.com — Introducing GPT-6.3 Astra</a> (undated, launch Dec 11, 2026) · [4] <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai — Leaderboard</a> (undated) · [5] <a href="https://llm-stats.com/benchmarks/swe-bench-verified">llm-stats.com — SWE-Bench Verified</a> — as of Dec 15, 2026 · all retrieved Dec 15, 2026</span>
+      </section>
+
+      <section class="news-item">
+        <h2>Mandatory round: who is moving, who is asleep</h2>
+        <ul>
+          <li><strong>Claude Code</strong> — 2.1.347 from Dec 14, no newer entry.<sup>[1]</sup></li>
+          <li><strong>Gemini CLI</strong> — v0.74.0-preview.1 (patch release) and nightly v0.75.0 on Dec 15, both pre-release. The command-checking fixes are in the nightly, see left.<sup>[2]</sup></li>
+          <li><strong>Codex CLI (OpenAI)</strong> — newest builds are alphas only (0.179.0-alpha.3, Dec 15); last stable release 0.177.4 on Dec 12. The notes say only "Release 0.179.0-alpha.3".<sup>[3]</sup></li>
+          <li><strong>OpenHands</strong> — still v1.54.0 from Dec 12.<sup>[4]</sup></li>
+          <li><strong>Cline</strong> — still v4.1.28 from Nov 26, now silent for 19 days.<sup>[5]</sup></li>
+          <li><strong>Aider</strong> — still v0.86.0 from Aug 9. The page shows no year. Earlier fetches said 2025.<sup>[6]</sup></li>
+          <li><strong>Cursor</strong> — latest changelog entry Dec 7: Multiplayer Cloud Agents.<sup>[7]</sup></li>
+          <li><strong>Antigravity CLI</strong> — 1.5.26 with HTTP MCP servers and lazy loading of MCP tools, around Dec 8. Via an aggregator only, not confirmed from a primary source.</li>
+          <li><strong>GitHub Copilot</strong> — Astra and Decision Models covered yesterday, not re-fetched today.</li>
+          <li><strong>Continue, Plandex, Devin, JetBrains AI, Bolt</strong> — not fetched today.</li>
+        </ul>
+        <p>My take: the week belongs to the release machines. Claude Code, OpenHands and Gemini CLI ship almost daily. Codex publishes many alphas without notes, which is not much help to users. Cline has been silent longer than it usually is.</p>
+        <span class="src">[1] <a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog</a> · [2] <a href="https://github.com/google-gemini/gemini-cli/releases">Gemini CLI releases</a> · [3] <a href="https://github.com/openai/codex/releases">Codex releases</a> · [4] <a href="https://github.com/OpenHands/OpenHands/releases">OpenHands releases</a> · [5] <a href="https://github.com/cline/cline/releases">Cline releases</a> · [6] <a href="https://github.com/Aider-AI/aider/releases">Aider releases</a> · [7] <a href="https://cursor.com/changelog">cursor.com/changelog</a> · all retrieved Dec 15, 2026</span>
+      </section>
+
+      <section class="news-item">
+        <h2>Local and open weights: quiet today</h2>
+        <p>In the last 24 hours, our research found no new open-weights coding model with a primary source. For Qwen4-35B-A3B and MiniMax M4 (both Dec 4) and for GLM-5.4, we still have only reseller and aggregator pages. So we give no numbers for them. As soon as Hugging Face or the vendors themselves show figures, they will appear here.</p>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Tuesday, December fifteenth. A quiet day: no new model, no new Claude Code release, and no independent benchmark number. But the week does show a clear pattern.</p>
+  <p>Claude Code and Gemini CLI are both fixing how they read shell commands. In Claude Code, a permission for rm or sed no longer applies when xargs launches the command. Gemini CLI's nightly builds now read comments and line breaks the way bash does, and check paths more strictly. Two teams, the same kind of hole.</p>
+  <p>Sarah Drasner proposes the other route: WebAssembly as a sandbox for code that agents generate. Such a module can do nothing by default. No file system, no network, no new processes. According to Drasner, AI now removes the effort that used to keep teams away from WebAssembly. But she also says the sandbox is only as strong as the runtime underneath. My take: rule lists over shell text lose in the long run. Unattended runs belong in a real sandbox.</p>
+  <p>A second look at Claude Code version two point one point three four seven is worth it for anyone who writes skills. Dollar sign plus a number in a skill is now a single digit. If you need the tenth argument, write ARGUMENTS with index ten. That's listed only under the fixes, not under the breaking changes. A quick grep over your own skills will tell you whether you're affected.</p>
+  <p>There are some useful smaller items too. When Auto Mode blocks an action, you can now release it with a key combination, once or for good. Long-running MCP calls now work in subagents and forks as well. And Claude no longer overwrites memories that another session just created.</p>
+  <p>On benchmarks, there's nothing new. The Terminal-Bench leaderboard loads its table via JavaScript, so we couldn't read independent numbers for Astra and Neon. On SWE-bench Verified, the site llm-stats counts zero verified and one hundred twenty-six self-reported results. For choosing a model, that's no longer a signal.</p>
+  <p>In the mandatory round, Claude Code, OpenHands and Gemini CLI ship almost daily, Codex publishes alphas without notes, and Cline has been silent for nineteen days. On local models, it's quiet.</p>
+  <p>Tomorrow I'll check again whether an independent board shows Terminal-Bench for Astra and Neon, and whether Codex ships a stable release with real notes.</p>
+</div>
+
+</body>
+</html>
