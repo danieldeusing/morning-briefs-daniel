@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-14</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-software">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-14</span>
+  </div>
+  <h1 class="masthead-title">Vite: Deadline Ends Today, the 8.2 Fix Is 8.2.6</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Monday, Dec 14. Today the CISA deadline for the Vite flaw CVE-2026-140097 ends. We also have a correction: the 8.2.5 fix we named on Saturday does not exist on npm. The 8.2 branch is fixed in 8.2.6, and there is no fix at all for Vite 4 and 5. It was also a week of web servers and runtimes: Apache httpd 2.4.72 closes 14 flaws, nginx six, Node.js 17. Our take: a large share of this week's patches hit the layer that speaks HTTP/2 and TLS. If you terminate TLS at the edge, for example with Caddy, you have less work. If you do TLS directly in Node or httpd, you have more to do today.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Vite</strong>: KEV deadline today. The fix for 8.2.x is 8.2.6, not 8.2.5; Vite 4/5 have no fix. According to Corgea, Unit 42 saw attacks on Dec 10. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Apache httpd 2.4.72</strong> (Dec 9): 14 CVEs, one critical in mod_http2. Only with HTTP/2 plus reverse DNS. <span class="chip">OSS</span></li>
+      <li><span class="chip">Sec</span> <strong>nginx 1.31.11 / 1.30.9</strong>: six CVEs, including a buffer overflow with <code>underscores_in_headers</code>. <span class="chip">OSS</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Node.js 22.24.0 / 24.24.0 / 26.15.0</strong> (Dec 9): 17 flaws, four "high", most in TLS and HTTP/2. <span class="chip">OSS</span></li>
+      <li><span class="chip">Sec</span> <strong>orjson</strong>: Trail of Bits reports code execution during serialization; there is no patched orjson. Home Assistant swaps it for the fork meteorjson in 2026.12.2. <span class="chip">OSS</span></li>
+      <li><span class="chip">Sec</span> <strong>SolarWinds Web Help Desk 2026.4</strong>: three critical flaws, two of them RCE. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Citrix NetScaler</strong>: twelve CVEs, the worst with RCE. According to CIS, no attacks known. <span class="chip">Global</span></li>
+      <li><span class="chip">OSS</span> <strong>OpenWrt</strong>: security support for only one stable series from now on. 24.10 has been EOL since September. <span class="chip">Global</span></li>
+      <li><span class="chip">OSS</span> <strong>GitHub Sponsors</strong>: one-time donations booked incorrectly, GitHub pays maintainers the difference. <span class="chip">Global</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline Horizon</div>
+      <div class="timeline-sub">Mon Dec 14 to Thu Dec 24 — KEV deadlines per CISA catalog (retrieved Dec 14), kernel per LWN</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today hot">
+        <div class="tl-date">Mon Dec 14</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today: KEV deadline Vite CVE-2026-140097</span><span>Linux stable 7.3.9, 6.18.68, 6.12.122, 6.6.165, 6.1.195 released</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sun Dec 20</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Expected: Linux 7.4 or an rc8</span><span>rc7 came out on Sun Dec 13; the date is an estimate based on the usual Sunday rhythm</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu Dec 24</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: PAN-OS CVE-2026-0342</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Vite: Deadline Today, and a Correction</h2>
+        <p><span class="update-since">Update since Sat Dec 12</span> The CISA deadline for CVE-2026-140097 ends today. The flaw has been in the KEV catalog since Dec 11.<sup>[1]</sup> This morning heise also reported: "Only dev servers exposed to the network are affected."<sup>[2]</sup> What is new is who is attacking: according to Corgea, Palo Alto's Unit 42 reported attacks on publicly reachable Vite dev servers on Dec 10.<sup>[3]</sup> We have not read the Unit 42 report itself.</p>
+        <div class="eli5">
+          <strong class="eli5-term">KEV catalog:</strong> The list from the US agency CISA of flaws that are proven to be under attack. US agencies must patch by the deadline. Like a weather service that does not report "storm possible" but "storm is here".
+        </div>
+        <div class="callout warn"><span class="callout-label">Correction</span> On Saturday, going by NVD and the advisory, we named 8.2.5 as the fix for the 8.2 branch. That version does not exist on npm: <code>registry.npmjs.org/vite/8.2.5</code> answers with 404 today, while 8.2.6 exists.<sup>[4]</sup> Corgea writes: "There is no vite 8.2.5 on npm: the registry jumps from 8.2.4 to 8.2.6".<sup>[3]</sup> So the fix for 8.2.x is 8.2.6, verified on npm and by Corgea. If you want to jump anyway, 8.3.7 is an optional step.</div>
+        <p>The fixes according to Corgea: 6.4.6, 7.3.8, 8.1.7, 8.2.6, 8.3.7, plus vite-plus 1.5.1. 8.4.x is also fixed.<sup>[3]</sup> Important for old projects: "No 4.x or 5.x fix exists".<sup>[3]</sup> Anyone still on Vite 4 or 5 therefore has to jump to at least 6.4.6, with all the breaking changes. The mitigation stays simple: leave out <code>--host</code> and <code>server.host</code> where you do not need them.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> Vite 4 and 5 without a fix is the real news. Many internal tools and older React or Vue projects sit exactly there. If an upgrade is not possible right away: give the dev server no <code>--host</code>, and in a container publish the port only locally, for example with <code>-p 127.0.0.1:5173:5173</code>. That does not close the flaw, but it takes away the attackers' access.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (retrieved Dec 14)</a> · [2] <a href="https://www.heise.de/news/Vite-Kritische-Luecke-im-Dev-Server-attackiert-11558937.html">heise.de (Dec 14, 08:11)</a> · [3] <a href="https://corgea.com/research/cve-2026-140097-vite-dev-server-virtual-module-injection-exploited-december-2026">corgea.com (Dec 11)</a> · [4] <a href="https://registry.npmjs.org/vite/8.2.6">registry.npmjs.org (retrieved Dec 14)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Web Server Week: Apache and nginx</h2>
+        <h3>Apache httpd 2.4.72: 14 Flaws, One Critical</h3>
+        <p>Apache released httpd 2.4.72 on Dec 9. The project's count: 14 CVEs, of which one critical, four "important", four "moderate", five "low".<sup>[1]</sup> The critical one is CVE-2026-137827, a remote code execution in mod_http2, affecting 2.4.17 through 2.4.71. The condition narrows it down a lot: only servers with HTTP/2 whose configuration does reverse DNS lookups of the client are affected, for example via <code>Require host</code> or <code>HostnameLookups On</code>.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Reverse DNS lookup:</strong> On a connection, the server asks DNS which name belongs to the client's IP address. Like a doorman who first looks up the owner of each license plate in the phone book.
+        </div>
+        <p>The four "important" flaws sit in mod_ssl (CVE-2026-121991, CVE-2026-130807, both use-after-free) and mod_http2 (CVE-2026-138782, CVE-2026-141404).<sup>[1]</sup> Apache gives no CVSS scores, only its own severity levels. According to LWN, AlmaLinux issued updates for "httpd and mod_http2" on Dec 11; we have not checked whether they cover these CVEs.<sup>[3]</sup></p>
+        <h3>nginx 1.31.11 and 1.30.9: Six CVEs</h3>
+        <p>In the same week nginx closes six flaws in the mainline and stable branches.<sup>[2]</sup> The broadest is CVE-2026-141132, a buffer overflow with <code>underscores_in_headers</code>, affecting 1.23.0 through 1.31.10. There are also a use-after-free in the request body (CVE-2026-137663, since 0.8.21), a memory leak via <code>$document_root</code> (CVE-2026-141133, since 0.7.44), a crash with TLS 1.3 and keepalive (CVE-2026-141128), a use-after-free with HTTP/3 and OCSP (CVE-2026-141135) and an overflow in the mp4 module (CVE-2026-141138).<sup>[2]</sup> The nginx page gives no severity levels.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> The critical Apache flaw needs a configuration that is rare today. <code>HostnameLookups</code> is off by default, so you can clear it up in a minute with <code>grep -ri "Require host\|HostnameLookups" /etc/apache2 /etc/httpd</code>. The nginx flaws are more widely spread because they hit everyday modules. If you run Caddy in front, as you do, you are not directly affected. Check the container images anyway: many ship an nginx for static files.</div>
+        <span class="src">[1] <a href="https://httpd.apache.org/security/vulnerabilities_24.html">httpd.apache.org (Dec 9, retrieved Dec 14)</a> · [2] <a href="https://nginx.org/en/security_advisories.html">nginx.org (retrieved Dec 14)</a> · [3] <a href="https://lwn.net/Articles/1113163/">lwn.net (Dec 11)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Node.js: 17 Flaws, Most in TLS <span class="h2-refs">[1]</span></h2>
+        <p>The Node.js project released the security releases 22.24.0, 24.24.0 and 26.15.0 on Dec 9. There are 17 flaws: four "high", twelve "medium", one "low". Most of them hit all three lines 22.x, 24.x and 26.x.</p>
+        <p>The four high flaws: a use-after-free in HTTP/2 with <code>respondWithFD()</code> that lets the server be crashed remotely (CVE-2026-143941). TLS clients that switch their client certificate via renegotiation stay <code>authorized: true</code> even when they are not (CVE-2026-143942). An incomplete fix: an IPv6 address in square brackets bypasses the SAN check (CVE-2026-143943). And a PEM key with certain headers makes OpenSSL wait for a passphrase from stdin, which blocks the event loop (CVE-2026-143948).</p>
+        <div class="eli5">
+          <strong class="eli5-term">mTLS:</strong> With normal TLS, only the server shows a certificate. With mTLS, the client shows one too. Like a bouncer who wants ID from the guest, and the guest wants ID from the bouncer as well.
+        </div>
+        <p>The pattern stands out: eight of the 17 entries concern TLS identity, that is mTLS, SNI, hostname checking and session resumption. Three are explicitly incomplete fixes of older CVEs. According to the project, EOL versions are always affected too.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> If you terminate TLS in front of Node, for example in Caddy or a load balancer, you will barely feel most of these bugs. If you do mTLS in Node itself, for example for service-to-service calls, you should update today. The pile-up of follow-up fixes shows that Node's TLS session logic is currently a construction site.</div>
+        <span class="src">[1] <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">nodejs.org (Dec 9, retrieved Dec 14)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>orjson: Python JSON Library with Critical Bugs <span class="h2-refs">[1]</span></h2>
+        <p>Trail of Bits disclosed critical flaws in orjson on Dec 10. This comes from Home Assistant's security notice of Dec 11. According to the advisory quoted there, they allow "arbitrary code execution when serializing untrusted data" and let attackers change what an app reads when parsing foreign JSON.</p>
+        <p>Home Assistant closes the flaws with 2026.12.2, by a swap: the updates replace orjson with “meteorjson, a fork by Trail of Bits that contains the fixes”. Nabu Casa has precautionarily switched off remote access for 2026.12.1 and older. According to Home Assistant, there are no signs of attacks. Music Assistant and ESPHome also swap to meteorjson. The page names no CVE number. We found no patched orjson release; the trade press calls the flaws unpatched.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> orjson is widespread in Python backends because it is fast. In FastAPI projects it often came in through <code>ORJSONResponse</code>. Check with <code>uv pip show orjson</code> or in the lockfile whether you have it, also indirectly. An orjson upgrade does not help: the advisory describes a replacement, not a version bump. Plan the swap to meteorjson or a mitigation.</div>
+        <span class="src">[1] <a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">home-assistant.io (Dec 11)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>SolarWinds Web Help Desk: Three Critical Flaws <span class="h2-refs">[1][2]</span></h2>
+        <p>SolarWinds published advisories on Web Help Desk on Dec 10. Two remote code executions (CVE-2026-28333, CVE-2026-28334) and a broken access control (CVE-2026-127238) are critical. There is also a medium-level information leak (CVE-2026-28332). The fix is Web Help Desk 2026.4. heise headlines today: "Critical malicious-code flaws threaten SolarWinds Web Help Desk". CVSS scores are not on the overview page. Whether the flaws are being attacked, the overview does not say.</p>
+        <span class="src">[1] <a href="https://www.solarwinds.com/trust-center/security-advisories">solarwinds.com (Dec 10)</a> · [2] <a href="https://www.heise.de/security/">heise.de/security (Dec 14)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Citrix NetScaler: Twelve CVEs, No Attacks Yet <span class="h2-refs">[1][2]</span></h2>
+        <p>The US Center for Internet Security has been warning since Dec 10 about twelve flaws in NetScaler ADC, Gateway and SVM (CVE-2026-141110 through CVE-2026-141121). The most severe "could allow for remote code execution". Affected are 14.1 before 14.1-73.64 and 13.1 before 13.1-64.43, plus FIPS builds and Secure Private Access hybrid setups. Important: "There are currently no reports of these vulnerabilities being exploited in the wild." heise also reports patched flaws in NetScaler and SecurAccess.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> No attacks yet does not mean much for a gateway. PAN-OS shows this week how fast attackers go for the network edge. You patch a gateway before the first exploit, not after.</div>
+        <span class="src">[1] <a href="https://cisecurity.org/advisory/multiple-vulnerabilities-in-citrix-netscaler-adc-gateway-and-svm-could-allow-for-remote-code-execution_2026-154">cisecurity.org (Dec 10)</a> · [2] <a href="https://www.heise.de/security/">heise.de/security (retrieved Dec 14)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Stragglers: TeamCity and PAN-OS</h2>
+        <h3>TeamCity: KEV Deadline Has Passed</h3>
+        <p><span class="update-since">Update since Fri Dec 11</span> For the agent takeover CVE-2026-136858, the CISA deadline expired on Sun Dec 13.<sup>[1]</sup> The fix versions according to the trade press: 2026.1.7, 2026.2.3 and 2026.3; TeamCity Cloud is not affected. We could not retrieve the JetBrains blog (403), so the versions are not checked against the primary source.</p>
+        <h3>PAN-OS: Advisory Updated Today</h3>
+        <p>Palo Alto updated the advisory on CVE-2026-0342 (SAML signature check, CVSS 4.0 8.3) on Dec 14. We did not compare what changed.<sup>[2]</sup> The status: Palo Alto sees "exploit attempts on unpatched PAN-OS devices". Fixes include (latest per branch): 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8 and 10.2.18-h16. Further hotfixes exist per sub-train, see the <a href="https://security.paloaltonetworks.com/CVE-2026-0342">advisory</a>. Cloud NGFW is not affected.<sup>[2]</sup> The KEV deadline ends Thu Dec 24.<sup>[1]</sup></p>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (retrieved Dec 14)</a> · [2] <a href="https://security.paloaltonetworks.com/CVE-2026-0342">security.paloaltonetworks.com (Dec 9, upd. Dec 14)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>OpenWrt: Only One Stable Series <span class="h2-refs">[1]</span></h2>
+        <p>OpenWrt is changing its security policy (announcement of Dec 8). Until now each major version got at least one year of support or six months after its successor. New: "Each major release will be supported until the next major release is published." Only the development branch and one stable series will be maintained. Currently that is 25.12; the successor is expected in February 2027. OpenWrt 24.10 has been EOL since September 2026.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> For a project run by volunteers, this is honest. For routers it means: if you run 24.10, you are already without patches, and after the next release only weeks remain for the upgrade. From now on, plan major upgrades for OpenWrt as a fixed appointment.</div>
+        <span class="src">[1] <a href="https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html">lists.openwrt.org (Dec 8)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>GitHub Sponsors: Donations Did Not Arrive <span class="h2-refs">[1]</span></h2>
+        <p>"$1,000 donated, 60 arrived: GitHub pays maintainers the difference", heise developer reports today. With one-time donations, "in some cases only the fee share or nothing at all ended up with the recipients". We could not load the article itself, so no figures on the scale. If you supported a maintainer with a one-time donation, you can ask the recipient.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/GitHub-Sponsors-Abrechnungsfehler-verbuchte-Einmalspenden-als-Gebuehren-11559486.html">heise.de (Dec 14, 11:58)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In Brief</h2>
+        <p><strong>Linux:</strong> Greg Kroah-Hartman released the stable kernels 7.3.9, 6.18.68, 6.12.122, 6.6.165 and 6.1.195 today; 7.4-rc7 came out on Dec 13.<sup>[1][2]</sup> <span class="chip">OSS</span></p>
+        <p><strong>PostgreSQL:</strong> The news page shows only community releases today, among them pg_rowbranch 0.1.2 ("git-style branches for table rows in PostgreSQL 18") and Postgres 19 support in pgfmt, postgres-lsp and tree-sitter-postgres.<sup>[3]</sup> No core release. <span class="chip">OSS</span></p>
+        <p><strong>Spring:</strong> Mark Paluch presents "Managed Certificates with Spring Vault" on Dec 10; Spring Tools 5.5.0 came out on Dec 9.<sup>[4]</sup> No security advisory in the list. <span class="chip">Release</span></p>
+        <p><strong>Android 18:</strong> According to heise, Google is building in protection against NFC relay phishing in contactless payments.<sup>[5]</sup> <span class="chip">Global</span></p>
+        <p><strong>Rhysida and ITDZ:</strong> <span class="update-since">Update since Dec 5</span> According to a heise headline, Berlin's IT service provider ITDZ criticizes the Senate Chancellery's use of Crowdstrike after the Rhysida hack.<sup>[6]</sup> <span class="chip">DE</span></p>
+        <p><strong>More incidents (headlines only at heise):</strong> cyberattack on the British atomic energy authority UKAEA (Dec 13), customer data of Ryanair and other airlines stolen (Dec 12), at EVE Online unknown attackers used an internal token to take account data (Dec 14).<sup>[6]</sup> <span class="chip">EU</span></p>
+        <p><strong>AI agents:</strong> With "Greenlight", AWS wants to mathematically check rules for AI agents before deployment.<sup>[7]</sup> That is the territory of the ai-dev brief.</p>
+        <span class="src">[1] <a href="https://lwn.net/Articles/1113853/">lwn.net (Dec 14)</a> · [2] <a href="https://lwn.net/Articles/1113255/">lwn.net (Dec 13)</a> · [3] <a href="https://www.postgresql.org/about/newsarchive/">postgresql.org (Dec 14)</a> · [4] <a href="https://spring.io/blog">spring.io (Dec 10)</a> · [5] <a href="https://www.heise.de/news/Android-18-soll-kontaktloses-Bezahlen-sicherer-machen-11559908.html">heise.de (Dec 14, 13:54)</a> · [6] <a href="https://www.heise.de/security/">heise.de/security (retrieved Dec 14)</a> · [7] <a href="https://www.heise.de/news/AWS-sucht-Schlupfloecher-in-den-Regeln-fuer-KI-Agenten-11559764.html">heise.de (Dec 14, 12:33)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not Checked</h2>
+        <p><strong>Popup Maker:</strong> heise reports a compromised notice feed of the WordPress plug-in, through which a backdoor was distributed. We could not load the article, so no details here.</p>
+        <p><strong>Gaps in the research:</strong> GitHub advisory and NVD entry on Vite not reachable today. TeamCity details only from the trade press. No CVSS scores for Apache, nginx and SolarWinds; the nginx release date only from secondary sources. Chrome: since Dec 9 the release blog shows only dev and early-stable posts; we did not read versions and security fixes. Java/OpenJDK, Python, Docker, Caddy, BR tech and the state of EU regulation were not researched today.</p>
+      </section>
+
+      <section class="news-item">
+        <h2>Today's List</h2>
+        <p><strong>Vite:</strong> to 6.4.6, 7.3.8, 8.1.7, 8.2.6 or 8.3.7. Vite 4/5 has no fix. No <code>--host</code> on an open network.</p>
+        <p><strong>Node.js:</strong> to 22.24.0, 24.24.0 or 26.15.0, first where Node itself does TLS or mTLS.</p>
+        <p><strong>Apache httpd:</strong> to 2.4.72; first search for <code>Require host</code> and <code>HostnameLookups On</code>.</p>
+        <p><strong>nginx:</strong> to 1.31.11 or 1.30.9, also in container images.</p>
+        <p><strong>orjson:</strong> check whether it is in the Python lockfile, also indirectly; plan a swap to meteorjson or a mitigation, no orjson upgrade fixes it. Home Assistant to 2026.12.2.</p>
+        <p><strong>OpenWrt:</strong> raise routers on 24.10 to 25.12.</p>
+      </section>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Monday, December fourteenth. Today the deadline from the US agency CISA for the Vite vulnerability runs out. And we have a correction to make.</p>
+  <p>On Saturday we named version eight point two point five as the fix for the eight point two branch. That version doesn't exist on npm. The fix is eight point two point six. Even more important: for Vite four and five, there is no fix at all. If you're on those, you need to move to at least six point four point six. According to the security firm Corgea, Palo Alto's Unit forty-two saw real attacks on exposed dev servers on December tenth. The simple protection still holds: don't put the dev server on the network with the host option.</p>
+  <p>A lot happened with web servers. Apache httpd two point four point seventy-two closes fourteen vulnerabilities. The critical one is in the HTTP/2 module, but it only hits servers that look up each client's name through reverse DNS. That's rare. nginx closes six vulnerabilities, including a buffer overflow when underscores are allowed in headers.</p>
+  <p>Node.js closed seventeen vulnerabilities on December ninth, four of them rated high. Most involve TLS, mutual certificate checking and HTTP/2. If you already end TLS up front in Caddy, you can relax. If you work with client certificates in Node itself, you should update today.</p>
+  <p>For Python developers: the fast JSON library orjson has critical bugs, according to Trail of Bits, up to and including code execution. There is no patched orjson; Home Assistant has already swapped it for the fork meteorjson. It's worth a look at your own lockfile, because orjson often sneaks into FastAPI projects.</p>
+  <p>On top of that, there are three critical vulnerabilities in SolarWinds Web Help Desk and twelve in Citrix NetScaler. For NetScaler, the Center for Internet Security reports no attacks yet. Palo Alto updated its advisory on the PAN-OS flaw today, and the CISA deadline runs until Christmas Eve.</p>
+  <p>From the open-source world: OpenWrt will maintain only one stable series going forward. Version twenty-four point ten has been getting no patches since September. And at GitHub Sponsors, some one-time donations never arrived. GitHub is paying the maintainers the difference.</p>
+  <p>Tomorrow we'll see whether the Vite attacks pick up after the deadline passes, and we'll catch up on Java, Python and Caddy, which got short shrift today.</p>
+</div>
+
+</body>
+</html>
