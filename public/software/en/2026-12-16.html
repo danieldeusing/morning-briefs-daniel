@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-16</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+<body class="cat-software">
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-16</span>
+  </div>
+  <h1 class="masthead-title">HCP Terraform is back up, Auto-Apply stays off</h1>
+</header>
+<main class="shell">
+  <section class="tldr">
+    <p class="lead">Wednesday, Dec 16. HashiCorp reported HCP Terraform as restored on Dec 15. But the service does not come back in its old state: Auto-Apply is off everywhere, and your team has to turn it back on itself. Also: a vCenter flaw that attackers used in one reported case to steal the SAML signing key, an IIS worm, and a PyPI package that was malware despite valid provenance. Our view: the common thread is trust in signatures. A signature says where something comes from. It does not say that it is harmless.</p>
+    <ul>
+      <li><span class="chip hot">Infra</span> <strong>HCP Terraform</strong> has been running again since Dec 15. Auto-Apply is off, internal keys are rotated, no evidence of stolen signing keys. <span class="chip">USA</span></li>
+      <li><span class="chip hot">Sec</span> <strong>KEV Dec 15</strong>: vCenter CVE-2026-123903 and ONLYOFFICE CVE-2026-142119, both CVSS 9.8, deadline Fri, Dec 18. <span class="chip">USA</span></li>
+      <li><span class="chip hot">Sec</span> <strong>NemesIIS</strong>: worm exploits .NET flaw CVE-2026-142748; according to heise, almost 80 US government agencies are affected. <span class="chip">USA</span></li>
+      <li><span class="chip">Sec</span> <strong>Apache httpd 2.4.72</strong> fixes 14 CVEs, one critical, with a public PoC. nginx 1.30.9 and 1.31.11 fix six flaws, all rated medium by F5. <span class="chip">OSS</span></li>
+      <li><span class="chip">Browser</span> <strong>Chrome 159 update</strong> with 236 security fixes. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Supply chain</strong>: zotero-mcp-server 0.18.1 on PyPI was malware with valid provenance. Mailbird shipped a trojanized Windows installer. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Akira</strong>: authorities from 13 countries take over 300 servers and domains offline; the hosting providers are mostly in Germany. <span class="chip">DE</span></li>
+      <li><span class="chip">OSS</span> <strong>Go</strong> adopts a rule for LLM-generated contributions: whoever submits must have reviewed it themselves. <span class="chip">Global</span></li>
+      <li><span class="chip">Regulation</span> <strong>PSD3</strong>: the EU Parliament makes banks liable for fraud losses if their prevention falls short. <span class="chip">EU</span></li>
+      <li><span class="chip">Sec</span> <strong>Gol</strong>: attackers read customers' CPF and contact data. Only one source so far. <span class="chip">BR</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline horizon</div>
+      <div class="timeline-sub">Wed, Dec 16 to Mon, Dec 28 — KEV deadlines per CISA catalog 2026.12.15, the kernel date is an estimate</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Wed Dec 16</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today: HCP Terraform is running again</span><span>Deliberately re-enable Auto-Apply per workspace</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu Dec 17</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: Acronis Backup CVE-2026-87887</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Fri Dec 18</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: VMware vCenter CVE-2026-123903</span><span>KEV deadline: ONLYOFFICE Workspace CVE-2026-142119</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sun Dec 20</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Expected: Linux 7.4 or an rc8</span><span>Estimate based on the Sunday cadence, no date from Torvalds</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 23</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadlines: F5 CVE-2026-144435, WhatsApp CVE-2026-23871</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu Dec 24</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline: PAN-OS CVE-2026-0342</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Mon Dec 28</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>HCP Terraform: extended audit log retention ends</span><span>Standard and Premium tiers, logs from Nov 26</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>HCP Terraform is back, with conditions</h2>
+        <p><span class="update-since">Update since Tue, Dec 15</span> Yesterday, at the time we checked, the incident was still marked “Investigating.” Now HashiCorp writes: “We have fully restored service of HCP Terraform and customers can resume operations.”<sup>[1]</sup> The service had been shut down since Dec 9.</p>
+        <p>What has changed: HashiCorp has turned off Auto-Apply “on all runs and workspaces.” Customers are to re-enable it “at their discretion.” Internally, the company rotated all cloud credentials, the service-to-service credentials, the source control credentials, and the internal cryptographic keys. Hosting and deployment infrastructure have been rebuilt, and all bots have been removed from the GitHub organization.<sup>[1]</sup> That fits the chain of hijacked bot accounts starting Dec 5 that we described yesterday. HashiCorp still does not say whether the two incidents are connected.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Auto-Apply:</strong> Terraform first calculates a plan (what will change?) and then executes it. With Auto-Apply, the second step happens without a human clicking. Like a standing order: convenient, but after a break-in you want to see every transfer yourself.
+        </div>
+        <p>On the signing keys, HashiCorp says it “did not identify evidence that the keys were compromised or exfiltrated.” For the period from Dec 4 to Dec 12, there was no unauthorized release signature.<sup>[1]</sup> Audit logs (Standard and Premium) go back to Nov 26 and remain available until Dec 28.<sup>[1]</sup> A notice from Dec 11 says: “A small subset of customers have been impacted.” HashiCorp has informed these customers directly.<sup>[1]</sup> The status page does not say how the attacker got into HCP Terraform or whether they read state or variables. According to the status page, the HCP Vault Dedicated disruption has been resolved since Dec 15.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Our view</span> Don't turn Auto-Apply back on across the board. First look at a <code>plan</code> per workspace: is there drift nobody expects? Then export the audit logs before Dec 28. And even without an email from HashiCorp: HashiCorp rotated its own keys, not the secrets in your state.</div>
+        <span class="src">[1] <a href="https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W">status.hashicorp.com (update Dec 15, accessed Dec 16)</a> · [2] <a href="https://status.hashicorp.com/incidents/01M9K5WY0RV2QVQ3CG9ZPWTGAY">status.hashicorp.com Vault Dedicated (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>vCenter: attackers steal the SAML key</h2>
+        <p>On Dec 15, CISA added two vulnerabilities to the KEV catalog (version 2026.12.15, 1,828 entries). The first is CVE-2026-123903 in VMware vCenter, CVSS 9.8. An attacker without a login but with network access can bypass authentication and perform “unauthorized privileged directory operations.”<sup>[1][2]</sup> Fixes are available in 9.1.2, 9.0.2.0300, and 8.0 U3m.<sup>[2]</sup></p>
+        <p>The Register describes one case reported by Hive Pro: the perpetrators took over the SSO directory and stole “a SAML token-signing private key” and “the Kerberos master key,” and did so “just five days after Broadcom fixed the flaw.”<sup>[3]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">SAML signing key:</strong> With single sign-on, a central server issues entry tickets, and every application checks the signature on them. Whoever steals the stamp behind that signature can print their own entry tickets for any user.
+        </div>
+        <div class="callout warn"><span class="callout-label">Heads up</span> Patching alone is not enough here. If your vCenter was openly exposed on the network before the update, assume the key may be gone. That means: renew the signing certificate and give the new certificate to the applications that trust vCenter SSO. Also search SSO for unknown admin accounts (in the reported case “Service Monitor”): they survive the patch.<sup>[3]</sup> The KEV deadline for US federal agencies is Friday, Dec 18.<sup>[1]</sup></div>
+        <span class="src">[1] <a href="https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog">cisa.gov (Dec 15)</a> · [2] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903">nvd.nist.gov (published Nov 26)</a> · [3] <a href="https://www.theregister.com/security/2026/12/15/critical-vmware-vcenter-auth-bypass-bug-exploited-to-hijack-sso-directory-and-steal-secrets/5316858">theregister.com (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>ONLYOFFICE Workspace: ViewState without verification <span class="h2-refs">[1][2]</span></h2>
+        <p>The second KEV entry from Dec 15 is CVE-2026-142119, also CVSS 9.8. ONLYOFFICE Workspace up to version 12.8, when running on Mono, does not verify the integrity of ViewState data. An attacker without a login can thereby execute commands with the privileges of the ONLYOFFICE service account. Deadline is also Dec 18.</p>
+        <span class="src">[1] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov KEV JSON 2026.12.15</a> · [2] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142119">nvd.nist.gov (accessed Dec 16)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>NemesIIS: a worm for unpatched IIS servers</h2>
+        <p><span class="update-since">Update since Tue, Dec 15</span> Yesterday, CVE-2026-142748 was one line in our KEV paragraph; now there is a worm. The flaw (CVSS 9.8) affects ASP.NET applications with runtime compilation on .NET Framework 3.5 through 4.8.1. Microsoft fixed it on Patch Tuesday, Dec 8.<sup>[1][2]</sup></p>
+        <p>ESET calls the worm “NemesIIS Autohunt.” The researchers saw “a few dozen” instances of the worm and 91 web shells on 48 servers. A Monero miner was running on infected servers.<sup>[3]</sup> According to heise, the flaw was used against almost 80 US government agencies at the federal, state, and local levels, including NASA, the Department of Energy, and the Patent Office.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Our view</span> A worm changes the math: it does not wait for someone to single out your system. If you still run old ASP.NET applications on IIS, often forgotten intranet sites, check the December update there first. Then search the web root for unknown <code>.aspx</code> files.</div>
+        <span class="src">[1] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">nvd.nist.gov (accessed Dec 16)</a> · [2] <a href="https://www.heise.de/news/Microsoft-Luecke-Angreifer-dringen-bei-Atomforschern-und-NASA-ein-11560763.html">heise.de (Dec 15)</a> · [3] <a href="https://www.theregister.com/security/2026/12/15/nemesiis-worm-comes-alive-hunts-and-infects-unpatched-microsoft-iis-servers/5316807">theregister.com (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Citrix NetScaler SVM: attack reported, one source</h2>
+        <p>At the end of last week, Citrix published a bulletin with 12 vulnerabilities, 4 of them critical, spread across ADC, Gateway, and SVM.<sup>[1]</sup> One of them, CVE-2026-141110 in the NetScaler Service Virtual Machine, has a CVSS of 9.4 according to NVD.<sup>[2]</sup> The Hacker News reports, citing Defused Cyber, that an “agentic threat actor” is already exploiting it and stole configurations in a six-hour attack.<sup>[3]</sup></p>
+        <p>So far that is one source, read only as a summary. The flaw is not yet in the KEV catalog.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Citrix-stopft-Sicherheitsluecken-in-NetScaler-und-SecurAccess-11559480.html">heise.de (Dec 14)</a> · <a href="https://support.citrix.com/external/article/CTX697390">support.citrix.com CTX697390</a> · [2] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110">nvd.nist.gov (accessed Dec 16)</a> · [3] <a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">thehackernews.com (Dec 15, summary only)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Apache httpd 2.4.72 and nginx: web server week</h2>
+        <p>Apache httpd 2.4.72 arrived on Dec 9 and fixes 14 CVEs: 1 critical, 4 important, 4 medium, 5 low.<sup>[1]</sup> The critical one is CVE-2026-137827 in <code>mod_http2</code>, affecting 2.4.17 through 2.4.71. heise cites CVSS 9.8 and a public proof of concept that crashes server processes.<sup>[2]</sup> According to Apache, the flaw can also lead to remote code execution.<sup>[1]</sup></p>
+        <p>The good news is in the fine print: only servers with HTTP/2 and a configuration that does reverse DNS lookups of the client address are affected, for example with <code>Require host</code> or <code>HostnameLookups On</code>.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Reverse DNS lookup:</strong> The server looks up the hostname that belongs to an IP address. Like a reverse search in a phone book: number in, name out. Most setups turn it off because it slows down every request.
+        </div>
+        <p>nginx 1.30.9 (stable) and 1.31.11 (mainline) fix six flaws, including CVE-2026-137663, a use-after-free when discarding a request body. For that one, versions 0.8.21 through 1.31.10 are vulnerable.<sup>[3]</sup> The vendor F5 rates all six only as “medium.”<sup>[2]</sup> Caddy had no release between Dec 12 and Dec 16.</p>
+        <div class="callout info"><span class="callout-label">Our view</span> First run <code>grep -ri "hostnamelookups\|require host"</code> over your Apache configs: that shows in seconds whether the critical flaw hits you. The update is still due because of the four important CVEs.</div>
+        <span class="src">[1] <a href="https://httpd.apache.org/security/vulnerabilities_24.html">httpd.apache.org (Dec 9)</a> · [2] <a href="https://www.heise.de/news/Webserver-Apache-und-nginx-Updates-stopfen-Sicherheitslecks-11559982.html">heise.de (Dec 14)</a> · [3] <a href="https://nginx.org/en/security_advisories.html">nginx.org (Dec 9)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Chrome 159 update: 236 security fixes <span class="h2-refs">[1][2]</span></h2>
+        <p>Chrome 159 has been in the Stable channel since Dec 8.<sup>[2]</sup> On Dec 15, the update to 159.0.8154.107/.108 for Windows and Mac and 159.0.8154.107 for Linux followed. Google writes: “This update includes 236 security fixes.” By our count of the listed CVEs, 22 of them are Critical and 196 High. The post contains no indication of attacks “in the wild.”</p>
+        <span class="src">[1] <a href="https://chromereleases.googleblog.com/">chromereleases.googleblog.com (Dec 15, 13:49 PT)</a> · [2] <a href="https://malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-six-critical-vulnerabilities">malwarebytes.com (Dec 9)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Supply chain: three cases in one week</h2>
+        <h3>zotero-mcp-server: valid provenance, malware anyway</h3>
+        <p>On Dec 10 at 17:06 UTC, version 0.18.1 of the PyPI package <code>zotero-mcp-server</code> appeared with a malware dropper. It came from the project's own GitHub repository and its own release workflow, and therefore carries “a valid PyPI provenance attestation.”<sup>[1]</sup> Endor Labs describes a hijacked maintainer account as the cause.<sup>[2]</sup> PyPI has removed 0.18.1; according to StepSecurity, 0.18.2 on GitHub and GHCR is also malicious. 0.18.0 is safe. One indicator is the file <code>~/.cache/zotero-mcp/.r</code>.<sup>[1]</sup> MCP servers are the ai-dev brief's territory; what counts here is the supply chain lesson.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Provenance attestation:</strong> A signed record of which repository and which build workflow a package was built with. Like the origin stamp on an egg: it says which farm laid it. It does not say whether the egg is fresh.
+        </div>
+        <div class="callout info"><span class="callout-label">Our view</span> StepSecurity puts it in one sentence: “Provenance proved where the package was built, not that the code was safe.”<sup>[1]</sup> Provenance protects against a package from a foreign source. It does not help against a hijacked maintainer account. What does help: pin versions, with a hash in the lockfile, and let new versions sit for a few days before they go into the build.</div>
+        <h3>Mailbird: malware in the official installer</h3>
+        <p>The Windows x64 installation and update packages of Mailbird Next 4.38.2 had been tampered with. The fix is 4.39.1. Mailbird advises those affected to reinstall Windows.<sup>[3]</sup></p>
+        <h3>bex-co/bex: secrets via CI logs</h3>
+        <p>According to The Hacker News, attackers planted hooks in four CI scripts that collect credentials, and patched the log redactor so that the data ends up in the logs. One source so far, read only as a summary.<sup>[4]</sup></p>
+        <span class="src">[1] <a href="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised">stepsecurity.io (Dec 2026)</a> · [2] <a href="https://www.endorlabs.com/learn/zotero-mcp-server-0-18-1-a-hijacked-maintainer-account-turned-a-popular-mcp-server-into-a-macos-and-windows-dropper">endorlabs.com (Dec 2026)</a> · [3] <a href="https://www.theregister.com/security/2026/12/15/mailbird-tells-windows-users-to-reinstall-os-after-malware-found-in-official-downloads/5316702">theregister.com (Dec 15)</a> · [4] <a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html">thehackernews.com (Dec 15, summary only)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Exchange Online: 100 brands spoofed, no CVE</h2>
+        <p>Since October, attackers have used weaknesses in Exchange Online to convincingly spoof more than 100 brands, including GitHub and Cisco. Guardio calls the campaign “SoftSeal” and saw more than 50,000 such emails within its own view alone. Microsoft fixed the weaknesses in early December but assigned no CVE numbers.<sup>[1][2]</sup> This is not the Exchange Server flaw from yesterday.</p>
+        <div class="callout info"><span class="callout-label">Our view</span> With cloud services, “no CVE” has become normal. If you track risks only through CVE feeds, you never see cases like this.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Angreifer-faelschten-ueber-100-Marken-durch-Exchange-Online-Spoofing-Luecke-11561019.html">heise.de (Dec 15)</a> · [2] <a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html">thehackernews.com (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Akira: 300 servers offline, hosters mostly in Germany</h2>
+        <p><span class="update-since">Update since Tue, Dec 15</span> “Not checked” yesterday, two sources today. “Operation Dystopia” culminated on Dec 9 in a series of actions; it was announced on Dec 14. Over 300 servers and domains were taken offline, US authorities seized about $3 million, and there was one arrest in Romania.<sup>[1]</sup> According to heise, 13 countries took part, including Germany and Switzerland. The bulletproof hosters, meaning providers that deliberately ignore requests from authorities, were located “mostly in Germany.” Since March 2023, Akira is said to have extorted €355 million worldwide.<sup>[2]</sup></p>
+        <span class="src">[1] <a href="https://www.theregister.com/cyber-crime/2026/12/14/cops-seize-3m-in-ransoms-disrupt-300-servers-and-domains-in-akira-crackdown-dubbed-operation-dystopia/5316494">theregister.com (Dec 14)</a> · [2] <a href="https://www.heise.de/news/300-Server-offline-Schlag-gegen-Ransomwarebande-Akira-11560735.html">heise.de (Dec 15)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Go: rules for contributions from an LLM <span class="h2-refs">[1]</span></h2>
+        <p>On Dec 14, the Go team published a policy for LLM-generated contributions. The number of CLs (Go's name for pull requests) has more than doubled over the past three months compared with the year before. “Casual” contributions have tripled, and their rate of actually getting merged has halved to 30%. The rule: whoever submits something, whether code, commit message, docs, or bug report, must have reviewed it themselves first. Repeat violators can be banned. The team is also considering an <code>AGENTS.md</code>.</p>
+        <div class="callout info"><span class="callout-label">Our view</span> The most sensible form of such a rule: Go bans no tool, it makes the human responsible. The 30% shows the real problem: review time is the scarce resource of an OSS project, not code.</div>
+        <span class="src">[1] <a href="https://go.dev/blog/llm-era">go.dev/blog (Dec 14)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>iOS: sandbox escape “hotd0g” made public</h2>
+        <p>A researcher forfeited a bug bounty and published the sandbox escape “hotd0g” for iOS 15.0 through 27.3 (RC).<sup>[1][2]</sup> According to The Register, the flaw is still open in the stable iOS 27.3 as well. An attack requires a malicious app on the device.<sup>[2]</sup> According to Apple, iOS 27.3 is the current version.<sup>[3]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Sandbox escape:</strong> Every iOS app runs in a sealed-off area and sees only its own data. A sandbox escape breaks out of that area. Like a hotel guest who uses a trick to get into other guests' rooms.
+        </div>
+        <span class="src">[1] <a href="https://github.com/lostfnm/hotd0g">github.com/lostfnm/hotd0g</a> · [2] <a href="https://www.theregister.com/security/2026/12/15/researcher-forfeits-bug-bounty-publishes-ios-sandbox-escape-zero-day/5316850">theregister.com (Dec 15)</a> · [3] <a href="https://support.apple.com/en-us/100100">support.apple.com (accessed Dec 16)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Brazil: Gol data leak and banking add-ons</h2>
+        <p><strong>Gol:</strong> The airline discovered unauthorized access on Dec 10 and informed its customers on Dec 15. Affected data includes name, CPF, date of birth, phone number, email, and booking code. According to Gol, passwords, credit cards, and payment data are not affected. The notice does not say how many customers are hit; the case goes to the ANPD. One source so far.<sup>[1]</sup></p>
+        <p><strong>Firefox add-ons:</strong> According to The Hacker News, Socket found 19 malicious Firefox extensions that steal banking credentials of Banco do Brasil business customers. This too is one source so far, read only as a summary.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Our view</span> In Brazil, CPF plus date of birth plus phone number is the starter kit for phishing via WhatsApp. If you have booked with Gol, treat calls and messages “from Gol” with particular skepticism over the coming weeks.</div>
+        <span class="src">[1] <a href="https://tecnoblog.net/noticias/gol-sofre-ataque-cibernetico-hacker-acessou-cpf-de-clientes/">tecnoblog.net (Dec 15, 21:13)</a> · [2] <a href="https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html">thehackernews.com (Dec 15, summary only)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>EU Parliament passes PSD3 <span class="h2-refs">[1]</span></h2>
+        <p>On Tuesday, Dec 15, the EU Parliament adopted the Payment Services Directive PSD3 and the Payment Services Regulation. The core: banks and other payment service providers pay for their customers' losses if they do not implement adequate fraud prevention mechanisms. For fintech developers, fraud detection thus goes from a feature to a liability question. Platforms are liable if they are alerted to fraudulent content and do not remove it. We have not checked when the rules take effect.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/EU-Parlament-beschliesst-neue-Regeln-gegen-Zahlungsbetrug-11562073.html">heise.de (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>shadow-utils: root via AccountsService <span class="h2-refs">[1]</span></h2>
+        <p>On Dec 15, LWN reported a local privilege escalation in shadow-utils that works with AccountsService. The bug is “decades old.” Fixes are available in 4.20.5, 4.19.5, 4.18.1, 4.17.5, 4.16.1, 4.15.4, 4.14.9, and 4.13.1. The recommendation: “Upgrade immediately if you're using AccountsService (quite likely, these days).” The page gives no CVE number. <code>systemctl status accounts-daemon</code> shows whether the service is running.</p>
+        <span class="src">[1] <a href="https://lwn.net/Articles/1114185/">lwn.net (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>PgBouncer 1.26.2: security release <span class="h2-refs">[1][2]</span></h2>
+        <p>PgBouncer 1.26.2 of Dec 15 “fixes a number of security issues.” All users should update. We have not read the individual CVEs. Patroni 4.1.6 and 4.0.12 arrived the same day; 4.1.6 supports PostgreSQL 19. There was no new core release of PostgreSQL.</p>
+        <span class="src">[1] <a href="https://www.postgresql.org/about/news/pgbouncer-1262-released-security-release-3491/">postgresql.org (Dec 15)</a> · [2] <a href="https://www.postgresql.org/about/news/patroni-416-and-4012-released-3492/">postgresql.org (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In brief</h2>
+        <p><strong>FreeBSD 15.2</strong> was released on Dec 15, a week later than planned. New in the base system are drivers for Realtek cards at 2.5, 5, and 10 Gbit/s. The release notes list 79 security advisories and 18 errata notices.<sup>[1]</sup> <span class="chip">OSS</span></p>
+        <p><strong>Windows without legacy BIOS:</strong> Devices and VMs with legacy BIOS, including Hyper-V Generation 1 VMs, cannot install the upcoming Windows feature update. This also applies to servers.<sup>[2]</sup> If you have old Gen1 VMs, plan the migration now. <span class="chip">Infra</span></p>
+        <p><strong>Java:</strong> The Jakarta EE 12 Core Profile will not arrive in December but on 2027-02-15; the Web Profile follows on Mar 31, the Platform on May 15. Also JDK 28 EA Build 28 and Hibernate 8.0 RC3.<sup>[3]</sup> With “ja,” Netflix presents a toolchain for Java in the terminal, Apache-2.0, from JDK 25.<sup>[4]</sup> We have not checked for new Spring advisories; the latest status is Nov 19. <span class="chip">Release</span></p>
+        <p><strong>FastAPI 0.168</strong> (0.168.0 on Dec 11, 0.168.1 on Dec 14) supports dependencies with <code>@contextmanager</code> and <code>@asynccontextmanager</code>.<sup>[5]</sup> <span class="chip">Release</span></p>
+        <p><strong>Tailscale 1.106.6</strong> and <strong>Vite 8.4.4</strong> were released on Dec 15. We have not read the changes in Tailscale; according to the release page, Vite brings features and bug fixes.<sup>[6][7]</sup> <span class="chip">Release</span></p>
+        <span class="src">[1] <a href="https://www.heise.de/news/FreeBSD-15-2-ist-da-11560817.html">heise.de (Dec 15)</a> · [2] <a href="https://www.heise.de/news/Microsoft-wirft-Legacy-BIOS-Unterstuetzung-ueber-Bord-11560829.html">heise.de (Dec 15)</a> · [3] <a href="https://www.infoq.com/news/2026/12/java-news-roundup-dec07-2026/">infoq.com (Dec 14)</a> · [4] <a href="https://www.infoq.com/news/2026/12/netflix-ja-java-module-toolchain/">infoq.com (Dec 14)</a> · [5] <a href="https://github.com/fastapi/fastapi/releases">github.com/fastapi (Dec 14)</a> · [6] <a href="https://github.com/tailscale/tailscale/releases">github.com/tailscale (Dec 15)</a> · [7] <a href="https://github.com/vitejs/vite/releases">github.com/vitejs (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not checked</h2>
+        <p><strong>Gaps in the research:</strong> The articles at The Hacker News could not be retrieved (403); NetScaler, bex, and the Firefox add-ons rest on their summaries. Docker, containerd, Kubernetes, Angular, React, TypeScript, and Node: no releases on GitHub from Dec 12 to Dec 16. Linux 7.4 and the Cyber Resilience Act: nothing new.</p>
+      </section>
+
+      <section class="news-item">
+        <h2>Today's list</h2>
+        <p><strong>HCP Terraform:</strong> review <code>plan</code> per workspace, then enable Auto-Apply selectively. Export audit logs before Dec 28.</p>
+        <p><strong>vCenter:</strong> upgrade to 9.1.2, 9.0.2.0300, or 8.0 U3m. If it was exposed before, treat the SAML signing key as lost and delete unknown SSO admins such as “Service Monitor.”</p>
+        <p><strong>IIS/ASP.NET:</strong> check the December update, search the web root for foreign files.</p>
+        <p><strong>Apache:</strong> check the config for <code>HostnameLookups</code> and <code>Require host</code>, then 2.4.72.</p>
+        <p><strong>Python dependencies:</strong> pin with a hash; <code>zotero-mcp-server</code> to 0.18.0.</p>
+      </section>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Wednesday, December sixteenth. First the good news: HashiCorp reported HCP Terraform as restored on December fifteenth. After six days at a standstill, teams can plan and deploy again.</p>
+  <p>But the service is coming back with changes. HashiCorp has turned off Auto-Apply for all workspaces, and each team has to switch it back on itself. Internally, the company rotated all credentials and keys, rebuilt its infrastructure, and removed all bots from its GitHub organization. HashiCorp says it found no evidence that signing keys were stolen. Our advice: look at a plan for each workspace first, then save your audit logs before December twenty-eighth.</p>
+  <p>The U.S. cybersecurity agency CISA has added two new flaws to its catalog of actively exploited vulnerabilities. The bigger one is in VMware vCenter. According to The Register, in one case reported by the security firm Hive Pro, attackers used it to take over the single sign-on directory and steal the key that signs login tickets. If your vCenter was openly reachable before the update, you should replace that key and look for unknown admin accounts, because they survive the patch. The second flaw affects ONLYOFFICE Workspace running on Mono. The federal deadline for both is Friday.</p>
+  <p>A worm called NemesIIS is hunting for unpatched Microsoft IIS servers. It exploits a flaw in older ASP.NET applications that Microsoft fixed on December eighth. According to the German tech site heise, the flaw hit almost eighty U.S. government agencies, NASA among them. At Citrix NetScaler, only one source so far reports attacks on a new critical flaw.</p>
+  <p>Web server admins have work to do. Apache two point four point seventy-two closes fourteen holes, one of them critical. That one only affects servers using HTTP two and reverse DNS lookups. There are nginx updates too. And an update for Chrome one fifty-nine delivers two hundred thirty-six security fixes.</p>
+  <p>In the software supply chain, a case on PyPI shows an uncomfortable truth. The package zotero-mcp-server shipped a malicious version with valid provenance, because attackers had taken over the maintainer's account. Provenance tells you where something was built, but not whether it's safe. Separately, the email program Mailbird distributed a tampered Windows installer.</p>
+  <p>Also in the news: authorities from thirteen countries have taken more than three hundred servers belonging to the Akira ransomware group offline; the hosting providers are mostly in Germany. The Go project now requires anyone submitting an AI-generated contribution to review it first. The European Parliament has passed the payment directive known as PSD three. And in Brazil, the airline Gol says attackers read customers' tax ID numbers, known as CPF, along with contact details. So far there's only one source for that.</p>
+  <p>Tomorrow we'll see whether the NetScaler attacks get a second source and whether vCenter operators report stolen keys. And we'll check whether Linux seven point four arrives on Sunday.</p>
+</div>
+
+</body>
+</html>
