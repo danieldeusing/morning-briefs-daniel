@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-17</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+<body class="cat-software">
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-17</span>
+  </div>
+  <h1 class="masthead-title">Cisco firewalls: CVSS 10, under attack, no workaround</h1>
+</header>
+<main class="shell">
+  <section class="tldr">
+    <p class="lead">Thursday, Dec 17. Cisco reports an actively exploited flaw in the VPN web server of ASA and FTD, CVSS 10.0, with no workaround. The same day, CISA adds 22 entries to the KEV catalog; 14 of them date from 2022 to 2025. Our take: the problem is the backlog, not the new flaw. PostgreSQL draws the conclusion and will ship minor releases every two months starting in February.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Cisco ASA/FTD</strong> CVE-2026-131524: code as root without login via the VPN web server, CVSS 10.0, exploited. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>KEV Dec 16</strong>: 22 new entries, deadline for 18 of them Sat Dec 19, for four Wed Dec 30. <span class="chip">USA</span></li>
+      <li><span class="chip hot">Web</span> <strong>Next.js</strong> CVE-2025-29927 (middleware bypass, CVSS 9.1) is now in the KEV. Fix in 15.2.3, 14.2.25, 13.5.9, 12.3.5. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>SAP NetWeaver</strong> CVE-2026-120017, CVSS 10.0 in the SAML2 login, now in the KEV. <span class="chip">DE</span></li>
+      <li><span class="chip hot">Sec</span> <strong>FortiWeb</strong> CVE-2026-142383: exploited six days after the patch, attackers create admin accounts. <span class="chip">Global</span></li>
+      <li><span class="chip hot">OSS</span> <strong>Redis</strong>: attackers in build and test systems, signing key replaced. One source so far. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>NemesIIS</strong> hits Trend Micro Japan. <span class="chip">Global</span></li>
+      <li><span class="chip good">OSS</span> <strong>PostgreSQL</strong>: minor releases every two months from Feb 11, 2027. <span class="chip">Global</span></li>
+      <li><span class="chip">Regulation</span> <strong>Hacker paragraph</strong>: The state interior ministers want legal immunity for security researchers. <span class="chip">DE</span></li>
+      <li><span class="chip">Sec</span> <strong>Will Bank</strong> auctions laptops without wiping data. <span class="chip">BR</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline horizon</div>
+      <div class="timeline-sub">Thu Dec 17 to Wed Dec 30 — KEV deadlines per CISA catalog 2026.12.16</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Thu Dec 17</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today: check Cisco ASA/FTD with the Software Checker</span><span>Redis users with the APT repo: set up the new signing key</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Fri Dec 18</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>N-central 2026.4.2.8 announced (on-premises fix)</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Sat Dec 19</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline for 18 entries</span><span>incl. Cisco ASA/FTD, FortiWeb, SAP NetWeaver, Next.js, Veeam, HTTP.sys, Tomcat, Argo CD</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline for four entries</span><span>Grafana CVE-2025-4123, Chromium CVE-2024-3157, AEM CVE-2025-54249, Liferay CVE-2024-25608</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Cisco ASA and FTD: CVSS 10 in the VPN web server</h2>
+        <p>On Dec 16 at 16:00 GMT, Cisco published CVE-2026-131524: a flaw in the VPN web server of Secure Firewall ASA and Secure Firewall Threat Defense (FTD). An unauthenticated attacker executes code "as root" remotely. CVSS 3.1: 10.0.<sup>[1][2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">VPN web server:</strong> So employees can reach the company network from outside, the firewall runs a small web server where the VPN client signs in. It has to be reachable from the internet. Like the doorbell panel at a house: it is deliberately outside. If it is broken, you walk straight into the stairwell.
+        </div>
+        <p>A device is vulnerable if IKEv2 Remote Access VPN with <code>client-services</code> or SSL VPN (<code>webvpn</code> with <code>enable &lt;interface&gt;</code>) is active. The CVE entry lists 133 ASA versions from 9.16.1 to 9.24.1.x and 60 FTD versions from 7.0.0 to 10.0.0.<sup>[1][2]</sup> Cisco confirms active exploitation and writes: "There are no workarounds that address this vulnerability."<sup>[1]</sup> CISA added the flaw to the KEV catalog on the day of publication, deadline Sat Dec 19.<sup>[3]</sup></p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> The fixed-release details point to several older advisories; the safest way to find the target version is Cisco's Software Checker. With no workaround, the only options are: update, or switch off remote-access VPN until then. Whoever lands there as root sees all the traffic.</div>
+        <span class="src">[1] <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV">sec.cloudapps.cisco.com (Dec 16, 16:00 GMT)</a> · [2] <a href="https://www.cve.org/CVERecord?id=CVE-2026-131524">cve.org CVE-2026-131524 (published Dec 16)</a> · [3] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (catalog 2026.12.16)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: 22 entries in one day, most of them old <span class="h2-refs">[1]</span></h2>
+        <p>CISA's KEV catalog (the list of flaws with proven attacks) stands at version 2026.12.16 with 1,850 entries. On Dec 16, 22 were added, only eight with a 2026 CVE number. Deadline for US federal agencies: Saturday, Dec 19 for 18 entries, Dec 30 for four. The legacy items:</p>
+        <ul>
+          <li><strong>Apache Tomcat</strong> CVE-2023-45648: error when parsing HTTP trailer headers.</li>
+          <li><strong>Apache HTTP Server</strong> CVE-2024-38474: encoding error in <code>mod_rewrite</code>.</li>
+          <li><strong>Argo CD</strong> CVE-2024-37152: access to settings without login.</li>
+          <li><strong>Grafana</strong> CVE-2025-4123: XSS via client-side path traversal plus open redirect (deadline Dec 30).</li>
+          <li><strong>Liferay Portal/DXP</strong>: two XSS flaws (CVE-2025-4576, CVE-2025-4388) and an open redirect (CVE-2024-25608, deadline Dec 30).</li>
+          <li><strong>ADOdb</strong> CVE-2025-46337: SQL injection in the PHP database library.</li>
+          <li><strong>Adobe Experience Manager</strong> CVE-2025-54249 (SSRF) and <strong>Chromium</strong> CVE-2024-3157, both deadline Dec 30.</li>
+          <li><strong>Zyxel</strong> firewalls CVE-2022-0342 and two Apple flaws from 2022 (CVE-2022-32793, CVE-2022-26771).</li>
+        </ul>
+        <p>New from 2026, besides Cisco, SAP, FortiWeb, Veeam and HTTP.sys (separate sections), are Claris FileMaker Server CVE-2026-86934 and F5 BIG-IP CVE-2026-41225. For F5, however, the attacker already needs an account with at least the Manager role.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> A KEV entry says: it is being attacked. Not: it is new. Running the KEV JSON feed once against your own SBOM or image inventory will find exactly the 2023 Tomcat that is still running somewhere.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov KEV JSON (version 2026.12.16, published Dec 16, 20:17 UTC)</a> · <a href="https://www.cve.org/CVERecord?id=CVE-2026-41225">cve.org CVE-2026-41225</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Next.js: the 2025 middleware bypass is back <span class="h2-refs">[1][2]</span></h2>
+        <p>CVE-2025-29927 has been public since March 2025 and has CVSS 9.1. With a crafted header, an attacker can bypass the authorization check in Next.js middleware. Versions from 11.1.4 are affected. The bug is fixed in 12.3.5, 13.5.9, 14.2.25 and 15.2.3. Now the flaw is in the KEV, deadline Dec 19.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Middleware (Next.js):</strong> Code that runs before every page and checks, for example, whether someone is logged in. Like a bouncer you can say a magic word to, and he lets you in without ID.
+        </div>
+        <p>If you cannot patch right away: according to the CVE entry, it helps to drop requests with the header <code>x-middleware-subrequest</code> at the proxy.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> Auth belongs at the data layer as well. A check in only one place is a check that can be bypassed.</div>
+        <span class="src">[1] <a href="https://www.cve.org/CVERecord?id=CVE-2025-29927">cve.org CVE-2025-29927 (published Mar 21, 2025)</a> · [2] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (2026.12.16)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>SAP NetWeaver: CVSS 10 in the SAML login <span class="h2-refs">[1][2]</span></h2>
+        <p>CVE-2026-120017 affects SAP NetWeaver AS ABAP and the ABAP Platform when they act as a SAML2 service provider. The system does not sufficiently validate incoming authentication assertions. CVSS 3.1: 10.0. Affected are SAP_BASIS 702 to 758 as well as 816 and 920 to 922. The fix is in SAP Note 3849308. The CVE entry is from Nov 10; since Dec 16 the flaw is in the KEV, deadline Dec 19.</p>
+        <div class="eli5">
+          <strong class="eli5-term">SAML assertion:</strong> With single sign-on, the login server sends the application a signed slip: "This is Ms. Müller." If the application does not check the signature properly, anyone can write such a slip themselves.
+        </div>
+        <div class="callout warn"><span class="callout-label">Heads up</span> For German mid-sized companies, the most relevant KEV item of the day: if you use SAML SSO on ABAP, schedule Note 3849308 now.</div>
+        <span class="src">[1] <a href="https://www.cve.org/CVERecord?id=CVE-2026-120017">cve.org CVE-2026-120017 (published Nov 10)</a> · [2] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (2026.12.16)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>FortiWeb: six days from patch to attack</h2>
+        <p>Fortinet published and patched CVE-2026-142383 on Dec 9 (advisory FG-IR-26-280). It is a path traversal in the web interface of the FortiWeb web application firewall. An unauthenticated attacker bypasses authentication and executes arbitrary requests as administrator. CVSS 9.8. Affected: 8.0.2 to 8.0.5, 7.6.5 to 7.6.9, 7.4.10 to 7.4.13 and 7.2.12.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Path traversal:</strong> The attacker puts <code>../</code> into a URL and so reaches files or functions outside the permitted folder. Like a hotel guest who presses an elevator button for a floor that is not even on the sign.
+        </div>
+        <p>The company Lava saw the first attacks six days after the advisory. According to The Register: at least five attackers, eight IP addresses, mostly using a public proof of concept from about Dec 13. The attackers create backdoor admin accounts, steal the configuration with stored passwords and log in to internal applications behind the WAF.<sup>[2]</sup> In the KEV since Dec 16.<sup>[3]</sup></p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> After the update, look for unknown admin accounts, because they survive the patch. Treat stored passwords as compromised.</div>
+        <span class="src">[1] <a href="https://www.cve.org/CVERecord?id=CVE-2026-142383">cve.org CVE-2026-142383 (published Dec 9)</a> · <a href="https://fortiguard.fortinet.com/psirt/">fortiguard.fortinet.com</a> · [2] <a href="https://www.theregister.com/security/2026/12/16/critical-fortinet-authentication-bypass-flaw-under-attack/5317115">theregister.com (Dec 16)</a> · [3] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (2026.12.16)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>More new KEV entries from 2026</h2>
+        <h3>Veeam Service Provider Console</h3>
+        <p>Two entries: CVE-2026-58073 lets an unauthenticated attacker impersonate a managed agent and grab its credentials, CVSS 9.5, versions before 9.3 are affected. CVE-2026-58072 is a path traversal through which an attacker can write arbitrary files. The fix is in Veeam KB4893 (CVE entry from Aug 4).<sup>[1][2]</sup></p>
+        <h3>Windows HTTP.sys</h3>
+        <p>CVE-2026-145705 is an out-of-bounds read in HTTP.sys, the kernel driver under IIS and many other Windows web services. An unauthenticated attacker can use it to read out information. Microsoft gives CVSS 7.5; the fix came on Patch Tuesday, Dec 8.<sup>[3]</sup> Since Dec 16 the flaw is in the KEV.<sup>[2]</sup> A leak alone is not a break-in, but it often gives a second exploit the missing information.</p>
+        <span class="src">[1] <a href="https://www.cve.org/CVERecord?id=CVE-2026-58073">cve.org CVE-2026-58073</a> · <a href="https://www.veeam.com/kb4893">veeam.com KB4893</a> · [2] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (2026.12.16)</a> · [3] <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705">nvd.nist.gov (published Dec 8)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>NemesIIS: Trend Micro Japan among the victims</h2>
+        <p><span class="update-since">Update since Wed Dec 16</span> The flaw CVE-2026-142748 (CVSS 9.8) affects classic ASP.NET (<code>System.Web</code>) on .NET Framework 3.5 and 4.6.2 to 4.8.1; ASP.NET Core is not affected. Microsoft closed it on Dec 8, and it has been exploited since Dec 9.<sup>[1]</sup></p>
+        <p>New: Trend Micro Japan reported a breach via NemesIIS on Tuesday. The attackers got into a partner portal and read company names, usernames, email addresses and passwords. According to Trend Micro, it had secured more than 50,000 vulnerable systems; the attackers found one that was missing. The Register also quotes Huntress with 2,945 affected organizations.<sup>[2]</sup> Field Effect counts 8,490 requests (8,464 with the exploit signature) from 53 IP addresses on its honeypots.<sup>[1]</sup></p>
+        <p>According to ESET, the "NemesIIS Autohunt" worm scans random /16 blocks of a country on ports 80 and 443. CISA recommends rotating the ASP.NET machine keys.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> 50,000 out of 50,001 is not enough. And a stolen machine key stays valid after the patch, so rotate it.</div>
+        <span class="src">[1] <a href="https://fieldeffect.com/blog/mass-exploitation-nemesiis-cve-2026-142748">fieldeffect.com (update 12, Dec 16)</a> · [2] <a href="https://www.theregister.com/security/2026/12/16/security-vendor-trend-micros-japanese-operation-succumbs-to-nemesiis-attack/5316920">theregister.com (Dec 16)</a> · [3] <a href="https://www.heise.de/news/NemesIIS-Wurm-befaellt-anfaellige-IIS-Server-11562528.html">heise.de (Dec 16, 09:58)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Redis: attackers in CI and build systems <span class="h2-refs">[1]</span></h2>
+        <p>According to The Register, citing the report by Redis CISO Riaz Lakhani: on Dec 13 an attacker got into a service Redis uses to manage test results. With a compromised access key, he read credentials stored there. On Dec 14 he executed code on build and test systems and planted malicious workflows in nine public repositories, including Redis Search, RedisJSON and Redis Time Series. The workflows were meant to exfiltrate credentials through job logs or temporary branches.</p>
+        <p>He also pulled 8.4 MB of backup data from 26 starter databases and read the storage through which Redis software is distributed; Redis found no write access there. Redis has not found any tampered packages or container images so far. Redis replaced the signing key, created its own APT keys and is moving signing to AWS KMS, away from GitHub Actions.</p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> Anyone installing via <code>packages.redis.io</code> must remove the old key and set up the new one. Aikido advises keeping auto-upgrades suspended and staying on versions from before Dec 14. One source so far; we could not retrieve the Redis report itself.</div>
+        <div class="callout info"><span class="callout-label">Our take</span> As with HashiCorp, the path leads through the tools around the code. A test-results service with stored credentials is a master key that nobody inventories.</div>
+        <span class="src">[1] <a href="https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186">theregister.com (Dec 17)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>The bug flood: PostgreSQL changes its pace</h2>
+        <p>From February 2027, PostgreSQL minor releases will appear on the second Thursday of every even month. The 2027 dates: Feb 11, Apr 8, Jun 10, Aug 12, Oct 14 and Dec 9. The reasoning is strikingly open: "In the past 6 months, the PostgreSQL project has fixed more security vulnerabilities than were fixed over the prior 10 years."<sup>[1]</sup> Whether out-of-band releases will continue for urgent flaws, the announcement does not say.</p>
+        <p>Airbus shows the same curve. Digital executive Catherine Jestin told The Register that by the end of August 2026 the company counted 65 top-priority (P0) vulnerabilities, after ten in all of 2025. She expects the time from a flaw's disclosure to its exploit to fall to "one hour max" by year-end.<sup>[2]</sup> The article names AI-assisted bug hunting as the reason.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> Microsoft closed 1,329 CVEs on December Patch Tuesday<sup>[3]</sup>, Oracle 643 patches in November. Monthly maintenance windows are no longer enough. A Postgres minor update is just a binary swap plus restart, so automate it.</div>
+        <span class="src">[1] <a href="https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/">postgresql.org (Dec 11)</a> · [2] <a href="https://www.theregister.com/cyber-crime/2026/12/16/airbuss-all-hands-bug-alarms-go-off-65-times-as-ai-flaw-finding-goes-into-overdrive/5316379">theregister.com (Dec 16)</a> · [3] <a href="https://www.splashtop.com/it/de/blog/patch-tuesday-december-2026">splashtop.com (Dec 8)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Patroni 5.0.0: read first, then upgrade <span class="h2-refs">[1]</span></h2>
+        <p>The HA tool for PostgreSQL was released as 5.0.0 on Dec 16, new with site-aware failover (<code>site</code>). The breaking changes:</p>
+        <ul>
+          <li>Strict synchronous mode no longer uses the <code>*</code> fallback.</li>
+          <li><code>/cluster</code> and <code>patronictl list</code> show <code>promoted</code> instead of <code>leader</code> until the promotion ends. Scripts that check the role name break.</li>
+          <li>From PostgreSQL 17, a standby can remove inactive logical slots with <code>failover=true</code> and <code>synced=false</code> after the upgrade.</li>
+          <li>ZooKeeper X.509 ACLs with a colon need an <code>x509:</code> prefix.</li>
+        </ul>
+        <span class="src">[1] <a href="https://www.postgresql.org/about/news/patroni-500-released-3494/">postgresql.org (Dec 16)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Oracle: 305 or 300 patches, and VirtualBox</h2>
+        <p>Oracle has released its December update, a "Critical Security Patch Update" between the quarterly updates. heise counts 305 patches, Oracle's advance notice said 300; we could not check the final count at Oracle (the page answered with 403).<sup>[1][2]</sup> Most important for developers: VirtualBox 7.2.24 closes 15 flaws, 10 of them high-risk, four exploitable remotely without login. 7.2.22 is vulnerable.<sup>[1]</sup></p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Oracle-Patchday-305-Sicherheitspatches-fuer-diverse-Programme-11562920.html">heise.de (Dec 16, 11:59)</a> · [2] <a href="https://www.oracle.com/security-alerts/cspudec2026.html">oracle.com (not retrievable)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>N-central: on-premises waits for the fix <span class="h2-refs">[1]</span></h2>
+        <p>In N-able's remote management platform N-central, CVE-2026-151699 lets an authenticated attacker with high privileges execute code on managed Windows PCs. According to N-able, only installations without active protections for the legacy API are exploitable. Also CVE-2026-99288 ("NoisyTCP"), a crash in the TCP stack of the server kernel. No attacks on CVE-2026-151699 are known. N-able has announced the fix 2026.4.2.8 for Dec 18; N-able updates hosted servers itself, while all customers must update agents and probes. According to N-able (via heise), the update also closes the remaining "Able2Shell" gaps from exploit code published uncoordinated in early November; some of those gaps were already actively exploited. A remote management platform is the key ring for all customer PCs, which is why even a flaw that needs a login counts here.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/N-central-Schadcode-Attacken-auf-verwaltete-Windows-PCs-moeglich-11562934.html">heise.de (Dec 16, 11:36)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Nagios XI: SSRF without login <span class="h2-refs">[1]</span></h2>
+        <p>CVE-2026-150218 is an SSRF (server-side request forgery) in the Legacy Dashlet Wrapper, CVSS 4.0: 8.7. An unauthenticated attacker gets the server to query internal hosts for them, and can read parts of local files such as <code>htpasswd.users</code> via <code>php://filter</code>. There is also an XSS (CVE-2026-150219, 5.1). Fix: Nagios XI 2026R2.1, available since Dec 8. No attacks are known.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Monitoring-Software-Nagios-XI-Angreifer-koennen-auf-Passworthashes-zugreifen-11562631.html">heise.de (Dec 16, 10:30)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Hacker paragraph: interior ministers want safe harbor <span class="h2-refs">[1]</span></h2>
+        <p>The Conference of Interior Ministers resolved on Dec 4 (item 29): for security researchers who report flaws responsibly, "considerable legal uncertainty continues to exist" because of §§ 202a to 202c of the German Criminal Code. The Federal Ministry of the Interior is to finally initiate the reform of computer criminal law, for example with a safe-harbor mechanism. The reform the previous coalition planned in 2024 did not get through the Bundestag. There is no timetable.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> If even the interior ministers demand this, the debate is politically settled. With this bug flood, a country needs everyone who reports flaws instead of selling them.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Hackerparagraph-Innenminister-wollen-Straffreiheit-fuer-IT-Sicherheitsforscher-11563738.html">heise.de (Dec 16, 21:06)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Billing centers: 730,000 invoices leaked <span class="h2-refs">[1]</span></h2>
+        <p>Three companies of the Dr. Güldener group (DZR, ABZ, AÄA) report: unauthorized parties got into the shared practice portal and retrieved data from about 730,000 invoices of about 6,600 customers, with name, address, date of birth and services. According to the group, bank data is not affected. Discovered on Dec 10; the access route is unknown.</p>
+        <span class="src">[1] <a href="https://www.heise.de/news/Datenabfluss-bei-Abrechnungsdienstleister-im-Gesundheitswesen-11560623.html">heise.de (Dec 16, 17:04)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Will Bank: laptops auctioned without wiping <span class="h2-refs">[1]</span></h2>
+        <p>At least four laptops from offices of Will Bank, which belongs to Banco Master, were auctioned without data wiping. An influencer showed the lock screens with names of former employees in a video. The auction platform Kwara says the liquidator is responsible for preparing the devices. The report cites no response from the bank. One source so far.</p>
+        <span class="src">[1] <a href="https://www.baguete.com.br/noticias/will-bank-leiloa-notebooks-sem-apagar-dados">baguete.com.br (Dec 15, 18:28 BRT)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In brief</h2>
+        <p><strong>Windows hotpatch:</strong> According to The Register, the December update left some internal corporate devices unable to boot. Microsoft is rolling out a fix that comes without a restart.<sup>[1][2]</sup> <span class="chip">Infra</span></p>
+        <p><strong>Quiet:</strong> Caddy has had no release since v2.11.9 of Nov 5.<sup>[3]</sup> The latest Spring advisories are from Nov 19.<sup>[4]</sup> Node.js had its last security releases on Dec 9.<sup>[5]</sup> <span class="chip">Release</span></p>
+        <span class="src">[1] <a href="https://www.theregister.com/os-platforms/2026/12/15/microsoft-hotpatches-a-hotpatch-again/5316625">theregister.com (Dec 15)</a> · [2] <a href="https://www.heise.de/news/Windows-Updates-Hotpatching-Maschinen-erhalten-ungeplantes-Update-11561474.html">heise.de (Dec 15)</a> · [3] <a href="https://github.com/caddyserver/caddy/releases">github.com/caddyserver (retrieved Dec 17)</a> · [4] <a href="https://spring.io/security">spring.io/security (retrieved Dec 17)</a> · [5] <a href="https://nodejs.org/en/blog">nodejs.org/blog (retrieved Dec 17)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not checked</h2>
+        <p>The Redis report, the Oracle advisory and NVD detail pages could not be retrieved; CVSS values come from the CVE entries or the NVD API. Docker, containerd, Kubernetes, Angular, React, Tailscale and CRA: not checked today.</p>
+      </section>
+
+      <section class="news-item">
+        <h2>Today's list</h2>
+        <p><strong>Cisco ASA/FTD:</strong> check whether remote-access VPN or <code>webvpn</code> is active, then look up the target version in the Software Checker.</p>
+        <p><strong>Next.js:</strong> check the version; until you update, drop <code>x-middleware-subrequest</code> at the edge.</p>
+        <p><strong>SAP:</strong> Note 3849308 on ABAP systems with SAML SSO.</p>
+        <p><strong>FortiWeb:</strong> update, then review admin accounts.</p>
+        <p><strong>Redis via APT:</strong> set up the new repo key, keep auto-upgrades off for now.</p>
+        <p><strong>Patroni:</strong> before 5.0.0, search scripts for <code>leader</code> checks.</p>
+      </section>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Thursday, December seventeenth. The top story comes from Cisco: a flaw in the VPN web server of its ASA and FTD firewalls lets attackers run code as root without logging in. Cisco rates it a perfect ten, confirms attacks are under way, and says there is no workaround.</p>
+  <p>Affected are devices running remote-access VPN or SSL VPN, which is to say nearly every firewall that employees use to work from outside the office. The U.S. agency CISA added the flaw the same day to its catalog of actively exploited vulnerabilities. Our advice: find the right version with Cisco's Software Checker and update quickly.</p>
+  <p>Twenty-two entries went into that same catalog on December sixteenth. Fourteen of them are flaws from twenty twenty-two through twenty twenty-five, including Apache Tomcat, Argo CD and Grafana. That also includes the Next.js middleware bypass from March twenty twenty-five. If your login check lives only in the middleware and you haven't updated, you're now a real target.</p>
+  <p>Important for German companies: an SAP flaw in the SAML login of NetWeaver, also rated ten, is being attacked too. The fix is in SAP Note three-eight-four-nine-three-zero-eight. At Fortinet's web application firewall, FortiWeb, just six days passed between the patch and the first attacks, according to The Register. The attackers create admin accounts there that survive a later update.</p>
+  <p>At Redis, according to The Register, attackers got into test and build systems and planted malicious workflows in nine public repositories. Redis hasn't found any tampered packages so far, but it did replace its signing key. Anyone who installs Redis through its own package repository has to set up the new key. So far this rests on a single source.</p>
+  <p>The NemesIIS worm has a prominent victim: Trend Micro Japan. The company had secured more than fifty thousand vulnerable systems, and the attackers found one that was missing. After updating, operators should also rotate their ASP.NET machine keys.</p>
+  <p>The big picture: there are more vulnerabilities than ever. In six months, PostgreSQL has fixed more security flaws than in the ten years before, so starting in February it will ship minor releases every two months. Airbus counted sixty-five top-priority flaws through August, after ten in all of last year. Fittingly, the state interior ministers in Germany are calling for security researchers to no longer face prosecution.</p>
+  <p>Tomorrow we'll see whether N-able delivers the announced fix for N-central, and whether Redis sharpens its report. On Saturday, the deadlines expire for eighteen of the new catalog entries.</p>
+</div>
+
+</body>
+</html>
