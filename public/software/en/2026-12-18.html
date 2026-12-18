@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-18</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+<body class="cat-software">
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-18</span>
+  </div>
+  <h1 class="masthead-title">Patch Day in the PHP Stack: Drupal Flaw Already Under Attack</h1>
+</header>
+<main class="shell">
+  <section class="tldr">
+    <p class="lead">Friday, Dec 18. The PHP stack has a full patch day. On Dec 17, PHP shipped five releases with 15 security fixes. On Dec 16, Drupal reported a critical core flaw that is already being exploited; CISA added it to the KEV catalog a day later, deadline Sunday. Our take: if you run Drupal, you need a fixed patch rhythm. This is the fourth core advisory in four weeks. Also: Spring makes forwarded headers safer, and French Atlassian users (TOSIT, Cigref) are funding their Plan B.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Drupal Core</strong> SA-CORE-2026-020 (CVE-2026-154269): "Critical," exploited in the wild, KEV deadline Sun Dec 20. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Release</span> <strong>PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37</strong>: 15 security fixes, including SQL injection via gb18030. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>KEV Dec 17</strong>: Barracuda ESG, Drupal Core, PingAM added; catalog now at 1,853 entries. <span class="chip">USA</span></li>
+      <li><span class="chip">Sec</span> <strong>KEV deadlines</strong>: vCenter and ONLYOFFICE Workspace today, the big batch from Dec 16 on Sat Dec 19. <span class="chip">USA</span></li>
+      <li><span class="chip good">Release</span> <strong>Spring</strong>: safer defaults for forwarded headers in Framework 7.1, backport to 7.0.9. <span class="chip">Global</span></li>
+      <li><span class="chip">Infra</span> <strong>systemd v263</strong> with a pseudo-TTY broker and UKI profile filter. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>FritzOS 8.55</strong> closes a critical flaw in nine Fritz!Box models. <span class="chip">DE</span></li>
+      <li><span class="chip">Sec</span> <strong>Data leaks</strong> at Flaconi (via Yotpo), Douglas, Hostelworld; attack on Ionos. <span class="chip">DE</span></li>
+      <li><span class="chip">OSS</span> <strong>Jira/Confluence DC</strong>: regular support ends in 2029, French Atlassian users (TOSIT, Cigref) fund OpenProject and XWiki. <span class="chip">FR</span></li>
+      <li><span class="chip">Web</span> <strong>PEP 671</strong>: new draft for late-bound default arguments in Python. <span class="chip">Global</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Week Ahead</div>
+      <div class="timeline-sub">Fri Dec 18 to Thu Dec 24 — deadlines per CISA KEV catalog 2026.12.17</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Fri Dec 18</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today: update Drupal and PHP</span><span>KEV deadline VMware vCenter CVE-2026-123903</span><span>KEV deadline ONLYOFFICE Workspace CVE-2026-142119</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Sat Dec 19</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline for the entries from Dec 16</span><span>incl. Cisco ASA/FTD, FortiWeb, SAP NetWeaver, Veeam SPC, F5 BIG-IP, Next.js, Tomcat, Apache httpd, Argo CD</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Sun Dec 20</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline for the entries from Dec 17</span><span>Barracuda ESG CVE-2026-151754, Drupal Core CVE-2026-154269, PingAM CVE-2026-133146</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu Dec 24</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline PAN-OS CVE-2026-0342</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Drupal Core: Critical Flaw, Already Exploited</h2>
+        <p>On Dec 16, Drupal published SA-CORE-2026-020 (CVE-2026-154269). The text is short: the JSON:API module in core does not sufficiently check access to protected data and values. Drupal rates it "Critical 17/25" and writes: "This issue is being exploited in the wild."<sup>[1]</sup> A day later, CISA added the flaw to the KEV catalog as "Missing Authorization," deadline Sun Dec 20.<sup>[2]</sup> Sites without JSON:API are not affected. If you cannot update right away, uninstall JSON:API until you can.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Missing Authorization:</strong> The software checks who you are, but not what you are allowed to see. Like a hotel that checks your ID and then hands you a key to every room.
+        </div>
+        <p>The fixes:<sup>[1]</sup></p>
+        <ul>
+          <li><strong>Drupal 12:</strong> 12.0.1.</li>
+          <li><strong>Drupal 11:</strong> 11.5.1 and 11.4.15. Version 11.3.x and older is end-of-life and gets no fix.</li>
+          <li><strong>Drupal 10:</strong> 10.6.24, even though Drupal 10 is already end-of-life.</li>
+        </ul>
+        <p>This is the fourth core advisory since Nov 18: SA-CORE-2026-017 (remote code execution, "Highly critical") and -018 on Nov 18, -019 (access bypass, "Highly critical") on Nov 25, now -020.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> That Drupal still builds a fix for the EOL release 10 shows how serious this is. If you run a Drupal site for a client and have no fixed weekly maintenance window, negotiate one now. Four core advisories in four weeks are no coincidence, but attention from attackers and researchers.</div>
+        <span class="src">[1] <a href="https://classic.drupal.org/sa-core-2026-020">drupal.org SA-CORE-2026-020 (Dec 16)</a> · [2] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov KEV JSON (version 2026.12.17)</a> · [3] <a href="https://classic.drupal.org/security/core">drupal.org core advisories (retrieved Dec 18)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>PHP: Five Releases, 15 Security Fixes</h2>
+        <p>PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 came out on Dec 17. The previous releases were from Nov 19.<sup>[1]</sup> The changelog lists the same 15 security advisories for each of 8.6.1 and 8.5.14.<sup>[2]</sup> The most important:</p>
+        <ul>
+          <li><strong>MySQLnd</strong> CVE-2026-151070: string escaping can be bypassed with the gb18030 character set, which can lead to SQL injection.</li>
+          <li><strong>Standard</strong> CVE-2026-128988: shell escaping can be bypassed with legacy character sets, which can lead to command injection.</li>
+          <li><strong>Apache module</strong> CVE-2026-151113: use-after-free on internal redirects; also CVE-2026-150630, a memory error after an aborted include.</li>
+          <li><strong>PHP-FPM</strong> CVE-2026-150387: XSS on the sample status page.</li>
+          <li>Plus crashes and infinite loops in SOAP, OPcache/JIT and <code>DateTimeZone::getTransitions()</code>.</li>
+        </ul>
+        <div class="eli5">
+          <strong class="eli5-term">Escaping bypass via character sets:</strong> Escaping puts a backslash in front of dangerous characters such as a quotation mark. In some multibyte character sets, an attacker can pick a byte so that the backslash becomes the second half of a different character. Like a guard who gets pulled along by the hand by the person in front of him in line: the door is left unguarded afterward.
+        </div>
+        <p>heise's headline (in German) reads: "Monthly PHP update: critical security flaws in atypical setups."<sup>[3]</sup> Our reading: gb18030 as a connection character set and <code>mod_php</code> instead of FPM are probably rare today.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> No reason for a night shift, but a reason for the next regular image update. And the old lesson applies again: real (server-side) prepared statements instead of escaping, and no <code>shell_exec</code> with user input. With PDO_MySQL this means: set <code>PDO::ATTR_EMULATE_PREPARES</code> to <code>false</code>, because the default emulates and is affected. Note: per the GitHub advisories, the four main CVEs above (CVE-2026-151070, -128988, -151113, -150387) are fixed in all five releases. We did not individually check the other eleven for 8.4, 8.3 and 8.2.</div>
+        <span class="src">[1] <a href="https://www.php.net/releases/">php.net/releases (Dec 17)</a> · [2] <a href="https://www.php.net/ChangeLog-8.php">php.net ChangeLog-8 (8.6.1, 8.5.14)</a> · [3] <a href="https://www.heise.de/news/PHP-Updates-stopfen-kritische-Luecken-fuer-untypische-Installationen-11564326.html">heise Security (Dec 17, 3:30 PM)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: Three New Entries, Short Deadlines <span class="h2-refs">[1]</span></h2>
+        <p>CISA's KEV catalog (the list of flaws that are proven to be attacked) is at version 2026.12.17, published Dec 17 at 20:04 UTC, with 1,853 entries. New on Dec 17:</p>
+        <ul>
+          <li><strong>Barracuda Email Security Gateway</strong> CVE-2026-151754: OS command injection. Deadline Sun Dec 20.</li>
+          <li><strong>Drupal Core</strong> CVE-2026-154269 (see above). Deadline Sun Dec 20.</li>
+          <li><strong>Ping Identity PingAM</strong> CVE-2026-133146: "Incomplete List of Disallowed Inputs," that is, an incomplete blocklist for inputs. Deadline Sun Dec 20.</li>
+        </ul>
+        <p>On Saturday, Dec 19, the deadline ends for the big batch from Dec 16, including Cisco ASA/FTD, FortiWeb, SAP NetWeaver, Veeam SPC, F5 BIG-IP, Next.js, Tomcat, Apache httpd, Argo CD and Windows HTTP.sys CVE-2026-145705. Details are in the Dec 17 brief. For VMware vCenter CVE-2026-123903 (KEV since Dec 15) and ONLYOFFICE Workspace CVE-2026-142119 the deadline is today, for Chromium CVE-2024-3157 it is Dec 30.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> Three days between listing and deadline is little time, even over a weekend. The deadlines bind only US federal agencies. As a priority list, the catalog works for everyone.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">cisa.gov KEV JSON (version 2026.12.17, Dec 17, 20:04 UTC)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Spring: Forwarded Headers From One Source Only <span class="h2-refs">[1]</span></h2>
+        <p>The Spring team described a problem with forwarded headers on Dec 17, reported by Lauri Koskela. Many reverse proxies and CDNs only process <code>X-Forwarded-*</code> and ignore the standard <code>Forwarded</code> header (RFC 7239). A client can therefore send its own <code>Forwarded</code> header, the proxy lets it through, and Spring believes it on scheme, host and port.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Forwarded header:</strong> The proxy in front of your app writes into a header where the request came from, such as "https, example.com". The app uses that to build links and redirects. Like a reception desk that writes down on a slip who the visitor is. It gets dangerous when the visitor brings their own slip and the desk does not throw it away.
+        </div>
+        <p>What changes:</p>
+        <ul>
+          <li><code>ForwardedHeaderFilter</code> (MVC) and <code>ForwardedHeaderTransformer</code> (WebFlux) get a constructor that lets you pick exactly one header variant. The old constructor is deprecated as of 7.1 and is to be removed later.</li>
+          <li><code>X-Forwarded-Prefix</code> is off by default with the new constructor.</li>
+          <li>Included in Spring Framework 7.1, backported to 7.0.9 and to the enterprise versions 6.2.20 and 6.1.29.</li>
+          <li>Spring Boot 4.2 brings new properties under <code>server.request.header.forwarded</code>: <code>strategy</code> replaces <code>server.forward-headers-strategy</code>, <code>naming</code> is set to <code>X-Forwarded-*</code>, <code>use-prefix</code> to <code>false</code>.</li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Our take</span> The most important sentence in the post is not about Spring but about the proxy: the proxy at the trust boundary should strip or overwrite <code>Forwarded</code> and <code>X-Forwarded-*</code> from the client. If you run Spring behind Caddy or nginx, test this once with a forged header via <code>curl</code>. It takes five minutes and helps even without an upgrade.</div>
+        <span class="src">[1] <a href="https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults">spring.io (Dec 17)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Spring Batch and Spring Web Services: Patch Releases <span class="h2-refs">[1]</span></h2>
+        <p>Spring Batch 6.1.1 and 6.0.7 and Spring Web Services 5.1.1 and 5.0.5 came out on Dec 17. The announcements are short and name no CVEs. We did not check the content of the release notes today.</p>
+        <span class="src">[1] <a href="https://spring.io/blog/2026/12/17/spring-batch-6">spring.io Spring Batch (Dec 17)</a> · <a href="https://spring.io/blog/2026/12/17/spring-ws-5-1-1-and-5-0-5-available-now">spring.io Spring WS (Dec 17)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Linux: systemd v263, X.Org 26.1, Kdenlive</h2>
+        <h3>systemd v263</h3>
+        <p>systemd v263 has been out since Dec 17. New features include a broker for pseudo-terminals and a filter for UKI profiles.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">UKI (Unified Kernel Image):</strong> Kernel, initrd and kernel parameters sit in a single, signable EFI file. Like a sealed package instead of three loose letters: Secure Boot can check the whole thing at once. Profiles are variants in the same package, such as "normal" and "rescue mode."
+        </div>
+        <h3>X.Org Server 26.1.0 and Xwayland 26.1.0</h3>
+        <p>Both came out on Dec 17.<sup>[1]</sup> Irrelevant for servers without a desktop; for Linux desktops, an update candidate on the normal schedule.</p>
+        <h3>Kdenlive 26.12.0</h3>
+        <p>According to LWN, the video editor fixes 32 crashes and two security issues with crafted project files (Dec 15).<sup>[1]</sup> Takeaway: project files are also external input.</p>
+        <span class="src">[1] <a href="https://lwn.net/">lwn.net (Dec 15 and Dec 17)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>PEP 671: Python Defaults Created Only at Call Time <span class="h2-refs">[1]</span></h2>
+        <p>A new draft of PEP 671 by Chris Angelico has been up for discussion since late November; LWN reported on it on Dec 16. The PEP aims to introduce late-bound default arguments.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Late-bound defaults:</strong> Today Python evaluates <code>def f(items=[])</code> once, when the function is created. Every call then shares the same list. Like a restaurant that sets the same plate in front of every guest. Late-bound means: every call gets a fresh plate.
+        </div>
+        <div class="callout info"><span class="callout-label">Our take</span> The <code>=None</code>-plus-<code>if</code> pattern is one of the oldest Python traps. A language-level solution would be good. But the PEP is still a draft; there is neither an acceptance nor a target version.</div>
+        <span class="src">[1] <a href="https://lwn.net/">lwn.net (Dec 16)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Germany: Routers, Remote Access, Data Leaks</h2>
+        <h3>FritzOS 8.55</h3>
+        <p>AVM is rolling out FritzOS 8.55 for nine Fritz!Box models. According to heise, the update closes a critical flaw (Dec 17).<sup>[1]</sup> The affected models are the 5690 Pro, DSL/Fiber 7-90, 7690, 7630, 7590 AX, 7590, 4690, 4630 and 4050. The flaw, CVE-2026-98432, is rated "critical," with CVSS 9.8 according to heise.<sup>[2]</sup> If you have turned off auto-update, trigger it manually.</p>
+        <h3>TeamViewer</h3>
+        <p>According to heise, flaws in TeamViewer allow privilege escalation and writing files (Dec 17).<sup>[1]</sup> If you have TeamViewer installed on client machines, plan the update.</p>
+        <h3>Data Leaks and Ionos</h3>
+        <p>heise reports data leaks at Flaconi (via the service provider Yotpo), Douglas and Hostelworld. Also an attack on Ionos; the Federal Medical Association's eLogbuch may be affected (all Dec 17).<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> Flaconi via Yotpo and the Federal Medical Association via Ionos show the same pattern: the damage comes through the service provider. A list of all SaaS vendors that see customer data belongs in every data protection document.</div>
+        <span class="src">[1] <a href="https://www.heise.de/security/">heise Security (Dec 17)</a> · [2] <a href="https://www.heise.de/news/Neun-Fritzboxen-erhalten-FritzOS-8-55-11564926.html">heise FritzOS 8.55 (Dec 17)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Jira and Confluence: Users Pay for Their Plan B <span class="h2-refs">[1]</span></h2>
+        <p>According to heise iX, regular support for Jira and Confluence Data Center ends on March 28, 2029. French companies and public bodies in the TOSIT group, supported by the Cigref association, are therefore funding the further development of OpenProject and XWiki. German companies can join via EuroCommons (Dec 16).</p>
+        <div class="callout info"><span class="callout-label">Our take</span> That is the right reaction: don't complain, pay for the alternative. For companies that must stay on-premise for sovereignty reasons, three years is short. A migration of wiki and tickets takes longer in practice than expected.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Jira-und-Confluence-Anwender-finanzieren-ihren-Plan-B-11563308.html">heise iX (Dec 16)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>iX Study: One in Four Companies Switches CMS <span class="h2-refs">[1]</span></h2>
+        <p>According to the iX survey "State of CMS," a quarter of respondents switched CMS in 2026. Half of them left WordPress. 92% use AI (Dec 15).</p>
+        <span class="src">[1] <a href="https://www.heise.de/developer/">heise developer / iX (Dec 15)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>iOS and iPadOS 27.2: App Switching With Data Transfer <span class="h2-refs">[1]</span></h2>
+        <p>With iOS and iPadOS 27.2, developers can offer a switch to their app in which data moves along (heise Mac &amp; i, Dec 17).</p>
+        <span class="src">[1] <a href="https://www.heise.de/developer/">heise developer (Dec 17)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Pointers to the AI Briefs</h2>
+        <ul>
+          <li><strong>Gemini Titanium</strong> reportedly found 140 unknown Chromium flaws (heise, Dec 17). Details in the ai-dev brief.</li>
+          <li><strong>Spring tools for coding agents</strong> (spring.io, Dec 17). Details in the ai-dev brief.</li>
+          <li><strong>AWS FinOps agent</strong> as a preview, costs across all accounts of an organization (heise, Dec 17). Details in the ai-usecases brief.</li>
+        </ul>
+        <span class="src"><a href="https://www.heise.de/security/">heise Security</a> · <a href="https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents">spring.io</a> · <a href="https://www.heise.de/developer/">heise developer</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not Checked Today</h2>
+        <div class="callout warn"><span class="callout-label">Gap</span> Research did not cover these areas today. That does not mean there was no news there: JDK and Quarkus, Angular, React and browser releases, Python and FastAPI releases, Docker, containerd, Caddy and Tailscale, EU regulation (CRA, AI Act) and the Brazilian tech scene. For no CVE in this brief did we retrieve a CVSS score from the NVD.</div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Friday, December eighteenth. It's patch day in the PHP stack: PHP is out with five new versions and fifteen security fixes, and a Drupal flaw is already being exploited.</p>
+  <p>First, Drupal. On December sixteenth, Drupal reported a critical core flaw. The software doesn't check closely enough who is allowed to see protected data. Drupal itself says attackers are already using the flaw. The fixes are twelve point zero point one, eleven point five point one, eleven point four point fifteen, and ten point six point twenty-four. It's the fourth core advisory in four weeks. If you run Drupal sites, you need a fixed maintenance window now.</p>
+  <p>Now PHP. On December seventeenth, versions eight point six point one through eight point two point thirty-seven came out. They close fifteen flaws, including a SQL injection through the Chinese character set G-B-eighteen-thirty and a command injection through legacy shell escaping. According to heise, the flaws are critical only for atypical installations. That's no reason for a night shift, but it is a reason for your next regular update.</p>
+  <p>On December seventeenth, CISA added three flaws to its catalog of attacked vulnerabilities: Barracuda Email Security Gateway, Drupal Core, and Ping Identity PingAM. The catalog now has one thousand eight hundred fifty-three entries. On Saturday, the deadline ends for the big batch from December sixteenth, with Cisco, Fortinet, SAP, and Next.js. On Sunday, Barracuda, Drupal, and PingAM follow.</p>
+  <p>For Java developers: Spring is making forwarded headers safer. Many proxies ignore the standard Forwarded header, and a client can set it itself. Spring Framework seven point one and the backport seven point zero point nine now allow only one header variant. But the best tip in the post is about the proxy: it should always strip such headers from the client.</p>
+  <p>On Linux, systemd version two sixty-three is out, along with X.Org Server twenty-six point one. In the Python world, there's a new draft of PEP six seventy-one, which would create default arguments only at call time.</p>
+  <p>From Germany: AVM closes a critical flaw in nine Fritz!Box models with FritzOS eight point fifty-five. TeamViewer has privilege-escalation flaws. heise reports data leaks at Flaconi, Douglas, and Hostelworld, and an attack on Ionos. And according to iX, French users are funding OpenProject and XWiki because regular support for Jira and Confluence Data Center ends in twenty twenty-nine.</p>
+  <p>What we didn't check today: Java releases, frontend, Python releases, containers, and Brazil. Tomorrow we'll see whether the KEV deadlines bring new reports over the weekend, and whether Drupal adds more details.</p>
+</div>
+
+</body>
+</html>
