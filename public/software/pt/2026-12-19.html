@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-19</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+<body class="cat-software">
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Edição 19/12/2026</span>
+  </div>
+  <h1 class="masthead-title">Dirty Wrap: falha no Linux dá root, e o exploit é público</h1>
+</header>
+<main class="shell">
+  <section class="tldr">
+    <p class="lead">Sábado, 19/12. A notícia mais importante para quem opera servidores Linux ou contêineres: o "Dirty Wrap" (CVE-2026-145930) transforma um usuário comum em root, e o exploit está no GitHub desde 16/12. A correção está no kernel, mas não em todas as distribuições. Nossa leitura: tema de fim de semana para hospedagem compartilhada e contêineres de terceiros; para o servidor próprio, basta a próxima atualização do kernel. Além disso: a Redis dá o sinal de alívio após a invasão na CI, a 1Password explica seu incidente com uma entrevista de emprego falsa, e em 31/12 terminam o Spring Boot 4.0 e o PHP 8.2.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Dirty Wrap</strong> CVE-2026-145930: root via kTLS, exploit público, fuga de contêiner relatada. Correção a partir de 6.1.195 / 6.6.165 / 6.12.122 / 6.18.68 / 7.3.9. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Redis</strong>: invasor no GitHub Actions; a Redis informa em 17/12: nenhum software alterado. Nova chave de assinatura para packages.redis.io. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>1Password</strong>: a invasão começou com um desafio de programação adulterado numa entrevista de emprego falsa. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Cisco ASA/FTD</strong> CVE-2026-131524, CVSS 10,0, atacada desde novembro; prazo do KEV é hoje. <span class="chip">EUA</span></li>
+      <li><span class="chip">Sec</span> <strong>VMware</strong> segundo a heise: três fugas da VM (CVSS 9,3 cada), sobretudo Workstation e Fusion; correções também para o vCenter 9.1, 9.0 e 8.0. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Oracle Database</strong> "Oracle24Shell" CVE-2026-127507, CVSS 9,8, falha desde 2002. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Apple</strong>: iOS 27.3 e atualizações do macOS; para uma das falhas há exploits públicos. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>KEV 18/12</strong>: oito falhas no Mitel MiCollab (prazo seg 21/12), duas no Acronis Backup. <span class="chip">EUA</span></li>
+      <li><span class="chip hot">Release</span> <strong>Prazos 31/12</strong>: fim do suporte OSS do Spring Boot 4.0 e do suporte de segurança do PHP 8.2. <span class="chip">Global</span></li>
+      <li><span class="chip">OSS</span> <strong>VirtualBox</strong>: a equipe da Oracle quase não existe mais, ex-desenvolvedores pensam em um fork. <span class="chip">Global</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Panorama da semana</div>
+      <div class="timeline-sub">Sáb 19/12 a Sex 25/12 — prazos conforme o feed CISA KEV (posição de 18/12, consultado em 19/12)</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today hot">
+        <div class="tl-date">Sáb 19/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Hoje: prazo do KEV para 18 das 22 entradas de 16/12 (as outras 4 até 30/12), entre elas:</span><span>Cisco ASA/FTD CVE-2026-131524, Windows CVE-2026-145705, FortiWeb CVE-2026-142383, F5 BIG-IP CVE-2026-41225</span><span>Next.js CVE-2025-29927, Apache HTTP Server CVE-2024-38474, Veeam SPC CVE-2026-58072/-58073, SAP NetWeaver CVE-2026-120017</span><span>Zyxel CVE-2022-0342, Tomcat CVE-2023-45648, Argo CD CVE-2024-37152</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Dom 20/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Prazo do KEV para as entradas de 17/12.</span><span>Barracuda ESG CVE-2026-151754, Drupal Core CVE-2026-154269, PingAM CVE-2026-133146</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Seg 21/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Prazo do KEV Mitel MiCollab</span><span>oito CVEs, entre elas CVE-2026-155112, CVE-2026-146868 (também MiVoice)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Dirty Wrap: root pelo módulo TLS do kernel</h2>
+        <p>Em 16/12, o pesquisador Juan Agustin Niccolini publicou o "Dirty Wrap" na lista oss-security, CVE-2026-145930. A falha está no kTLS, o módulo TLS do kernel Linux. Ela entrou no código com o kernel 4.20 (dezembro de 2018). O exploit está público no GitHub.<sup>[1]</sup> A heise escreve que ele funciona de forma confiável a partir do kernel 6.5 e que, segundo relatos, já aparece em servidores de hospedagem compartilhada; CVSS 7,8, "alto".<sup>[2]</sup> A Red Hat classifica como "Important", também com CVSS 7,8.<sup>[3]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">kTLS e escalada de privilégios:</strong> o kTLS criptografa o tráfego TLS direto no kernel em vez de no aplicativo, o que economiza cópias e tempo. Escalada local de privilégios significa: quem já tem uma conta comum vira root. Como um hóspede de hotel que, com o cartão do quarto, de repente abre a porta da chave-mestra.
+        </div>
+        <p>A parte que interessa a quem opera contêineres: o descobridor escreve "Container -&gt; host root at most, lateral movement between containers at least", testado em Ubuntu 22.04, 24.04 e SLES 16.1.<sup>[1]</sup> A fuga de contêiner ainda não foi confirmada de forma independente.</p>
+        <p>As correções:<sup>[1]</sup></p>
+        <ul>
+          <li><strong>Mainline:</strong> 7.4-rc6, commit <code>80a141905909</code>.</li>
+          <li><strong>Stable:</strong> 6.1.195, 6.6.165, 6.12.122, 6.18.68, 7.3.9.</li>
+          <li><strong>Distribuições</strong> (posição da heise, 18/12): o Debian tem atualizações, para o Ubuntu a heise ainda não relata correção, RHEL e SUSE ainda são consideradas afetadas.<sup>[2]</sup> Atenção: o RHEL 8.10 trouxe o kTLS de volta para um kernel 4.18, então o número da versão sozinho não diz nada.<sup>[1]</sup></li>
+        </ul>
+        <div class="callout warn"><span class="callout-label">Mitigação</span> Até o kernel da distribuição chegar: bloquear e descarregar o módulo <code>tls</code>. Primeiro <code>echo "install tls /bin/false" | sudo tee /etc/modprobe.d/dirtywrap.conf</code>, depois <code>sudo modprobe -r bonding tls</code>. O módulo bonding carrega o <code>tls</code> como dependência, por isso um simples <code>blacklist</code> não basta. Depois, <code>lsmod | grep -w tls</code> não deve mostrar nada.<sup>[1][2]</sup> O bloqueio sozinho só impede carregamentos futuros: Ubuntu 22.04, 24.04 e SLES 16.1 na AWS já carregam o módulo no boot ou no login.<sup>[1]</sup> Se ele não descarregar, reinicie depois do bloqueio. Algumas configurações de nginx ou HAProxy com offload de kTLS ficam mais lentas depois, mas continuam funcionando.</div>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> Um bug local de root parece inofensivo, até você pensar em runners de CI, hospedagem compartilhada e nós de Kubernetes com cargas de terceiros. Ali, "local" é qualquer pessoa que possa iniciar um job. Para o seu VPS com apenas contêineres seus, o ciclo normal de atualização basta. Para qualquer host em que roda código de terceiros, bloquear e descarregar o módulo é tarefa de hoje.</div>
+        <span class="src">[1] <a href="https://openwall.com/lists/oss-security/2026/12/16/3">oss-security (16/12)</a> · [2] <a href="https://www.heise.de/news/Dirty-Wrap-Linux-Luecke-verschafft-Root-Rechte-11565544.html">heise Security (18/12, 12:30)</a> · [3] <a href="https://access.redhat.com/security/cve/cve-2026-145930">Red Hat (consultado em 19/12)</a> · <a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html">The Hacker News</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Redis: invasão pela CI, pacotes limpos segundo a Redis</h2>
+        <p>A Redis comunicou um incidente em 16/12 e atualizou o post várias vezes até 17/12, 23:26 UTC. O andamento segundo a Redis: em 13/12 o invasor entrou em um serviço de resultados de testes e leu credenciais armazenadas ali. Em 14/12, com tokens roubados do GitHub, ele colocou workflows maliciosos em repositórios públicos e internos, em nove públicos, entre eles Redis Search, RedisJSON e Redis Time Series.<sup>[1]</sup> Segundo a StepSecurity e a Aikido, o invasor usou as contas do GitHub de dois engenheiros da Redis.<sup>[2][3]</sup></p>
+        <ul>
+          <li><strong>Dados:</strong> 8,4 MB de dados de backup de 26 bancos de dados de entrada contratados via terceiros. Os donos foram informados.<sup>[1]</sup></li>
+          <li><strong>Workflows nos repositórios públicos de módulos (Search, JSON, Time Series):</strong> nunca rodaram, o GitHub os segurou para aprovação.<sup>[1]</sup></li>
+          <li><strong>Software:</strong> "The attacker did not modify, replace, or publish any Redis software", incluindo imagens de contêiner e bibliotecas de cliente.<sup>[1]</sup></li>
+          <li><strong>Assinatura:</strong> chave nova, separada para APT e RPM, assinando daqui em diante no AWS KMS em vez de no GitHub Actions. Novos releases estão pausados até as pipelines serem reconstruídas.<sup>[1]</sup></li>
+        </ul>
+        <div class="eli5">
+          <strong class="eli5-term">Assinatura de pacote:</strong> o gerenciador de pacotes usa uma chave pública para checar se um pacote vem mesmo do fabricante. Como o lacre de uma carta. Se o selo é trocado, você precisa mostrar o novo selo ao gerenciador de pacotes, senão ele recusa toda carta nova.
+        </div>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> A Aikido recomendou em 16/12 pausar as atualizações automáticas e ficar em versões anteriores a 14/12.<sup>[3]</sup> A fonte primária posterior diz o contrário: sem rollback, sem pinning necessário.<sup>[1]</sup> Seguimos a Redis. Só há uma coisa a fazer: quem instala de packages.redis.io troca a chave antiga pela nova, senão o próximo <code>apt upgrade</code> falha. A lição para a própria pipeline: chaves de assinatura não pertencem a secrets de CI, e workflows vindos de forks precisam de aprovação.</div>
+        <span class="src">[1] <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">redis.io (16/12, atualização 17/12, 23:26 UTC)</a> · [2] <a href="https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline">stepsecurity.io</a> · [3] <a href="https://aikido.dev/blog/redis-github-accounts-compromised">aikido.dev</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>1Password: a invasão começou na entrevista de emprego <span class="h2-refs">[1]</span></h2>
+        <p>A 1Password revelou a causa do seu incidente de novembro, informa o The Register em 18/12. Um falso recrutador no LinkedIn entregou a um funcionário, em 14/11, um desafio de programação adulterado. A partir de 17/11 o invasor usou um token do GitHub, e em 19/11 código malicioso ficou ativo por 24 minutos. As consequências: os códigos de recuperação passam de seis dígitos para dez caracteres alfanuméricos, e a 1Password abandona os dispositivos Linux corporativos. A empresa não aponta um autor.</p>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> O padrão é antigo, o alvo é novo: desenvolvedores recebem um repositório com "resolva até amanhã", e o <code>npm install</code> ou um script de build roda com os tokens deles. Quem aceita testes práticos ou os aplica a candidatos: execute em uma VM descartável ou em um devcontainer sem credenciais. Que a 1Password responda eliminando desktops Linux em vez de reforçá-los, achamos a lição mais fraca.</div>
+        <span class="src">[1] <a href="https://tollbit.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662">The Register (18/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Cisco ASA/FTD: CVSS 10,0, atacada desde novembro</h2>
+        <p>A CVE-2026-131524 permite execução de código como root, sem login, no servidor web de VPN do Cisco ASA e FTD, CVSS 10,0. Segundo o The Register, a Cisco sabia de ataques desde novembro; a correção já está nos releases de hardening de setembro. Quatro falhas relacionadas (CVE-2026-131525 com 7,4, -131527 com 6,8, -131526 e -131529 com 5,3 cada) precisam de correções próprias.<sup>[1]</sup> A CISA incluiu a falha no catálogo KEV em 16/12, e o prazo termina hoje.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> Três meses entre a correção e o aviso significam: quem não atualiza o firewall desde setembro ficou exposto o tempo todo. Quem cuida da rede de um cliente com ASA confere a versão antes dos feriados.</div>
+        <span class="src">[1] <a href="https://tollbit.theregister.com/patches/2026/12/17/cisco-inferno-100-rated-firewall-flaw-already-under-attack/5317544">The Register (17/12)</a> · [2] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (consultado em 19/12)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>VMware: três caminhos para fugir da VM</h2>
+        <p>A Broadcom corrige três falhas, todas com CVSS 9,3, pelas quais código de uma VM pode rodar no host: CVE-2026-149556, -149557 e -149558. São afetados a aceleração 3D SVGA (-149556), o sistema de arquivos 9PFS (-149557) e o adaptador de rede VMXNET3 (-149558). Nos três casos, o invasor já precisa de direitos de administrador na VM. Não há ataques conhecidos até agora.<sup>[1][2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">VM escape:</strong> uma máquina virtual deveria ser um cômodo fechado. Num escape, o código dentro da VM encontra uma falha nos dispositivos virtuais e de repente roda no host. Como um inquilino que chega ao apartamento do proprietário pelo duto de aquecimento.
+        </div>
+        <ul>
+          <li><strong>ESXi:</strong> só a falha de 3D, e só com a aceleração 3D ativada. Correção: ESXi-9.1.2.0-25946735 (9.1), ESXi-9.0.2.0200-25953133 (9.0), ESXi80U3m-25926933 (8.0), VCF 5.x: 5.2.5.<sup>[2]</sup></li>
+          <li><strong>Workstation e Fusion:</strong> as três; o 9PFS vem desativado por padrão. Correção: 26H2.</li>
+          <li><strong>vCenter:</strong> 9.1.2.0100, 9.0.2.0400 (incluída em 18/12) e 8.0 U3n.<sup>[2]</sup></li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> A Broadcom confirma as CVEs, a associação e o CVSS no advisory VMSA-2026-0012.1 (posição de 18/12). Para desenvolvedores com Workstation ou Fusion, é uma atualização normal. No ESXi, o que conta é se a aceleração 3D está ligada; em servidores isso é raro. Quem não a usa aplica o patch no ciclo normal.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/VMware-Angreifer-koennen-aus-virtuellen-Maschinen-ausbrechen-11565586.html">heise Security (18/12, 09:49)</a> · [2] <a href="https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937">Broadcom VMSA-2026-0012.1 (18/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Oracle Database: "Oracle24Shell", uma falha de 2002 <span class="h2-refs">[1]</span></h2>
+        <p>A CVE-2026-127507 tem CVSS 9,8. O invasor não precisa de login, só de acesso ao listener e do nome do serviço XDB. Segundo o The Register, a falha está no código desde a versão 9.2.0.1, ou seja, desde 2002. São afetadas as versões 19.3 a 19.32, 21.3 a 21.24 e 23.4.0 a 23.26.3. A correção veio no Critical Patch Update de dezembro: 19.33 e 23.26.4, e para a 21c um patch de dezembro. Ataques não estão confirmados; mesmo assim, o NHS England recomenda aplicar o patch em até 72 horas (tudo em 17/12).</p>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> Um listener de banco de dados nunca pertence à rede aberta; assim, "não autenticado" encolhe para "a partir da rede interna". Em sintonia, o The Register titula em 18/12: "Enterprises eye PostgreSQL escape route from Oracle". Não lemos o artigo; a direção não surpreende.</div>
+        <span class="src">[1] <a href="https://tollbit.theregister.com/security/2026/12/17/oracle-squashes-critical-database-bug-thats-been-lurking-since-2002/5317373">The Register (17/12, 17:35 UTC)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Apple: muitas falhas, primeiros exploits <span class="h2-refs">[1]</span></h2>
+        <p>A Apple distribui iOS 27.3, macOS 27.3 (segundo a heise, no início da semana), além do macOS 26.7.4 e 15.8.4 e do Safari 27.3. Para a CVE-2026-112445, segundo a heise uma escalada de privilégios para root no libxpc, há exploits públicos. A CVE-2026-125350 está sendo explorada, segundo a heise. As atualizações não fecham todas as falhas documentadas. O iOS 18 não recebe correção, e para a fuga de sandbox "hotd0g" do iOS 27.3 há código público, sem um 27.3.1 confirmado (heise, 18/12, 18:50).</p>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> Só uma fonte. Para o Mac de desenvolvimento: instale a atualização quando o build terminar. Dispositivos de teste com iOS 18 continuam expostos.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Viele-Luecken-erste-Exploits-Apple-Nutzer-sollten-dringend-patchen-11566672.html">heise Security (18/12, 18:50)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV e dispositivos de borda: Mitel, Acronis, SonicWall</h2>
+        <h3>Entradas do KEV de 18/12</h3>
+        <p>A CISA incluiu oito falhas no Mitel MiCollab, uma delas afeta também o MiVoice (CVE-2026-146868). O prazo termina seg 21/12. Somam-se duas falhas no Acronis Backup (CVE-2026-152079, -152070), prazo 01/01/2027. O catálogo agora tem 1.861 entradas.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Catálogo KEV:</strong> a lista da agência americana CISA com falhas comprovadamente atacadas. Os prazos obrigam só órgãos federais dos EUA. Para todos os outros, é a melhor lista de prioridades gratuita: o que está aqui é realmente explorado.
+        </div>
+        <h3>Complemento às entradas de 17/12</h3>
+        <p>A heise acrescenta os valores (18/12):<sup>[2]</sup></p>
+        <ul>
+          <li><strong>Barracuda ESG</strong> CVE-2026-151754: command injection sem login, CVSS 4 9,2 (NVD 9,8). Correção 9.4.0.033.</li>
+          <li><strong>PingAM</strong> CVE-2026-133146: escalada de privilégios pelo autorregistro, CVSS 4 9,5; afetadas, entre outras, 7.0.0–7.0.2 e 8.1.0–8.1.1.</li>
+          <li><strong>Drupal JSON:API</strong> CVE-2026-154269: apenas CVSS 5,3, o próprio Drupal diz "critical". Detalhes no brief de 18/12.</li>
+        </ul>
+        <h3>SonicWall SMA 1000</h3>
+        <p>A CVE-2026-152654 contorna o login, CVSS 9,8. Correção na 12.4.3-04052. A SonicWall investiga relatos de supostas tentativas de ataque; não confirmou abuso.<sup>[2]</sup> A falha não consta no feed do KEV (posição de 18/12).<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> O Drupal com 5,3 e "critical" mostra por que não damos peso ao CVSS sozinho. A nota mede a falha, não se alguém a está usando agora. O status KEV vence qualquer nota. Todos os valores de CVSS aqui vêm da heise e do The Register, não diretamente da NVD.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (consultado em 19/12)</a> · [2] <a href="https://www.heise.de/news/Angriffe-auf-Barracuda-ESG-Drupal-PingAM-und-SonicWall-11565434.html">heise Security (18/12)</a> · [3] <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">feed do KEV (consultado em 19/12)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Dois prazos em 31/12: Spring Boot 4.0 e PHP 8.2</h2>
+        <h3>Spring Boot 4.0</h3>
+        <p>O suporte open source do Spring Boot 4.0 termina em 31/12/2026, segundo spring.io, endoflife.date e HeroDevs. A última versão da linha é a 4.0.11, de 17/12. O Boot 4.1 tem suporte OSS até 31/07/2027. A atual é a 4.2.1.<sup>[1][2][3]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Fim do suporte OSS:</strong> a partir desse dia, a linha não recebe mais correções gratuitas, nem de segurança. Como um modelo de carro sem recalls: continua rodando, mas se o freio tiver um defeito, ninguém conserta de graça. Depois só resta o suporte enterprise pago.
+        </div>
+        <h3>PHP 8.2</h3>
+        <p>Segundo a heise, o PHP 8.2 só recebe atualizações de segurança até 31/12/2026. Os releases de 17/12 (8.2.37 a 8.6.1, detalhes no brief de 18/12) são, portanto, na prática o último pacote para o 8.2. O próximo release regular está previsto para 14/01/2027.<sup>[4]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> Nenhum dos dois é emergência, mas ambos são um compromisso para a primeira semana de janeiro. Do Boot 4.0 para o 4.1 costuma ser uma atualização de dependências sem grande reforma; o salto para o 4.2 vale a pena se você já vai testar de qualquer jeito. Para o PHP 8.2 vale: a partir de janeiro, toda nova CVE do PHP é uma que nunca será corrigida.</div>
+        <span class="src">[1] <a href="https://endoflife.date/spring-boot">endoflife.date (consultado em 19/12)</a> · [2] <a href="https://www.herodevs.com/blog-posts/spring-boot-4-0-end-of-life">herodevs.com</a> · [3] <a href="https://api.spring.io/projects/spring-boot/generations">spring.io generations (consultado em 19/12)</a> · [4] <a href="https://www.heise.de/news/PHP-Updates-stopfen-kritische-Luecken-fuer-untypische-Installationen-11564326.html">heise Security (17/12, 15:30)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Exchange Online: SMTP com Basic Auth termina no fim de janeiro <span class="h2-refs">[1][2]</span></h2>
+        <p>A Microsoft bloqueia aos poucos o login com usuário e senha para SMTP AUTH no Exchange Online. O rollout começa "toward the end of January 2027". Administradores podem usar um diagnóstico de autoatendimento para isentar até 50 caixas de correio até 31/03/2027 (Microsoft, 16/12; The Register, 17/12).</p>
+        <div class="eli5">
+          <strong class="eli5-term">SMTP AUTH com Basic Auth:</strong> um aplicativo envia e-mails autenticando-se no servidor de e-mail com usuário e senha. Como a chave da porta de casa embaixo do capacho: simples, mas qualquer um que conheça a senha entra. O substituto é o OAuth com tokens de vida curta.
+        </div>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> Isso quase nunca afeta as pessoas, e sim as máquinas: aplicativos Spring com <code>spring.mail.password</code>, scripts de cron, scanners, monitoramento. Uma busca por <code>smtp.office365.com</code> em todas as configurações de clientes leva dez minutos.</div>
+        <span class="src">[1] <a href="https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078">Microsoft Tech Community (16/12)</a> · [2] <a href="https://tollbit.theregister.com/saas/2026/12/17/happy-new-year-exchange-online-to-start-blocking-smtp-basic-auth-in-january/5317272">The Register (17/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Política OSS: VirtualBox, CockroachDB, systemd</h2>
+        <h3>VirtualBox sem desenvolvedores</h3>
+        <p>Segundo a heise, a equipe do VirtualBox na Oracle praticamente se foi. O arquiteto Knut St. Osmundsen saiu em outubro, depois de 24 anos. Ex-desenvolvedores pensam em um fork com novo nome: eles "não querem ficar vendo tudo afundar". A versão 7.2.24 saiu ainda em 15/12, e o Premier Support da Oracle para a 7.x vai até outubro de 2027 (18/12).<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> Quem tem boxes do Vagrant ou ambientes de teste no VirtualBox deveria planejar para 2027 a migração para QEMU/KVM, UTM ou contêineres. Um fork sem as pessoas que conhecem o driver de kernel é um começo difícil.</div>
+        <h3>CockroachDB: código novo só internamente</h3>
+        <p>A Cockroach Labs não publica mais o código-fonte novo do CockroachDB e do seu storage engine Pebble no repositório público. Os termos da licença não mudam. Os repositórios públicos continuam no ar, mas não mostram mais o desenvolvimento em curso. Como motivo, a empresa cita a IA, que torna o código público mais fácil de analisar e reproduzir. Isso está no post "Protecting Cockroach Labs' Source Code in the Age of AI", de Peter Mattis, de 15/09/2026.<sup>[2]</sup> Nova é só a atenção: no Hacker News, "New versions of CockroachDB are going to be closed source" tem 282 pontos (consultado em 19/12).<sup>[3]</sup></p>
+        <h3>systemd v263: o primeiro componente em Rust</h3>
+        <p>Complemento ao brief de 18/12: a heise traz mais detalhes. O <code>systemd-keyring-setup</code> é o primeiro componente em Rust, ainda experimental. O <code>systemd-cryptenroll</code> aceita TPM2 e FIDO2 juntos, há um novo <code>systemctl wait</code>, e a saída do journal é cerca de 70 % mais rápida; o <code>journalctl --verify</code> leva cerca de 5 em vez de 13 segundos (18/12).<sup>[4]</sup></p>
+        <span class="src">[1] <a href="https://www.heise.de/news/VirtualBox-vor-dem-Aus-Ehemalige-Entwickler-planen-die-Rettung-11565606.html">heise (18/12, 10:33)</a> · [2] <a href="https://www.cockroachlabs.com/blog/source-code-protection/">cockroachlabs.com (15/09)</a> · [3] <a href="https://news.ycombinator.com/item?id=50957123">news.ycombinator.com (consultado em 19/12)</a> · [4] <a href="https://www.heise.de/news/systemd-263-Doppelt-haelt-besser-auch-beim-Entsperren-11566031.html">heise (18/12, 14:17)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Europa: Orlen e o CRA</h2>
+        <h3>Ransomware na Orlen</h3>
+        <p>Um ataque à petroleira polonesa Orlen perturbou em 17/12 os pagamentos com cartão, o abastecimento no aeroporto de Varsóvia e a negociação de gás na bolsa polonesa. Unidades na Lituânia e na Eslováquia ficaram fechadas. Nenhum autor é citado; o ministro fala em ransomware.<sup>[1]</sup></p>
+        <h3>Cyber Resilience Act</h3>
+        <p>Desde 11/09/2026 valem as obrigações de notificação do artigo 14 pela plataforma de notificação da ENISA. As demais obrigações vêm em 11/12/2027, ou seja, em pouco menos de um ano.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Nossa leitura</span> Quem vende software na UE esclarece primeiro quem notifica no pior caso. Redis e 1Password mostram com que rapidez um token de CI vira um incidente.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Cyberangriff-auf-Mineraloelkonzern-Orlen-stoert-Kartenzahlungen-11566595.html">heise (18/12)</a> · [2] <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting">Comissão Europeia</a> · <a href="https://www.enisa.europa.eu/cra-srp/">ENISA</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Em resumo</h2>
+        <ul>
+          <li><strong>Tails 7.19.1</strong> com correções de segurança (heise, 17/12 e 18/12).</li>
+          <li><strong>.NET 11.0</strong>: a heise developer inicia uma série de instalação.</li>
+          <li><strong>Coreia do Sul</strong> quer dobrar as penas para ataques cibernéticos (heise).</li>
+          <li><strong>Micron</strong>: a oferta de DRAM fica mais escassa, a memória fica mais cara (The Register, 18/12).</li>
+        </ul>
+        <p>Nesses itens lemos apenas as manchetes.</p>
+        <span class="src"><a href="https://www.heise.de/security/">heise Security</a> · <a href="https://www.heise.de/developer/">heise developer</a> · <a href="https://tollbit.theregister.com/">The Register</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Remissões aos briefs de IA</h2>
+        <ul>
+          <li><strong>Mistral</strong>: novos modelos (heise, 18/12). Detalhes no brief ai-dev.</li>
+          <li><strong>Gemini Helium</strong> e <strong>GPT-Live-1.2</strong>. Detalhes nos briefs ai-dev e ai-usecases.</li>
+          <li><strong>Tracebit</strong>: agentes para segurança. Detalhes no brief ai-usecases.</li>
+        </ul>
+      </section>
+
+      <section class="news-item">
+        <h2>Não verificado hoje</h2>
+        <div class="callout warn"><span class="callout-label">Lacuna</span> A pesquisa não cobriu hoje estas áreas. Isso não significa que não houve notícias ali: PostgreSQL (a página de notícias retornou 404), JDK, Angular, React, Python, Docker, Caddy, Tailscale e Chrome. Do Brasil falta tudo, porque Tecnoblog e Baguete estavam fora do ar. Para nenhuma CVE deste brief consultamos um valor de CVSS diretamente na NVD.</div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>Hoje é sábado, dezenove de dezembro. A notícia mais importante vem do kernel do Linux: uma falha chamada Dirty Wrap transforma um usuário comum em root, e o exploit é público.</p>
+  <p>A falha está no módulo TLS do kernel e está no código desde o kernel quatro ponto vinte, ou seja, desde o fim de dois mil e dezoito. O descobridor a publicou em dezesseis de dezembro. Ele escreve que um invasor pode, de dentro de um contêiner, virar root no host. Os kernels stable seis ponto um, seis ponto seis, seis ponto doze, seis ponto dezoito e sete ponto três já trazem a correção. Segundo a heise, o Debian já tem atualizações; Ubuntu, Red Hat e SUSE ainda não. Até lá, ajuda bloquear o módulo tls e descarregá-lo logo, porque alguns sistemas o carregam já no boot. Para hosts em que roda código de terceiros, é assunto para hoje.</p>
+  <p>Agora a Redis. Um invasor chegou a credenciais por um serviço de resultados de testes e, com tokens roubados do GitHub, colocou workflows maliciosos em nove repositórios públicos. Ele levou oito vírgula quatro megabytes de dados de backup de vinte e seis bancos de dados pequenos. A boa notícia: a Redis confirmou em dezessete de dezembro que nenhum software foi alterado. Quem instala de packages ponto redis ponto io só precisa configurar a nova chave de assinatura.</p>
+  <p>Na 1Password, a invasão começou em novembro com um falso recrutador no LinkedIn e um desafio de programação adulterado. A lição: testes práticos devem rodar num ambiente descartável, sem credenciais.</p>
+  <p>Entre as falhas já atacadas: o Cisco ASA e o FTD têm uma falha com a nota máxima, dez, atacada desde novembro. O prazo da CISA termina hoje. A Broadcom corrige três caminhos para sair de uma VM do VMware e chegar ao host. No ESXi, isso só afeta sistemas com a aceleração 3D ligada, e a Broadcom incluiu o patch para o vCenter nove em dezoito de dezembro. A Oracle corrige no banco de dados uma falha de nota nove vírgula oito que está no código desde dois mil e dois. A Apple distribui o iOS vinte e sete ponto três, e para uma das falhas há exploits públicos. A CISA incluiu ainda oito falhas no Mitel MiCollab, com prazo na segunda-feira.</p>
+  <p>Dois prazos de fim de ano: em trinta e um de dezembro termina, segundo o endoflife ponto date, o suporte gratuito do Spring Boot quatro ponto zero, e o PHP oito ponto dois, segundo a heise, deixa de receber atualizações de segurança. No fim de janeiro, a Microsoft quer bloquear no Exchange Online o login SMTP com senha. Isso atinge sobretudo aplicativos e scripts que enviam e-mails.</p>
+  <p>No mundo open source: a equipe do VirtualBox na Oracle quase não existe mais, e ex-desenvolvedores pensam em um fork. E o systemd duzentos e sessenta e três traz seu primeiro componente em Rust. Na Polônia, um ransomware perturbou pagamentos com cartão e a negociação de gás na petroleira Orlen.</p>
+  <p>Amanhã vamos ver se Ubuntu e Red Hat entregam a correção do Dirty Wrap e se a Redis retoma seus releases.</p>
+</div>
+
+</body>
+</html>
