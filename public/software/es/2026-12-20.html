@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-20</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+<body class="cat-software">
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Edición 2026-12-20</span>
+  </div>
+  <h1 class="masthead-title">Node.js 26: un cuerpo JSON puede tomar el control del servidor</h1>
+</header>
+<main class="shell">
+  <section class="tldr">
+    <p class="lead">Domingo, 20/12. Un domingo tranquilo con una noticia que todo operador de Node debería conocer: Node.js 26.15.1 cierra una falla crítica en <code>JSON.parse()</code>. Un atacante sin inicio de sesión puede tumbar el proceso con ella y, en el exploit reportado, incluso se ejecutó código ajeno. Node 22 y 24 no están afectados. Nuestra opinión: quien esté en 26 debe llevar la actualización a la próxima ventana de mantenimiento, aunque haya nginx por delante. Además: Ubuntu todavía no ha entregado la corrección de Dirty Wrap para sus versiones LTS, e IDC calcula cuánto del presupuesto de TI de 2027 se llevarán los aumentos de precios.</p>
+    <ul>
+      <li><span class="chip hot">Seg</span> <strong>Node.js 26.15.1</strong> CVE-2026-143945: error de memoria en <code>JSON.parse()</code>, "critical", exploit demostrado al proyecto. Afecta 26.x hasta 26.15.0. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Seg</span> <strong>Dirty Wrap</strong>: Ubuntu 20.04, 22.04 y 24.04 LTS siguen en "Vulnerable" al 19/12. El bloqueo del módulo sigue siendo necesario. <span class="chip">Global</span></li>
+      <li><span class="chip">Release</span> <strong>Kernels stable del 19/12</strong>: 7.3.10, 6.18.69, 6.12.123, 6.6.166, 6.1.196. <span class="chip">Global</span></li>
+      <li><span class="chip good">Release</span> <strong>Linux Mint 27</strong> "Adrien": LTS con soporte hasta 2031. <span class="chip">Global</span></li>
+      <li><span class="chip">OSS</span> <strong>Git 2.98.0-rc2</strong>: trabajo previo para Git 3.0, según LWN posiblemente con SHA-256 como predeterminado. <span class="chip">Global</span></li>
+      <li><span class="chip">Infra</span> <strong>PostgreSQL en lugar de Oracle</strong>: encuesta a 300 líderes de TI, 39 % ya usa Postgres en sistemas críticos. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Infra</span> <strong>"Techflation"</strong>: según IDC, los aumentos de precios se comen cerca del 40 % de los aumentos de presupuesto de 2027. Servidores +51 %. <span class="chip">Global</span></li>
+      <li><span class="chip">Seg</span> <strong>ANPD</strong>: más de 1.000 incidentes de seguridad notificados hasta el 15/12/2026, unos 400 en todo 2025. <span class="chip">BR</span></li>
+      <li><span class="chip">Seg</span> <strong>KEV</strong>: sin entradas nuevas desde el 18/12. <span class="chip">EE. UU.</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Horizonte de plazos</div>
+      <div class="timeline-sub">Dom 20/12 hasta febrero de 2027 — la semana de fiestas está vacía, por eso la mirada más amplia</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today hot">
+        <div class="tl-date">Dom 20/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Hoy</span><span>Node.js 26 por debajo de 26.15.1: planear la actualización</span><span>Ubuntu LTS: corrección de Dirty Wrap aún pendiente (al 19/12)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Jue 24/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Nochebuena</span><span>Vie 25/12 Navidad / Natal: feriado en DE y BR, se esperan pocos releases</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Jue 31/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Spring Boot 4.0: fin del soporte OSS</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Mar 12/01/2027</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Microsoft Patch Tuesday de enero (según calendario, segundo martes)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Jue 11/02/2027</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>PostgreSQL: primer release minor en el nuevo ciclo bimestral</span><span>segundo jueves de los meses pares</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Node.js 26.15.1: falla crítica en JSON.parse()</h2>
+        <p>El 17/12 el proyecto Node publicó la 26.15.1, fuera del calendario normal de seguridad, porque la falla se considera "critical". CVE-2026-143945 es un error de memoria en <code>JSON.parse()</code> con entrada malformada. El proyecto escribe: un atacante sin autenticación que pueda enviar JSON a una app con Node 26 puede tumbar el proceso y, "as demonstrated to the project", ejecutar código arbitrario en el servidor.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Corrupción de memoria (Memory Corruption):</strong> El programa escribe datos en un lugar de la memoria que no le pertenece. Como un repartidor que deja tu paquete en el departamento del vecino. Casi siempre solo se rompe algo, pero un remitente hábil elige justo el departamento donde está la caja de llaves.
+        </div>
+        <p>Quién está afectado:<sup>[1]</sup></p>
+        <ul>
+          <li><strong>Node 26:</strong> todas las versiones hasta 26.15.0. Corrección en 26.15.1.</li>
+          <li><strong>Node 27 Alpha:</strong> hasta 27.0.0-alpha.0.3.0. Corrección en 27.0.0-alpha.0.4.0.</li>
+          <li><strong>Node 22 y 24:</strong> no afectados.</li>
+        </ul>
+        <p>Según el proyecto, el exploit reportado necesita tres cosas: un endpoint que devuelva en la respuesta el JSON ya interpretado, exactamente el binario de Node para el que fue construido y una conexión directa sin proxy inverso. "With nginx in front of the application, the exploit did not work." Pero el proyecto dice expresamente: también las apps detrás de nginx pueden tumbarse, y puede haber otras vías. "Upgrading is the only fix." Capturar el error no ayuda.<sup>[1]</sup></p>
+        <p>El proyecto Node no da un valor CVSS, solo "critical". Patchstack menciona 9,8; no pudimos verificar ese valor en ninguna fuente primaria.<sup>[2]</sup> El aviso no menciona ataques activos. La falla la reportó Tyler Nighswander junto con el equipo de investigación de un proveedor de IA, y la corrección la hizo el equipo de V8.<sup>[1]</sup></p>
+        <div class="callout warn"><span class="callout-label">Revisar</span> Ejecuten <code>node --version</code> en cada host. Si muestra <code>v26.x.x</code> por debajo de <code>v26.15.1</code>, toca actualizar. Después, reinicien cada proceso de Node, también los servicios de larga duración. El proyecto menciona expresamente los contenedores de imágenes base viejas: un <code>FROM node:26</code> solo es seguro cuando la imagen se reconstruye.<sup>[1]</sup> En archivos de CI y Docker con versión fija (<code>26.14.x</code> o similar), suban la versión.</div>
+        <div class="callout info"><span class="callout-label">Nuestra opinión</span> Que nginx frene el exploit es una casualidad de este exploit en particular, no una mitigación. Además, la condición "el endpoint devuelve el JSON" es más común de lo que se piensa: endpoints de eco, errores de validación con la entrada original, rutas de depuración. Quien opera Node 26 hace la actualización en el próximo mantenimiento y no hasta enero. Quien está en 22 o 24 tuvo suerte esta vez y no tiene nada que hacer.</div>
+        <span class="src">[1] <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">nodejs.org (17/12, consultado el 20/12)</a> · [2] <a href="https://patchstack.com/articles/node-js-26-15-1-security-release-critical-vulnerability-patched/">patchstack.com (fuente secundaria, solo extracto de búsqueda)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Linux: Dirty Wrap, nuevos kernels stable, Mint 27</h2>
+        <h3>Dirty Wrap: Ubuntu LTS aún sin corrección <span class="update-since">Actualización desde el sáb</span></h3>
+        <p>Ayer preguntamos si Ubuntu y Red Hat entregarían la corrección de CVE-2026-145930. Según la página de Ubuntu (actualizada el 19/12): 20.04, 22.04 y 24.04 LTS están en "Vulnerable". Para 26.04 LTS y 26.10 dice "work in progress" con versiones de kernel, pero todavía sin corrección. Ubuntu clasifica la falla como "High", CVSS 7,8.<sup>[1]</sup> Red Hat la califica como "Important", también 7,8; la NVD aún no tiene valor. La página de la CVE no muestra una tabla de estado por versión de RHEL, remite al boletín RHSB-2026-024.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Nuestra opinión</span> Con esto, el bloqueo del módulo del brief del 19/12 sigue siendo necesario durante la Navidad, en cada host Ubuntu que ejecute código ajeno: runners de CI, hosting compartido, nodos de Kubernetes. Después de bloquear, verifiquen que <code>lsmod | grep -w tls</code> salga vacío.</div>
+        <h3>Kernels stable del 19/12</h3>
+        <p>El sábado salieron 7.3.10, 6.18.69, 6.12.123, 6.6.166 y 6.1.196, según LWN con "another set of important fixes".<sup>[3]</sup> Se basan en las versiones del 14/12, que ya incluyen la corrección de Dirty Wrap. Quien compila su propio kernel o usa una distribución con stable puro simplemente toma el más reciente.</p>
+        <h3>Linux Mint 27 "Adrien"</h3>
+        <p>Mint 27 salió el 18/12, como release de Long Term Support con soporte hasta 2031.<sup>[4]</sup> El anuncio remite a una página propia de "What's new" para las novedades, que no consultamos. LWN menciona, entre otras cosas, Cinnamon 6.8 y que la hibernación vuelve a funcionar.<sup>[5]</sup></p>
+        <span class="src">[1] <a href="https://ubuntu.com/security/CVE-2026-145930">ubuntu.com (actualizado el 19/12)</a> · [2] <a href="https://access.redhat.com/security/cve/cve-2026-145930">Red Hat (consultado el 20/12)</a> · [3] <a href="https://lwn.net/Articles/1115166/">LWN (19/12)</a> · [4] <a href="https://blog.linuxmint.com/?p=5131">blog.linuxmint.com (18/12)</a> · [5] <a href="https://lwn.net/">portada de LWN (18/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Git 2.98.0-rc2: trabajo previo para Git 3.0</h2>
+        <p>El segundo release candidate de Git 2.98.0 está en el repositorio como tag desde el 14/12.<sup>[1]</sup> LWN escribe el 18/12 que la versión contiene trabajo previo para Git 3.0, que podría convertir SHA-256 en el predeterminado.<sup>[2]</sup> No pudimos cargar el artículo (403); faltan detalles sobre fecha y alcance.</p>
+        <div class="eli5">
+          <strong class="eli5-term">SHA-1 y SHA-256 en Git:</strong> Git da a cada commit una suma de verificación como nombre. Hasta ahora es SHA-1, un método para el que ya se pueden construir colisiones a propósito. SHA-256 es más largo y se considera seguro. Como pasar de números de casa de cuatro dígitos a ocho: más seguro, pero todo directorio de direcciones tiene que acompañar.
+        </div>
+        <div class="callout info"><span class="callout-label">Nuestra opinión</span> Para el trabajo propio, por ahora no cambia nada. Se vuelve interesante para todo lo que guarda o interpreta hashes de commit: scripts de CI, herramientas de despliegue, enlaces a issues. Quien valida hashes de 40 caracteres debería anotarlo ya.</div>
+        <span class="src">[1] <a href="https://github.com/git/git/tags">github.com/git/git (tags, consultado el 20/12)</a> · [2] <a href="https://lwn.net/">portada de LWN (18/12)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>"Techflation": los precios se comen el presupuesto de TI de 2027 <span class="h2-refs">[1]</span></h2>
+        <p>IDC publicó su "Future Enterprise Resiliency and Spending Outlook"; The Register lo resume el 18/12:</p>
+        <ul>
+          <li><strong>59 %</strong> de las empresas planea "significantly higher budgets" para 2027.</li>
+          <li>En esas empresas, cerca del <strong>40 %</strong> del presupuesto adicional se va en precios más altos de hardware, software y nube.</li>
+          <li>En promedio, todos los encuestados planean <strong>20 %</strong> más que el gasto esperado de 2026.</li>
+          <li>Servidores: precios promedio en el 3T de 2026 <strong>+51 %</strong> frente al año anterior. Laptops con Windows vía distribuidores en Norteamérica: <strong>+60 %</strong> (cuatro semanas antes del informe de IDC de principios de diciembre).</li>
+          <li>Nube: TrendForce espera que el capex de los grandes proveedores suba 98 % en 2026. DRAM y NAND representarían 47 % de eso en 2026 y 68 % en 2027. Micron espera que los precios de la memoria sigan subiendo en 2027.</li>
+        </ul>
+        <p>El artículo ve la causa en la expansión de los centros de datos de IA, que vuelve escasos la memoria y los componentes. El analista de IDC Rick Villars: "Budget growth is not the same as buying power." El artículo no indica el tamaño de la muestra.</p>
+        <div class="callout info"><span class="callout-label">Nuestra opinión</span> Para freelancers y empresas pequeñas esto significa dos cosas. Primero: el hardware que de todos modos hará falta en 2027 probablemente esté más barato ahora que después. Segundo: cuando un cliente anuncia "20 % más de presupuesto de TI", buena parte son precios más altos, no proyectos nuevos. En Brasil, el hardware importado además suma tipo de cambio y aranceles. Y quien compara self-hosting contra nube debería contar con precios de memoria al alza en ambos lados.</div>
+        <span class="src">[1] <a href="https://tollbit.theregister.com/on-prem/2026/12/18/techflation-will-swallow-much-of-next-years-it-budget-increases/5317619">The Register (18/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>PostgreSQL como salida de Oracle <span class="h2-refs">[1]</span></h2>
+        <p>Censuswide, por encargo del proveedor de soporte Spinnaker Support, encuestó a 300 líderes de TI en empresas con 1.000 o más empleados, sobre todo en Norteamérica, EMEA y APAC. The Register informa el 18/12:</p>
+        <ul>
+          <li>Para <strong>94 %</strong> PostgreSQL es estratégicamente importante, para <strong>55 %</strong> "very important" en los próximos dos a tres años.</li>
+          <li><strong>39 %</strong> ya usa PostgreSQL hoy en sistemas críticos para el negocio.</li>
+          <li><strong>30 %</strong> planea concretamente adoptarlo, <strong>17 %</strong> lo evalúa sin plan firme.</li>
+          <li>Obstáculos: falta de know-how (<strong>23 %</strong>), rendimiento o alta disponibilidad no comprobados (<strong>19 %</strong>), compatibilidad con aplicaciones Oracle (<strong>14 %</strong>).</li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Nuestra opinión</span> Una encuesta pagada por un proveedor de soporte no es prueba del mercado, pero la dirección coincide con lo que se ve en los proyectos. Lo interesante es el mayor obstáculo: no la técnica, sino el know-how. Quien sepa hacer migraciones de PostgreSQL tendrá un buen argumento en 2027. Encaja el nuevo ciclo de releases desde febrero (detalles en el brief del 17/12).</div>
+        <span class="src">[1] <a href="https://tollbit.theregister.com/databases/2026/12/18/enterprises-eye-postgresql-escape-route-from-oracle/5317213">The Register (18/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Brasil: la ANPD reporta más del doble de incidentes <span class="h2-refs">[1]</span></h2>
+        <p>La autoridad de protección de datos ANPD recibió del 1/1 al 15/12/2026 "mais de mil comunicados de incidentes de segurança"; en todo 2025 fueron unos 400. El artículo relaciona el crecimiento con el uso de IA. No cargamos el artículo, solo el extracto.</p>
+        <div class="eli5">
+          <strong class="eli5-term">ANPD y obligación de notificar:</strong> La ANPD es la autoridad de protección de datos de Brasil, algo así como los comisionados estatales de protección de datos en Alemania. Según la LGPD, las empresas deben notificar incidentes con datos personales. Como la obligación de avisar a la administración del edificio de cada fuga de agua: más avisos no significa necesariamente más daños, pero sin duda no menos.
+        </div>
+        <span class="src">[1] <a href="https://convergenciadigital.com.br/governo/anpd-com-ia-em-expansao-comunicados-de-incidentes-de-seguranca-cresceram-150-em-12-meses/">convergenciadigital.com.br (extracto de búsqueda, 20/12)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>En breve</h2>
+        <ul>
+          <li><strong>KEV:</strong> El último aviso KEV de CISA es del 18/12 (diez entradas, detalles en el brief del 19/12). Hasta la consulta del 20/12 no se agregó nada.<sup>[1]</sup></li>
+          <li><strong>Apple iOS 27.3:</strong> heise informa el 18/12 de una fuga del sandbox en iOS 27.3, de conocimiento público y aún sin parche; quien la encontró publicó el exploit y se espera un arreglo en 27.3.1. heise no reporta ataques en curso.<sup>[2]</sup> El advisory de Apple para 27.3 (publicado el 14/12) solo lista fallos corregidos, por eso la falla no aparece ahí.<sup>[3]</sup></li>
+          <li><strong>Error de actualización de Windows 0x800f081f:</strong> Las actualizaciones de diciembre pueden fallar con él. heise menciona reparar o reinstalar encima como solución.<sup>[2]</sup></li>
+          <li><strong>IPFire Core Update 207:</strong> La distribución de firewall muestra nuevas mediciones sobre la carga de VPN y problemas de Wi-Fi.<sup>[2]</sup></li>
+        </ul>
+        <span class="src">[1] <a href="https://www.cisa.gov/news-events/cybersecurity-advisories">cisa.gov Advisories (consultado el 20/12)</a> · [2] <a href="https://www.heise.de/security/">heise Security (18/12)</a> · [3] <a href="https://support.apple.com/150141">support.apple.com</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Referencias a los briefs de IA</h2>
+        <ul>
+          <li><strong>Ataques por agentes de IA</strong>: guía de heise del 18/12. Detalles en el brief ai-dev.</li>
+          <li><strong>IA como cazadora de bugs</strong>: La falla de Node de arriba salió a la luz con ayuda de un equipo de investigación de IA. El lado de las herramientas corresponde al brief ai-dev.</li>
+        </ul>
+      </section>
+
+      <section class="news-item">
+        <h2>Hoy no revisado</h2>
+        <div class="callout warn"><span class="callout-label">Laguna</span> Para estas áreas, la investigación de hoy no encontró nada nuevo o no pudo consultar nada. Eso no significa que no hubiera noticias ahí: releases de JDK y Spring, Angular, React, Python y FastAPI, Docker, containerd, Caddy, Chrome, BSI, regulación de la UE y los sitios de tecnología de BR Tecnoblog y Baguete. Tailscale revisado por última vez: v1.104.4 (octubre de 2026). The Hacker News, Phoronix y BleepingComputer respondieron 403, golem.de solo la página de cookies. Para ninguna CVE de este brief tenemos un valor CVSS directamente de la NVD.</div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>Hoy es domingo, veinte de diciembre. Un día tranquilo, pero con una noticia para quienes operan Node.js: la versión veintiséis punto quince punto uno cierra una falla crítica en JSON punto parse.</p>
+  <p>El proyecto Node publicó la actualización fuera de calendario el diecisiete de diciembre. Un atacante sin inicio de sesión puede tumbar el proceso con un JSON malformado. En el exploit que le mostraron al proyecto, incluso se ejecutó código ajeno en el servidor. Solo está afectada la línea veintiséis, hasta la versión quince punto cero. Node veintidós y veinticuatro no están afectados. Detrás de nginx, este exploit en particular no funcionó, pero la app igual puede tumbarse. La única solución es actualizar; después, reiniciar todos los procesos y reconstruir las imágenes de contenedor viejas.</p>
+  <p>Sobre la falla de Linux Dirty Wrap: según la página de seguridad de Ubuntu del diecinueve de diciembre, las versiones LTS veinte punto cero cuatro, veintidós punto cero cuatro y veinticuatro punto cero cuatro siguen siendo vulnerables. Quien ejecute código ajeno en Ubuntu, por ejemplo en runners de CI, debería mantener bloqueado el módulo tls durante la Navidad. El sábado también salieron nuevos kernels stable, y Linux Mint veintisiete llegó como versión de soporte a largo plazo, con soporte hasta dos mil treinta y uno.</p>
+  <p>Git prepara la versión tres punto cero. Según LWN, podría convertir SHA doscientos cincuenta y seis en el estándar para los hashes de commit. Quien espere hashes de cuarenta caracteres en sus scripts debería tenerlo presente.</p>
+  <p>Ahora, el dinero: según IDC, cincuenta y nueve por ciento de las empresas planea un presupuesto de TI claramente mayor para dos mil veintisiete. Pero en ellas, cerca de cuarenta por ciento se va solo en precios más altos. Los servidores costaron cincuenta y uno por ciento más en el tercer trimestre que un año antes. Más presupuesto no significa más proyectos.</p>
+  <p>Una encuesta a trescientos líderes de TI muestra que treinta y nueve por ciento ya usa PostgreSQL en sistemas críticos. El mayor obstáculo para dejar Oracle es la falta de know-how. Y en Brasil, la autoridad de protección de datos, la ANPD, ha recibido este año más de mil notificaciones de incidentes de seguridad, frente a unas cuatrocientas en todo el año anterior.</p>
+  <p>Mañana veremos si Ubuntu entrega la corrección de Dirty Wrap y si CISA, después del fin de semana, agrega nuevas fallas a su catálogo.</p>
+</div>
+
+</body>
+</html>
