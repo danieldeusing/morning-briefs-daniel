@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-22</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+<body class="cat-software">
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-22</span>
+  </div>
+  <h1 class="masthead-title">OpenWrt closes a root hole in the router interface</h1>
+</header>
+<main class="shell">
+  <section class="tldr">
+    <p class="lead">Tuesday, Dec. 22. OpenWrt 25.12.7 fixes a bug that lets anyone on the local network become root on the router without logging in. Drupal reports more attacks on the JSON:API hole and says plainly: the update alone is not enough. A public exploit exists for Keycloak. Calmer news for all developers: Git jumps to 2.98 and with it announces Git 3.0. And in Brazil, the start date of the CBS is wobbling, after yesterday's brief still had it fixed at January 1.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>OpenWrt 25.12.7</strong>: root without login via the uhttpd web server, CVSS 9.8. Blocked from the internet by the default firewall. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Drupal</strong>: more attacks on SA-CORE-2026-020. Unpatched sites must rotate keys and secrets. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Keycloak</strong>: account takeover CVE-2026-127227, exploit public. 26.8.4 is current. <span class="chip">Global</span></li>
+      <li><span class="chip good">Release</span> <strong>Git 2.98.0</strong>: the version jump announces Git 3.0 with SHA-256 and reftable. <span class="chip">Global</span></li>
+      <li><span class="chip">Regulation</span> <strong>CBS</strong>: government wants to push the start to March 1, 2027; the STF must agree. <span class="chip">BR</span></li>
+      <li><span class="chip">Regulation</span> <strong>EUDI wallet d-you</strong>: launch on 2027-01-02, longer keys follow in the first half of the year. <span class="chip">DE</span></li>
+      <li><span class="chip">Sec</span> <strong>Mitel and Acronis</strong>: now with severity ratings and fix versions. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Data leaks</strong>: mydealz, Yodeck, Eurostar, IKEA, Native Instruments. <span class="chip">EU</span></li>
+      <li><span class="chip">Sec</span> <strong>Dirty Wrap</strong>: Ubuntu LTS still without a fix. <span class="chip">Global</span></li>
+      <li><span class="chip">OSS</span> <strong>Benchmark bans</strong>: Stanford counts them in more than 1,500 terms of service. <span class="chip">USA</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline Horizon</div>
+      <div class="timeline-sub">Tue Dec 22 to Sat Jan 2, 2027: holidays, hence the look past New Year</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today hot">
+        <div class="tl-date">Tue 12/22</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today</span><span>Check OpenWrt, Drupal and Keycloak</span><span>Ubuntu LTS: Dirty Wrap fix still pending</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu 12/24</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Christmas Eve</span><span>Expected by Christmas: BSI statement on the d-you wallet</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed 12/30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline Adobe Experience Manager</span><span>CVE-2025-54249, fix since September 2025</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu 12/31</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Spring Boot 4.0: end of OSS support</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Fri 2027-01-01</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Brazil: CBS starts unless the STF confirms the postponement</span><span>KEV deadline Acronis Backup</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sat 2027-01-02</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Planned launch of the German EUDI wallet d-you</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>OpenWrt 25.12.7: root without login</h2>
+        <p>The OpenWrt project has released version 25.12.7. The most important fix concerns uhttpd, the web server behind the router interface. A memory bug in the <code>/ubus</code> interface allows commands to run as root without logging in. OpenWrt gives CVSS 9.8 and demonstrated the attack on 25.12.6. A CVE number is still missing.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">OpenWrt and uhttpd:</strong> OpenWrt is a free Linux for routers. uhttpd serves the settings page you open in your browser. The hole is like a janitor's office whose door opens for anyone already standing in the stairwell.
+        </div>
+        <p>The "stairwell" is the key point. The default firewall blocks uhttpd from the internet. An attacker needs access to the LAN or to another network that is allowed to reach the interface.<sup>[1]</sup> LWN stresses the same limitation.<sup>[2]</sup></p>
+        <p>More fixes in the same release:<sup>[1]</sup></p>
+        <ul>
+          <li><strong>dnsmasq:</strong> memory bug in DNSSEC validation, CVE-2026-149676, CVSS 4.0: 9.2.</li>
+          <li><strong>odhcpd:</strong> bug in a DHCPv6 option, CVSS 7.1.</li>
+          <li><strong>nat46:</strong> crash from ICMPv6 packets, CVSS 7.5. The firewall lets these packets through from the WAN; only devices with <code>map</code> or <code>464xlat</code> are affected.</li>
+          <li><strong>OpenSSL, Mbed TLS, musl, busybox:</strong> new versions or backported fixes.</li>
+        </ul>
+        <div class="callout warn"><span class="callout-label">Check</span> Within 25.12, the update works via Attended Sysupgrade, and installed packages are kept. From 24.10 the switch should run smoothly on most devices; from 23.05 or older it is officially unsupported. Some models have special steps in the announcement, such as the Bananapi BPI-R4 and several TP-Link repeaters.<sup>[1]</sup> Per endoflife.date, 24.10 has had no security updates since Sep. 30, 2026 (last version 24.10.8); anyone still on it should move to 25.12.7.</div>
+        <div class="callout info"><span class="callout-label">Our take</span> On a pure home network this is no reason to panic. It looks different when guests, tenants or IoT devices sit on the same network. Then a single compromised device is enough to reach the router. Anyone who does not update right away should make the interface reachable only from a management network.</div>
+        <span class="src">[1] <a href="https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html">openwrt-announce (Dec. 20, PST local time)</a> · [2] <a href="https://lwn.net/Articles/1115634/">LWN (Dec. 21)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Drupal: the update alone is not enough <span class="update-since">Update since Fri</span></h2>
+        <p>The Drupal security team followed up on Dec. 21. It reports "increased exploits in the wild" for SA-CORE-2026-020 (CVE-2026-154269). The hole is not new. What is new is the advice: anyone who has JSON:API or GraphQL enabled and has not yet updated should assume the site was a target.<sup>[1]</sup></p>
+        <p>The key sentence: "Simply updating Drupal will not protect data that may already have been compromised or stolen." Drupal therefore recommends:<sup>[1]</sup></p>
+        <ul>
+          <li>Check logs for accesses that delivered secret data.</li>
+          <li>Rotate all secrets and API keys that sit in content or configuration.</li>
+          <li>Check which configuration objects the interfaces expose externally.</li>
+          <li>Block anonymous access where nobody needs it.</li>
+        </ul>
+        <p>The fix versions remain 12.0.1, 11.5.1, 11.4.15 and 10.6.24. According to the advisory, the protection service Drupal Steward blocks only some of the known attack paths.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> A patch closes the window but does not bring back anything that is already out. The SMTP credentials or the payment key in the Drupal configuration are often worth more to attackers than the site itself. Anyone who updated only after Dec. 16 should rotate the keys too.</div>
+        <span class="src">[1] <a href="https://classic.drupal.org/psa-2026-12-21">drupal.org PSA (Dec. 21)</a> · [2] <a href="https://classic.drupal.org/sa-core-2026-020">drupal.org SA-CORE-2026-020 (Dec. 16)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: severity ratings for Mitel and Acronis</h2>
+        <p>CISA's KEV catalog, the list of vulnerabilities proven to be under attack, has had no new entries since Dec. 18.<sup>[1]</sup> Yesterday we lacked the severity ratings; heise supplies them:<sup>[2]</sup></p>
+        <ul>
+          <li><strong>Mitel MiCollab:</strong> eight holes from CVSS 6.5 to 9.9. The nastiest is CVE-2026-146888 (9.0): the attack needs only the ID of an ongoing conference, no login. Fix in 10.3 HF1 (10.3.0.105).</li>
+          <li><strong>Acronis Backup plug-in for cPanel and WHM:</strong> CVE-2026-152070 and CVE-2026-152079, both 8.8. Builds before 1.9.3.1039 are affected. According to heise, anyone running 1.9.4 must first go back to the 1.9.3 branch.</li>
+        </ul>
+        <p>Not in the KEV catalog, but possibly attacked according to a single newsletter from Dec. 17: VMware ESXi, CVE-2026-123910. The newsletter gives CVSS 9.8, a fix from Nov. 24 (VMSA-2026-0011) and points to the Canadian Cyber Centre. We did not check this against the Broadcom advisory.<sup>[3]</sup></p>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (retrieved Dec. 22)</a> · [2] <a href="https://www.heise.de/news/Angriffe-auf-Schwachstellen-in-Mitel-MiCollab-und-Acronis-Backup-11567506.html">heise (Dec. 21)</a> · [3] <a href="https://buttondown.com/exploit-bulletin/archive/the-exploit-bulletin-thursday-december-17-2026-9/">The Exploit Bulletin (Dec. 17)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Keycloak: account takeover with a public exploit</h2>
+        <p>On Dec. 21, heise describes the hole CVE-2026-127227 in the login system Keycloak, CVSS 9.6. After a successful login through an external provider, Keycloak does not remember which account that login was for. An attacker can then swap the account, even for that of a realm admin. The victim's password and second factor are not needed.<sup>[1]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Identity broker:</strong> Keycloak lets users sign in through a foreign account, such as a partner's. The bug is like a coat check that only verifies you have a tag, not which coat it belongs to.
+        </div>
+        <p>The attack has three conditions:<sup>[1]</sup></p>
+        <ul>
+          <li>a valid account at a linked external provider,</li>
+          <li>the victim's username,</li>
+          <li>the "forgot password" feature enabled.</li>
+        </ul>
+        <p>A working exploit is on GitHub. heise reports no real attacks.<sup>[1]</sup> The fix has been in 26.8.3 since Dec. 15. The same version also closes CVE-2026-114461, an account takeover via passwordless WebAuthn. On Dec. 21 came 26.8.4 with further fixes, including for PKCE and UMA.<sup>[2]</sup> For Red Hat builds, heise names 26.4.19 and RH-SSO 7.6.15.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> Go straight to 26.8.4. Two releases with this many CVEs within one week argue against the intermediate step. Anyone who puts Keycloak in front of a Spring or Angular application should test the broker logins and the password reset afterward, because that is exactly where something changed.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Single-Sign-on-System-Keycloak-Luecke-ermoeglicht-Kontouebernahme-11568152.html">heise (Dec. 21)</a> · [2] <a href="https://github.com/keycloak/keycloak/releases">Keycloak Releases (retrieved Dec. 22)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Git 2.98.0: the countdown to Git 3.0 is on</h2>
+        <p>Git jumps from 2.56 to 2.98.0. According to GitHub, the jump is "intended to be a signal that Git 3.0 is approaching".<sup>[1]</sup> 161 people contributed to the release, 83 of them for the first time. LWN names 2027 as the year for 3.0.<sup>[2]</sup></p>
+        <p>What Git 3.0 is meant to change:<sup>[1]</sup></p>
+        <ul>
+          <li><strong>SHA-256</strong> becomes the default for new repositories.</li>
+          <li><strong>Reftable</strong> becomes the default storage for branches and tags in new repositories.</li>
+          <li>Anyone who builds Git themselves needs <strong>Rust</strong>.</li>
+        </ul>
+        <div class="eli5">
+          <strong class="eli5-term">SHA-256 and reftable:</strong> Git gives every commit a fingerprint. SHA-256 is the longer fingerprint that is harder to forge. Reftable puts all branch names in one sorted register instead of many individual slips of paper. This helps mainly with repositories that have a very large number of branches.
+        </div>
+        <p>Already useful in 2.98:<sup>[1]</sup></p>
+        <ul>
+          <li><code>git blame</code> reads <code>.git-blame-ignore-revs</code> automatically. Large formatting commits thus disappear from the view without extra configuration.</li>
+          <li><code>git history squash</code> combines a series of commits, but is still experimental and cannot handle merges.</li>
+          <li><code>transfer.connectivityCheck</code> has a faster mode. At GitHub, the check time at the 95th percentile dropped from 147 to 58 ms. The default remains the full check.</li>
+          <li>The swapped reflog expiry periods (90 and 30 days) from 2.50 are fixed.</li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Our take</span> Existing repositories stay as they are. What is more likely to break is tooling that expects 40-character hashes or reads directly in <code>.git/refs</code>: old deploy scripts, build plugins, database columns with <code>CHAR(40)</code>. A test repository with <code>git init --object-format=sha256 --ref-format=reftable</code> shows this within an hour. Anyone who wants more time gets the same fixes with 2.99.1 without the new defaults.</div>
+        <span class="src">[1] <a href="https://blog.github.com/open-source/git/highlights-from-git-2-98/">GitHub Blog (retrieved Dec. 22)</a> · [2] <a href="https://lwn.net/Articles/1115628/">LWN (Dec. 21)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Dirty Wrap: no movement at Ubuntu <span class="h2-refs">[1]</span></h2>
+        <p>The Ubuntu page for CVE-2026-145930 is still at the Dec. 20 status: 20.04, 22.04 and 24.04 LTS are "Vulnerable", and packages for 26.04 and 26.10 are in progress. The blocking of the <code>tls</code> module from yesterday's brief therefore stays in place on hosts running third-party code.</p>
+        <span class="src">[1] <a href="https://ubuntu.com/security/CVE-2026-145930">ubuntu.com (retrieved Dec. 22)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Five data leaks, often via third parties <span class="h2-refs">[1]</span></h2>
+        <ul>
+          <li><strong>mydealz:</strong> user database with email addresses and password hashes copied, access from the night of Dec. 3 to 4, discovered on Dec. 16. Change your password, including everywhere it is still used.</li>
+          <li><strong>Yodeck</strong> (digital signage): attackers sent their own code to the players on Dec. 19. Customers should renew passwords, tokens and grants at Google and Microsoft Entra.</li>
+          <li><strong>Eurostar:</strong> travel data at a supplier, no payment or passport data according to Eurostar.</li>
+          <li><strong>IKEA:</strong> review data at the service provider Yotpo, scope unclear.</li>
+          <li><strong>Native Instruments:</strong> credentials stayed active even though the person's personal access had already been revoked.</li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Our take</span> Native Instruments is the most instructive case. Offboarding does not end with the user account. Shared logins and service accounts belong on the same list.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Datenlecks-bei-IKEA-mydealz-Yodeck-Eurostar-und-Native-Instruments-11567912.html">heise (Dec. 21)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Brazil: the CBS may only come in March <span class="update-since">Update since Mon</span></h2>
+        <p>Yesterday's brief called January 1 a hard edge. It is now softer. The Finance Ministry supports the business associations' wish to push the next stage of the tax reform to March 1, 2027.<sup>[1]</sup> January and February would then be test months.<sup>[1][2]</sup></p>
+        <p>Nothing is decided. The supreme court STF must confirm the agreement, and it is on court recess until Jan. 31; the review rests with the court's presidency. Until then, according to the ministry: the "data de 1º de janeiro para o começo da reforma tributária continua válida". Earlier, the STF had rejected a postponement by majority. A ministry study estimates the cost of a two-month postponement at around R$ 10 billion.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> For ERP and invoicing software this means: be ready for January 1 and keep the start date configurable. Anyone who plans for March now and loses will calculate wrongly from New Year. Anyone who hard-codes the date may be building a hotfix between Christmas and New Year.</div>
+        <span class="src">[1] <a href="https://convergenciadigital.com.br/governo/governo-cede-a-pressao-negocia-adiamento-do-comeco-da-reforma-tributaria-mas-decisao-final-e-do-stf/">Convergência Digital (Dec. 21)</a> · [2] <a href="https://ncnews.com.br/2026/12/19/governo-propoe-adiar-reforma-tributaria-1o-marco-2027/">NC News (Dec. 19, search excerpt only)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>EUDI wallet d-you: launch with keys that will soon be swapped <span class="h2-refs">[1]</span></h2>
+        <p>The German wallet app d-you is due to launch on 2027-01-02. According to c't, the operator Common Codes GmbH is already preparing the switch to stronger keys. The reason is growing doubt about 256-bit elliptic curves. "Von einer unmittelbaren Gefahr ist zwar nichts bekannt" ("nothing is known of an immediate danger"), writes c't.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Elliptic curves (ECC):</strong> A method for digital signatures with short keys. It is like a small, very good lock. Hybrid methods hang a second, differently built lock next to it that is also meant to withstand quantum computers. A thief then has to crack both.
+        </div>
+        <ul>
+          <li>256-bit keys today secure the binding to the device and the signature of the credentials, such as the digital ID.</li>
+          <li>They are to be replaced by 384 or 521 bit in the first half of 2027. Root and sub-CA certificates already use these lengths.</li>
+          <li>Hybrid methods are already active on the TLS endpoints.</li>
+          <li>The BSI recommends at least 384 bit and, according to c't, wants to comment on the wallet's security before Christmas.</li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Our take</span> Planning the swap right after launch is honest but inconvenient. The lesson for your own projects: algorithm and key length belong in configuration, not in the data model. It remains open whether other EU states will follow. Otherwise, according to c't, cross-border use suffers.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/EUDI-Wallet-d-you-Bundesregierung-reagiert-auf-Bedrohungen-fuer-Verschluesselung-11568380.html">c't / heise (Dec. 21)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In brief</h2>
+        <ul>
+          <li><strong>Benchmark bans:</strong> A Stanford team found restrictions on product testing in just over 1,500 of about 30,000 terms of service. The share rose from 4.2% (2019) to 7.0% (2026). Such cases rarely end up in court, but the threat works anyway.<sup>[1]</sup></li>
+          <li><strong>AT&amp;T:</strong> After two data leaks, the company is investing at least $75 million in security and paying $15 million to the US Treasury. On top come $59 million for 43 states.<sup>[2]</sup></li>
+          <li><strong>ECB:</strong> Banks reported twice as many cyber incidents to supervisors in 2026 as the year before, 90 instead of 45.<sup>[3]</sup></li>
+          <li><strong>NemesIIS:</strong> According to an addendum from Dec. 17, Trend Micro narrows the intrusion down to the Japanese partner portal. Customer data is said not to be affected.<sup>[4]</sup></li>
+          <li><strong>Angular:</strong> 22.3.4 (Dec. 16) and 21.2.28 (Dec. 17) are out. We did not check the contents of the changelogs.<sup>[5]</sup></li>
+          <li><strong>Ubuntu Core Manager 1.0.0:</strong> a graphical management tool for Ubuntu Core devices, built on snapd's REST API, Apache License 2.0.<sup>[6]</sup></li>
+          <li><strong>Darktable 5.8.0:</strong> new analog film simulation and color management under Wayland.<sup>[7]</sup></li>
+          <li><strong>Linux 7.4:</strong> LWN calls the cycle "by far the busiest" in kernel history. The detailed statistics were not retrievable for us.<sup>[8]</sup></li>
+        </ul>
+        <span class="src">[1] <a href="https://www.heise.de/news/Benchmark-Verbote-Firmen-untersagen-Tests-ihrer-Produkte-11568552.html">heise (Dec. 21)</a> · [2] <a href="https://www.heise.de/news/Datenlecks-Millionenschwere-Einigung-von-AT-T-mit-FCC-und-US-Bundesstaaten-11568824.html">heise (Dec. 21)</a> · [3] <a href="https://www.heise.de/news/EZB-Bankenaufsicht-raet-wegen-Cyberangriffen-zu-einem-Bargeldvorrat-11568676.html">heise (Dec. 21)</a> · [4] <a href="https://www.helpnetsecurity.com/2026/12/16/nemesiis-trend-micro-breach-autohunt-worm/">Help Net Security (Dec. 16, addendum Dec. 17)</a> · [5] <a href="https://github.com/angular/angular/releases">Angular Releases (retrieved Dec. 22)</a> · [6] <a href="https://www.heise.de/news/Neuer-Ubuntu-Core-Manager-Klicken-statt-tippen-11567786.html">heise (Dec. 21)</a> · [7] <a href="https://lwn.net/Articles/1115620/">LWN (Dec. 21)</a> · [8] <a href="https://lwn.net/">LWN home page (Dec. 21)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not checked today</h2>
+        <div class="callout warn"><span class="callout-label">Gap</span> Not retrieved or not reachable were JDK, Spring, React, PostgreSQL, Docker, Firefox and WebKit, BSI, The Register and NVD. The CVSS values in this brief come from the vendor or from the trade press, not from the NVD. AI models and agents are covered in the AI briefs.</div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Tuesday, December twenty-second. Two days before Christmas Eve, the news is about routers, Drupal, and a big version jump for Git.</p>
+  <p>OpenWrt, the free Linux for routers, has closed a serious hole. Anyone who could reach the router's web interface could run commands with full privileges without logging in. From the internet that doesn't work with the default settings, but from the local network it does. The safe version is twenty-five point twelve point seven. The update matters most where guests or smart devices share the same network.</p>
+  <p>At Drupal, attacks on last week's vulnerability are increasing. The security team says clearly that the update alone isn't enough. Anyone who was late should check their logs and rotate all the keys and passwords stored in their configuration.</p>
+  <p>The login system Keycloak needs an update too. An attacker with a linked external account can take over other people's accounts, even an administrator's. The exploit is public, though heise hasn't reported any real attacks so far. The best move is to go straight to twenty-six point eight point four.</p>
+  <p>Git jumps from version two point fifty-six to two point ninety-eight. That's a signal: Git three is coming, in twenty twenty-seven according to LWN. New repositories will then use longer checksums and a new storage format for branches. Old scripts that expect forty-character hashes should be tested beforehand.</p>
+  <p>In Brazil, the start of the new CBS tax is open again. The government wants to push it from January first to March first, but the supreme court has to agree. Until then, January first stands. If you build billing software, be ready and keep the date configurable.</p>
+  <p>In Germany, the digital wallet d-you is set to launch on January second. The operator is already planning the switch to stronger keys, in the first half of the year. According to c't, no immediate danger is known.</p>
+  <p>On top of that, there are five data leaks, including mydealz and Eurostar. If you have an account at mydealz, change your password, including everywhere else you still use it.</p>
+  <p>Tomorrow we'll see whether Ubuntu delivers the fix for Dirty Wrap, whether the BSI comments on the wallet, and what the court in Brazil does.</p>
+</div>
+
+</body>
+</html>
