@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-23</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+<body class="cat-software">
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-23</span>
+  </div>
+  <h1 class="masthead-title">Samba leaks password hashes without a login</h1>
+</header>
+<main class="shell">
+  <section class="tldr">
+    <p class="lead">Wednesday, Dec 23. A Samba flaw present in every version since 3.4.0 lets strangers on the network read the server's memory. The fix has been out since Dec 17. Forgejo is the reverse case: the flaw is known, the fix is missing, and the project advises turning off the built-in CI. Ivanti took its ITSM cloud fully offline after a breach. And CISA has set a Christmas Day deadline for ServiceNow and Apple. Our view: before the holidays, Samba and Forgejo matter; the rest can wait or has a vendor taking care of it.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>Samba</strong> CVE-2026-125632: memory readable without a login, CVSS 9.8. Fix in 4.25.4, 4.24.11 and 4.23.15. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Forgejo</strong>: open flaw in Forgejo Actions, no fix yet. Turn Actions off for now. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>Ivanti ITSM cloud</strong>: offline after a breach. Customers should rotate connected credentials. <span class="chip">USA</span></li>
+      <li><span class="chip hot">Sec</span> <strong>KEV</strong>: ServiceNow and Apple added, deadline Fri Dec 25. <span class="chip">USA</span></li>
+      <li><span class="chip">Sec</span> <strong>Nextcloud</strong>: second factor can be bypassed, fix out since November. Version 32 gets none. <span class="chip">DE</span></li>
+      <li><span class="chip">Regulation</span> <strong>d-you</strong>: The BSI says yes to the Jan 2 launch, but with conditions. <span class="chip">DE</span></li>
+      <li><span class="chip">Regulation</span> <strong>IP retention</strong>: The Bundestag passes three months; the Bundesrat takes it up in 2027. <span class="chip">DE</span></li>
+      <li><span class="chip good">OSS</span> <strong>Aurora</strong>: Linux beta for Macs from M1 to M6. Much is still untested. <span class="chip">Global</span></li>
+      <li><span class="chip">Web</span> <strong>Next.js</strong>: API routes in Go, explicitly experimental. <span class="chip">Global</span></li>
+      <li><span class="chip">OSS</span> <strong>GIMP</strong>: The team founds its own nonprofit in France. <span class="chip">EU</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline horizon</div>
+      <div class="timeline-sub">Wed Dec 23 to Sat Jan 2, 2027: holidays, so the view runs past New Year</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today hot">
+        <div class="tl-date">Wed Dec 23</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today</span><span>Check Samba version, turn off Forgejo Actions</span><span>Ivanti: ITSM cloud offline as of the latest report</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Fri Dec 25</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline for ServiceNow and Apple</span><span>CVE-2026-138442 and CVE-2026-145459</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline for Adobe Experience Manager</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu Dec 31</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>End of support</span><span>Spring Boot 4.0 (OSS) and PHP 8.2 (security)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Fri Jan 1, 2027</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Brazil: CBS postponed to Mar 1, 2027, full-court ruling pending</span><span>KEV deadline for Acronis Backup</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sat Jan 2, 2027</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Planned launch of the d-you EUDI wallet</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Samba: The server gives away what's in memory</h2>
+        <p>CVE-2026-125632 affects "All versions of Samba since 3.4.0". A client with no login can read up to 8 KiB of the server's memory per request. The Samba team rates it CVSS 9.8.<sup>[1]</sup> That memory holds password hashes and machine passwords. According to heise, the discoverers got hold of a domain controller's password and other users' session keys this way. The report mentions no public exploit.<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Samba and heap leak:</strong> Samba provides Windows file shares and sign-in services on Linux. In a heap leak, the program accidentally hands out leftovers from its working memory. It's as if you asked a short question and got a notepad back with your colleagues' passwords on the reverse side.
+        </div>
+        <p>The bug is fixed in 4.25.4, 4.24.11 and 4.23.15 of Dec 17. The same release closes 14 other flaws. Most affect servers running as Active Directory domain controllers. Two bugs in the LDAP service can be triggered without a login and may allow code execution as root: CVE-2026-135113 and CVE-2026-142149.<sup>[3]</sup></p>
+        <div class="callout warn"><span class="callout-label">Check</span> If you can't update right away, set <code>restrict anonymous = 2</code>. It stops anonymous access, but not logged-in users.<sup>[1][2]</sup> The update does not invalidate stolen hashes. If you suspect an attack, the affected passwords must be reset, in an AD domain including that of <code>krbtgt</code>, and twice.<sup>[1]</sup></div>
+        <p>Two stumbling blocks when updating:</p>
+        <ul>
+          <li>The overview on samba.org lists a "patch for Samba 4.25.3" next to Dec 17.<sup>[4]</sup> We read that as the version the patch applies to. The safe version is 4.25.4.</li>
+          <li>If you are coming from a build before Dec 10, you lose SMB signing with AES-128-GMAC. Samba removed it because it couldn't be repaired without a protocol change.<sup>[5]</sup></li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Our view</span> Samba often runs where nobody looks: in the NAS, in the print server, in the old backup script. Your own server is quickly updated. For a NAS, the only option is to check the vendor's update page. Until then, port 445 belongs only on networks you trust.</div>
+        <span class="src">[1] <a href="https://www.samba.org/samba/security/CVE-2026-125632.html">samba.org advisory</a> · [2] <a href="https://www.heise.de/news/Samba-Passworthashes-durch-kritische-Luecke-abgreifbar-11569004.html">heise (Dec 22)</a> · [3] <a href="https://www.openwall.com/lists/oss-security/2026/12/20/2">oss-security (release Dec 17)</a> · [4] <a href="https://www.samba.org/samba/history/security.html">samba.org overview (retrieved Dec 23)</a> · [5] <a href="https://www.openwall.com/lists/oss-security/2026/12/10/3">oss-security (Dec 10)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Forgejo: Flaw open, better to turn Actions off</h2>
+        <p>The Forgejo project warns of a flaw for which there is no fix yet. Logged-in users can exploit it through Forgejo Actions, the built-in CI system.<sup>[1]</sup> It has already been used: against the Forgejo organization on Codeberg, by the contributor who found it. According to Codeberg, no other Codeberg users are affected.<sup>[2]</sup></p>
+        <p>The project advises turning Actions off until the fix arrives.<sup>[1]</sup> Codeberg has done so itself and gives operators of public instances the same advice.<sup>[2]</sup> To do that, set <code>ENABLED=false</code> in the <code>[actions]</code> section of <code>app.ini</code>.<sup>[3]</sup> As of Dec 23, we found no release with a fix, and no date for one.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Forgejo:</strong> A free, self-hosted alternative to GitHub. Actions is the robot that builds and tests on every push. It often carries the deployment keys in its pocket.
+        </div>
+        <div class="callout info"><span class="callout-label">Our view</span> The risk depends on who is allowed to register. An instance for three colleagues can sleep through the holidays. An instance with open registration should follow the advice right away. A few days without CI cost little before Christmas.</div>
+        <span class="src">[1] <a href="https://lwn.net/Articles/1115798/">LWN (Dec 22)</a> · [2] <a href="https://discuss.privacyguides.net/t/forgejo-was-exploited-and-has-a-lot-of-unpatched-vulnerabilities/43207">Privacy Guides forum (quotes Codeberg)</a> · [3] <a href="https://forgejo.org/docs/latest/admin/config-cheat-sheet/">Forgejo docs (retrieved Dec 23)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Nextcloud: The second factor could be bypassed <span class="h2-refs">[1]</span></h2>
+        <p>CVE-2026-155682 defeats two-factor sign-in on Nextcloud Server. The attacker needs the username and password beforehand. Afterward they can reach files and create app passwords. heise names servers with SQLite as affected; whether MySQL and PostgreSQL are safe is left open in the report.</p>
+        <ul>
+          <li><strong>Severity:</strong> Nextcloud says 6.8 ("medium"), VulnCheck says 7.6 ("high"), both CVSS 4.0.</li>
+          <li><strong>Fix:</strong> 33.0.11, 34.0.6 and 35.0.3, available since Nov 12. Community version 32 gets no more updates.</li>
+          <li><strong>Situation:</strong> "So far there are no reports of attacks." There is no workaround.</li>
+        </ul>
+        <div class="callout warn"><span class="callout-label">Check</span> App passwords survive the update. After patching, go through the list and delete anything nobody can account for.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Sicherheitsupdates-Angreifer-koennen-2FA-bei-Nextcloud-Server-umgehen-11569054.html">heise (Dec 22)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Dirty Wrap: Ubuntu LTS still without a fix <span class="h2-refs">[1]</span></h2>
+        <p>Ubuntu updated the page for CVE-2026-145930 on Dec 22, but the status is unchanged: 20.04, 22.04 and 24.04 LTS are vulnerable, work is under way for 26.04 and 26.10. Blocking the <code>tls</code> module therefore still makes sense on hosts running untrusted code, as long as nothing there needs the module.</p>
+        <span class="src">[1] <a href="https://ubuntu.com/security/CVE-2026-145930">ubuntu.com (as of Dec 22)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Aurora: Linux on the Mac, from M1 to M6 <span class="h2-refs">[1]</span></h2>
+        <p>The Aurora Silicon project has released a public beta. It builds on Asahi Linux and runs alongside macOS on most Macs from M1 to M6 and on the MacBook Neo. macOS 27.2 is required. There are 15 profiles to choose from, including Fedora, Arch, Debian and NixOS. Vulkan 1.4, Touch ID and Thunderbolt are advertised.</p>
+        <p>The project's own test table dampens the enthusiasm. M5 reaches 90%, M1 86%, M6 only 59%. A feature already counts if it works on a single Mac of the family. Of 4,259 combinations of model and feature, 2,819 are untested.</p>
+        <div class="callout info"><span class="callout-label">Our view</span> Interesting for a second Mac, not for your work machine. Anyone trying it should make a full backup first, which the project also recommends. In November, Asahi switched from MIT to GPLv2 or later to better protect its work. So the relationship between the two projects is worth watching.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Linux-auf-Apple-Silicon-Aurora-Beta-fuer-Macs-mit-M1-bis-M6-und-A18-Pro-11569909.html">heise (Dec 22)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Ivanti takes the ITSM cloud offline <span class="h2-refs">[1][2]</span></h2>
+        <p>Ivanti has shut down all cloud services of its IT service management. On Dec 17, activity was first noticed in a data center in Washington; on Dec 20, in other regions as well. According to Ivanti, only the data of a handful of customers may be affected. The company has informed them directly. Ivanti does not assume a zero-day flaw, but the investigation is still running. Reportedly, the attackers stole credentials and used them against individual customers. Other companies paint a bigger picture: Arctic Wolf saw break-in attempts against 42 customer environments, and Microsoft reports compromised Microsoft 365 tenants.<sup>[2]</sup></p>
+        <p>Ivanti advises customers to rotate the credentials of all connected services. Mail (Exchange, Gmail, SMTP), Microsoft Graph and Entra ID, LDAP and SSO come first. Integrations such as GitHub, SAP, Salesforce and Jira follow. Ivanti has published a list of suspicious IP addresses.</p>
+        <div class="callout info"><span class="callout-label">Our view</span> A ticketing system is a key ring. It reads mailboxes, creates accounts and calls webhooks. The list of integrations is therefore the list of what must be renewed after a breach. Anyone who writes it only in an emergency loses the first day. That applies to every SaaS tool with many integrations, not just Ivanti.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Ivanti-stoppt-IT-Service-Management-Cloud-nach-Cybervorfall-11568976.html">heise (Dec 22)</a> · [2] <a href="https://www.cybersecuritydive.com/news/ivanti-suspends-itsm-cloud-services-ai-attacker-steals-creden/886566/">Cybersecurity Dive (Dec 22)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>KEV: ServiceNow and Apple, deadline on Christmas</h2>
+        <p>On Dec 22, CISA added two entries to the KEV catalog, the list of flaws known to be under attack. US federal agencies have until Friday, Dec 25, for both.<sup>[1]</sup></p>
+        <h3>ServiceNow AI Platform</h3>
+        <p>CVE-2026-138442 lets attackers without a login break out of the script sandbox and run code. The CVE entry gives CVSS 4.0: 9.3 and speaks of "limited exploitation" before the fix. It lists builds of the Yokohama, Zurich, Australia and Brazil series.<sup>[2]</sup> According to the CVE entry, ServiceNow updated hosted instances itself. Anyone running the platform themselves must act.<sup>[2]</sup> Despite the name, this is the workflow platform, not an AI model.</p>
+        <h3>Apple iOS and iPadOS</h3>
+        <p>CVE-2026-145459 sits in MobileBackup. A crafted SQLite database can run code. Apple is aware of a report of an "extremely sophisticated attack" against specifically targeted individuals on iOS before 27.3. The fix came on Dec 21 with iOS and iPadOS 27.3.1.<sup>[3]</sup> Whether older systems have the bug too is unclear, according to heise.<sup>[4]</sup></p>
+        <p>Two other fixes matter to more people:<sup>[3]</sup></p>
+        <ul>
+          <li><strong>boringssl</strong> (CVE-2026-114015): certificate validation flaw. Anyone who could eavesdrop on the network could intercept traffic. The fix is also available for older series, such as iOS 18.7.13 and macOS 26.7.5, 15.8.5 and 14.8.10.<sup>[4][5]</sup></li>
+          <li><strong>WebKit</strong> (CVE-2026-145443): websites could see the IP address despite Private Relay.</li>
+        </ul>
+        <p>The sandbox escape "hotd0g" remains open. According to heise, it is unclear whether 27.3.1 closes it; the discoverer says no.<sup>[4]</sup></p>
+        <div class="callout info"><span class="callout-label">Our view</span> Most people need not fear the MobileBackup attack. The boringssl bug is the better reason to update, especially before a trip with hotel and airport Wi-Fi.</div>
+        <span class="src">[1] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (Dec 22)</a> · [2] <a href="https://cve.threatint.com/CVE/CVE-2026-138442">CVE entry via threatint.com (as of Dec 22)</a> · [3] <a href="https://support.apple.com/en-us/150281">Apple (Dec 21)</a> · [4] <a href="https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html">heise (Dec 22)</a> · [5] <a href="https://support.apple.com/en-us/100100">Apple Releases (Dec 21)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Data leaks: merchants, journalists, kettles</h2>
+        <h3>Afterbuy</h3>
+        <p>The merchant software from Krefeld went offline after an attack on Dec 17 and has been coming back gradually since Dec 19. Personal data has probably been exfiltrated, according to the vendor. Merchants are asked to report the incident "as a precaution" to their data protection authority; in Lower Saxony, 48 reports have already come in. Passwords and API access must be renewed. On Dec 22, the messaging system and the ManoMano connection were still missing.<sup>[1]</sup></p>
+        <h3>France's press cards</h3>
+        <p>The database of the CCIJP commission is on the net: more than 156,000 entries, going back to 1945, many with a home address and photo. According to the commission, it began with a single hijacked account.<sup>[2]</sup></p>
+        <h3>Govee</h3>
+        <p>The Android app contained a hard-coded key that was the same for all accounts. It let attackers build valid tokens for other people's accounts (CVE-2026-127225, CVSS 4.0: 9.3). More than 14.7 million email addresses and 37.6 million devices depended on it, including heaters and kettles.<sup>[3]</sup> Since Nov 5, 2026, the server has rejected forged tokens.<sup>[4]</sup> According to heise, all 37 reported flaws are fixed.<sup>[3]</sup> In mid-December, Govee itself still gave the end of March 2027 for the remaining fixes.<sup>[5]</sup> Unknown shares and automations must be deleted by hand.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our view</span> Govee is a textbook case: a secret in an app is no secret, because anyone can download and open it. The server signs tokens, and it checks on every request who owns the object. The CCIJP lacks a different virtue, namely deleting data or at least archiving it offline.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Afterbuy-nach-Cyberangriff-Neustart-im-Weihnachtsgeschaeft-11569823.html">heise (Dec 22)</a> · [2] <a href="https://www.heise.de/news/Doxxing-fast-aller-Journalisten-Frankreichs-zurueck-bis-1945-11570119.html">heise (Dec 22)</a> · [3] <a href="https://www.heise.de/news/Govee-Schwachstellen-erlaubten-Uebernahme-von-14-8-Millionen-Nutzerkonten-11569273.html">heise (Dec 22)</a> · [4] <a href="https://cve.threatint.com/CVE/CVE-2026-127225">CVE record via threatint.com (Dec 17)</a> · [5] <a href="https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet">Malwarebytes (Dec 18)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Next.js: API routes in Go <span class="h2-refs">[1]</span></h2>
+        <p>Next.js documents <code>route.go</code>: an API route written with Go's standard <code>net/http</code>. The feature is experimental and "not recommended for production". It needs Go 1.24 or later and Turbopack. WebSockets and ISR don't work. In production, all Go routes share one process; if it fails, all are affected.</p>
+        <div class="callout info"><span class="callout-label">Our view</span> Nice for a compute-heavy route in a Next project. Anyone who needs more than two of them really wants a separate Go service.</div>
+        <span class="src">[1] <a href="https://nextjs.org/docs/app/api-reference/file-conventions/route-go">nextjs.org (as of Dec 6)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>d-you: The BSI says yes, but <span class="update-since">Update since Tue</span> <span class="h2-refs">[1]</span></h2>
+        <p>The BSI's expected statement on the German EUDI wallet is in. The agency has no objections to the Jan 2, 2027 launch, but "subject to reservation and on the premise that all conditions are fully implemented on schedule".</p>
+        <ul>
+          <li>Only the assurance level "substantial" is approved. According to State Secretary Markus Richter, that suffices for things like bank accounts, mobile contracts and the digital driver's license.</li>
+          <li>For the level "high", among other things, wallet activation must become more secure. For a certificate of good conduct, the national eID card will probably still be needed.</li>
+          <li>The number of conditions is in the low double digits. They cover, among other things, crypto agility, meaning the quick swap of algorithms.</li>
+          <li>The BSI named no deadlines, and the audit report is not public.</li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Our view</span> A launch with conditions is normal; a secret audit report is not, for an ID app. Anyone building the wallet into their own services should clarify which assurance level the use case needs. For "high", the eID card stays in the plan.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Digitale-Brieftasche-BSI-gibt-gruenes-Licht-fuer-d-you-allerdings-mit-Auflagen-11569793.html">heise (Dec 22)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>IP addresses: three-month retention duty passed <span class="h2-refs">[1]</span></h2>
+        <p>On Dec 18, the Bundestag reintroduced IP address retention. Internet access providers must record for three months who had which public address when, including port numbers. Open networks such as Freifunk and hotel Wi-Fi are exempt if they don't collect subscriber data.</p>
+        <p>The federal and state data protection authorities see no evidence for the three months. In the police's experience, two to three weeks usually suffice. The Bundesrat is due to deliberate in early 2027. After the law takes effect, providers have six months to implement it.</p>
+        <div class="callout info"><span class="callout-label">Our view</span> Nothing changes for ordinary web applications; the duty falls on access providers. Because of the port numbers, though, shared addresses get interesting: without the source port in your own log, a request can hardly be attributed anymore. Whether to log it is a privacy question, not a technical one.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Vorratsdatenspeicherung-Datenschuetzer-kritisieren-Bundestagsbeschluss-scharf-11569667.html">heise (Dec 22)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In brief</h2>
+        <ul>
+          <li><strong>curl:</strong> seven releases and more commits than in any previous year. The bug bounty program ended in February. Daniel Stenberg considers it possible that the wave of vulnerability reports has peaked.<sup>[1][2]</sup></li>
+          <li><strong>Rust:</strong> Niko Matsakis sees Rust ahead of JavaScript in third place for GitHub pull requests. His wish for 2027: less consensus, clearer ownership.<sup>[3]</sup></li>
+          <li><strong>GIMP:</strong> The team has founded the nonprofit WLBR in France, with twelve members. It is meant to fund developers and meetups.<sup>[4]</sup></li>
+          <li><strong>openSUSE:</strong> Members vote 161 to 37 for an elected technical steering committee alongside the board.<sup>[5]</sup></li>
+          <li><strong>New York:</strong> The governor vetoes a bill that would have forced crawlers to disclose their identity and purpose. The EFF saw research and security work at risk as well.<sup>[6]</sup></li>
+          <li><strong>Java tooling:</strong> Netflix shows "ja", a terminal environment for Maven and Gradle projects (JDK 25 and later). JetBrains is bringing Java and Kotlin to Neovim as an early preview.<sup>[7]</sup></li>
+          <li><strong>Patroni 4.1.6</strong> (Dec 15) supports PostgreSQL 19. Anyone wary of the jump to 5.0 gets this in the old series too.<sup>[8]</sup></li>
+          <li><strong>Zotero 11:</strong> multiple main windows and a sharper quick search. Libraries with 50,000 items load twice as fast, according to the project.<sup>[9]</sup></li>
+          <li><strong>German federal government's Facebook page:</strong> settlement instead of a landmark ruling. The page stays, the "Insights" statistics tool does not.<sup>[10]</sup></li>
+          <li><strong>CBS:</strong> STF justice Toffoli approved the postponement on Dec 21 with immediate effect. CBS, the new IBS rates and the Imposto Seletivo now start on Mar 1, 2027. Justice Dino moved the confirmation to an in-person session of the full court, in February at the earliest and with no date yet. The postponement stays in force until then.<sup>[11][12]</sup></li>
+        </ul>
+        <span class="src">[1] <a href="https://daniel.haxx.se/blog/2026/12/21/curl-2026-unwrapped-with-graphs/">daniel.haxx.se (Dec 21)</a> · [2] <a href="https://lwn.net/Articles/1115783/">LWN (Dec 22)</a> · [3] <a href="https://smallcultfollowing.com/babysteps/blog/2026/12/21/reflecting-on-2026/">Niko Matsakis (Dec 21)</a> · [4] <a href="https://www.gimp.org/news/2026/12/22/gimp-non-profit-birth-donation-drive/">gimp.org (Dec 22)</a> · [5] <a href="https://lwn.net/Articles/1115784/">LWN (Dec 22)</a> · [6] <a href="https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web">EFF (Dec 21)</a> · [7] <a href="https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026">spring.io (Dec 22)</a> · [8] <a href="https://www.postgresql.org/about/news/patroni-416-and-4012-released-3492/">postgresql.org (Dec 15)</a> · [9] <a href="https://lwn.net/Articles/1115788/">LWN (Dec 22)</a> · [10] <a href="https://www.heise.de/news/Facebook-Fanpage-Vergleich-statt-Rechtsklarheit-11569969.html">heise (Dec 22)</a> · [11] <a href="https://www.migalhas.com.br/quentes/471035/toffoli-homologa-acordo-e-adia-reforma-tributaria-para-marco-de-2027">Migalhas (ruling of Dec 21)</a> · [12] <a href="https://jovempan.com.br/politica/dino-leva-ao-plenario-fisico-julgamento-sobre-acordo-para-adiar-reforma-tributaria/">Jovem Pan (on Dec 21)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not checked today</h2>
+        <div class="callout warn"><span class="callout-label">Gap</span> The Register, BleepingComputer, Golem and Tecnoblog were unreachable. We did not query NVD, JDK, Angular, React, Docker, Caddy, Tailscale or the browsers. The CVSS scores come from vendor advisories, CVE entries and heise, not from the NVD. We know Forgejo's warning only through LWN and the Privacy Guides forum, not from the original notice. AI models and agents are covered in the AI briefs.</div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Wednesday, December twenty-third. The day before Christmas Eve, the news is about file servers, a hole with no patch, and a cloud its own vendor pulled offline.</p>
+  <p>Samba, the free software that provides Windows file sharing on Linux, has a critical flaw. Anyone who can reach the server over the network can read parts of its memory without logging in. That memory holds password hashes. Every version since three point four is affected. Fixed versions have been out since December seventeenth, and the newest is four point twenty-five point four. If you suspect an attack, you'll need to change passwords too, because stolen hashes stay valid.</p>
+  <p>Forgejo, the self-hosted alternative to GitHub, has an open flaw in its built-in build system. There's no fix yet. The project advises turning off Forgejo Actions until there is one. That matters most for instances where anyone can sign up.</p>
+  <p>Ivanti has taken its entire IT service management cloud offline. Attackers were first spotted on December seventeenth, and Ivanti says a handful of customers are affected. All customers are being told to renew the credentials of connected services, starting with email and sign-in systems.</p>
+  <p>The U.S. cybersecurity agency CISA is reporting attacks on ServiceNow and on iPhones. The deadline for federal agencies falls on Christmas Day. On the iPhone, the attack targeted specific individuals. Still, the update to twenty-seven point three point one is worth installing, because it also fixes a bug in encrypted connections.</p>
+  <p>In Germany, the digital wallet d-you can launch on January second. The BSI, the federal cybersecurity agency, signs off but attaches conditions. For government services at the highest security level, the national electronic ID card will likely still be needed. Also, the Bundestag has voted to require internet providers to store IP addresses for three months. The Bundesrat takes it up early next year.</p>
+  <p>For holiday tinkering, there's Aurora, a Linux beta for Macs with Apple silicon. It runs on most models from M one through M six. Much of it is still untested, though, so make a full backup first.</p>
+  <p>And one piece of good news for free software: the GIMP team has founded its own nonprofit in France to fund development.</p>
+  <p>Tomorrow we'll check whether Forgejo ships its fix, whether Ivanti is back online, and whether Ubuntu makes progress on Dirty Wrap.</p>
+</div>
+
+</body>
+</html>
