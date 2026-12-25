@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — Software · 2026-12-25</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+<body class="cat-software">
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>Software</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-25</span>
+  </div>
+  <h1 class="masthead-title">A backdoor sat in Debian's anacron for a year</h1>
+</header>
+<main class="shell">
+  <section class="tldr">
+    <p class="lead">Friday, Dec 25. Google found a backdoor in the Debian package anacron that nobody noticed for a year. Debian stable and Ubuntu 26.04 LTS are not affected; Debian testing and Ubuntu 26.10 are. ZeroTier reports a breach that, per quotes on Hacker News, put keys for hosted networks at risk. And researchers show how an iPhone before iOS 27.3.1 falls over AirDrop without a single click. Our take: if you run Debian testing, Ubuntu 26.10 or ZeroTier, take a quick look today. Everyone else can keep eating.</p>
+    <ul>
+      <li><span class="chip hot">Sec</span> <strong>anacron</strong>: backdoor in 2.3-46 through 2.3-53. Debian has the fix, Ubuntu 26.10 is still waiting. <span class="chip">OSS</span></li>
+      <li><span class="chip hot">Sec</span> <strong>ZeroTier</strong>: per quotes on Hacker News, attackers may have had access to controller keys. <span class="chip">Global</span></li>
+      <li><span class="chip hot">Sec</span> <strong>AirDrop</strong>: zero-click attack, even with "Contacts Only". Fix in iOS 27.3.1. <span class="chip">Global</span></li>
+      <li><span class="chip">Sec</span> <strong>Apache Artemis 2.58.0</strong>: 17 holes closed, some exploitable without login. <span class="chip">OSS</span></li>
+      <li><span class="chip">Sec</span> <strong>LemonLDAP::NG</strong>: 14 holes in the login portal, one lets you sign in as any user. <span class="chip">OSS</span></li>
+      <li><span class="chip">Sec</span> <strong>Starface</strong>: some cloud systems are affected too. <span class="chip">DE</span></li>
+      <li><span class="chip hot">Regulation</span> <strong>Meta glasses</strong>: Amsterdam court bans sales in the Netherlands. <span class="chip">EU</span></li>
+      <li><span class="chip good">Release</span> <strong>Rust 1.101</strong>: per-function optimization, and Cargo fetches code via the real Git. <span class="chip">Global</span></li>
+      <li><span class="chip">Infra</span> <strong>Kubernetes 1.38</strong>: per-pod resources are stable, IP addresses are checked more strictly. <span class="chip">OSS</span></li>
+      <li><span class="chip good">Release</span> <strong>coreutils 9.13</strong>: <code>wc -m</code> and <code>cut -c</code> get much faster. <span class="chip">OSS</span></li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Deadline Horizon</div>
+      <div class="timeline-sub">Fri Dec 25 to Sat Jan 2, 2027: quiet days, a few hard deadlines</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today hot">
+        <div class="tl-date">Fri Dec 25</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Today</span><span>KEV deadline ServiceNow and Apple</span><span>Ruby 4.1.0 announced</span></div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Sat Dec 26</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline Movable Type and Quantum CatDV</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Mon Dec 28</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Brazil: registration for the ANPD selection process opens</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Wed Dec 30</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline Grafana (CVE-2025-4123), Adobe Experience Manager (CVE-2025-54249), Chromium (CVE-2024-3157) and Liferay (CVE-2024-25608)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu Dec 31</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>End of support</span><span>PHP 8.2 (security)</span><span>Spring Boot 4.0 (open source)</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Fri Jan 1, 2027</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>KEV deadline Acronis Backup</span></div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Sat Jan 2, 2027</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events"><span>Planned launch of the EUDI wallet d-you</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+      <section class="news-item">
+        <h2>anacron: the backdoor came as a bugfix</h2>
+        <p>Google's security team reviewed Debian packages and found a backdoor in anacron. It sits in versions 2.3-46 through 2.3-53. It was introduced by a patch that officially was meant to fix a reported bug.<sup>[1]</sup> The first affected version reached Debian unstable on Dec 18, 2025.<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">anacron:</strong> A helper that catches up on missed jobs when the computer was off overnight. Think of a caretaker who works through the leftover list in the morning. It holds the master key, because it runs as root.
+        </div>
+        <p>Here is how the trick works: anacron looks in <code>/tmp</code> for a file that is exactly 4 KB and has a hard-coded SHA-256 hash. If it matches, its content runs as root. So exactly one file opens the lock, and nobody but the culprit knows it.<sup>[1]</sup> From a distance that alone is not enough. Someone first has to be able to place the file on the machine.<sup>[3]</sup></p>
+        <ul>
+          <li><strong>Not affected:</strong> Debian stable (2.3-43)<sup>[2]</sup> as well as Ubuntu 26.04 LTS and older.<sup>[4]</sup></li>
+          <li><strong>Debian testing and unstable:</strong> The fix is 2.3-53.1. It reached unstable on Dec 24 and testing on Dec 25.<sup>[2]</sup></li>
+          <li><strong>Ubuntu 26.10:</strong> The desktop ships the affected 2.3-50ubuntu1 out of the box.<sup>[5]</sup> According to Launchpad, the fix is in progress.<sup>[6]</sup></li>
+          <li><strong>Raspbian testing</strong> also distributes an affected version.<sup>[5]</sup></li>
+        </ul>
+        <div class="callout warn"><span class="callout-label">Check</span> <code>dpkg -l anacron</code> shows the version. A trace of the real file turns up with <code>grep -laF 'Message-ID:1_LbOyJPOl_kNlU008ZLv4k_Uym-q9aY08ZfuTlk0B0=' /tmp/anacron-*</code>. No hit is not an all-clear, because the attacker can delete the file.<sup>[5]</sup></div>
+        <p>Who is behind it, and whether the backdoor was ever used, remains open. The mailing list also raises the question of whether the maintainer's account was taken over. That is not proven.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> This recalls the xz backdoor of 2024, only quieter. The patch looked useful and landed in a package hardly anyone reads. For servers the boring rule applies: stable or LTS. If you run Ubuntu 26.10 and do not need anacron, remove it until the fix lands. On a laptop, catch-up jobs will then be skipped.</div>
+        <span class="src">[1] <a href="https://www.openwall.com/lists/oss-security/2026/12/24/12">oss-security, Google (Dec 23)</a> · [2] <a href="https://tracker.debian.org/pkg/anacron">Debian Package Tracker (Dec 25)</a> · [3] <a href="https://www.openwall.com/lists/oss-security/2026/12/24/22">oss-security, discussion (Dec 24)</a> · [4] <a href="https://www.openwall.com/lists/oss-security/2026/12/25/1">oss-security, Ledkov (Dec 25)</a> · [5] <a href="https://www.openwall.com/lists/oss-security/2026/12/24/24">oss-security, Apiiro (Dec 24)</a> · [6] <a href="https://bugs.launchpad.net/ubuntu/+source/anacron/+bug/2194102">Launchpad 2194102 (Dec 25)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>ZeroTier: keys of hosted controllers at risk</h2>
+        <p>The VPN provider ZeroTier has reported a security incident.<sup>[1]</sup> We could not read the status page. We know the text only from quotes on Hacker News. According to them, the attacker could have accessed the keys of the controllers hosted by ZeroTier: "could have accessed ZeroTier-hosted controller keys". A skilled attacker could use them to reconfigure networks.<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Controller:</strong> The bouncer of a virtual network. It decides which device may enter. Whoever holds its stamp adds themselves to the guest list.
+        </div>
+        <p>Whether a network was actually changed, we do not know. One user suspects it only affects customers of the old Central dashboard. That is not confirmed.<sup>[2]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> If you use ZeroTier, first read the status page yourself, then go through the member list of each network. Unknown devices get thrown out. The lesson holds for every mesh VPN with hosted control: the network does not replace the login at the service behind it.</div>
+        <span class="src">[1] <a href="https://status.zerotier.com/posts/details/PEAUZTB">status.zerotier.com (content not readable)</a> · [2] <a href="https://news.ycombinator.com/item?id=51045551">Hacker News, quotes (Dec 25)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>AirDrop: one certificate too many, and the iPhone believes everything</h2>
+        <p>The company Calif shows an attack on iOS 27.3 that leads all the way to the kernel without a click. It starts with CVE-2026-114015. Apple's TLS library silently discards a broken certificate and then checks the next one. That lets an attacker pose as the iPhone's owner, and AirDrop accepts the file without a prompt. Posing as a mere contact only raises the usual prompt.<sup>[1]</sup></p>
+        <ul>
+          <li><strong>"Contacts Only" does not help:</strong> "Contacts Only does not protect you from this bug." According to Calif, this is the default setting.<sup>[1]</sup></li>
+          <li><strong>Hurdle:</strong> The attacker needs the certificate and validation record of an account the iPhone trusts; for the zero-click attack, that is the owner's account.<sup>[1]</sup></li>
+          <li><strong>Fix:</strong> iOS 27.3.1 from Dec 21.<sup>[2]</sup> macOS Tahoe 26.7.5 also closes the hole.<sup>[3]</sup></li>
+          <li><strong>Remainder:</strong> Whoever steals a device's AirDrop key still gets through even on 27.3.1, according to Calif.<sup>[1]</sup></li>
+        </ul>
+        <p>Calif has not published exploit code. The firm is holding back the last three links of the chain.<sup>[1]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> This is the second good reason for 27.3.1 in one week. To be extra safe, set AirDrop to "Receiving Off" and turn it on only when needed. For developers the lesson is in the detail: a parser that skips errors politely is not a nice parser in cryptography.</div>
+        <span class="src">[1] <a href="https://calif.io/research/airdrop">calif.io (Dec 24)</a> · [2] <a href="https://support.apple.com/en-us/150281">Apple, iOS 27.3.1 (Dec 21)</a> · [3] <a href="https://support.apple.com/en-us/150286">Apple, macOS 26.7.5 (Dec 21)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Three server updates for after the holidays</h2>
+        <h3>Apache Artemis 2.58.0</h3>
+        <p>The message broker closes 17 holes. Several can take the broker down without login, for example via OpenWire, STOMP or oversized MQTT packets. The project rates two as "high": logged-in users can delete other users' MQTT queues (CVE-2026-96811) or gain more privileges through the cluster channel (CVE-2026-111599). Nine more are rated "important", including the outages without login. CVE-2026-111599 is listed only for Artemis 2.54.0 to 2.57.0. The other holes also affect old versions under the name ActiveMQ Artemis.<sup>[1]</sup></p>
+        <h3>LemonLDAP::NG</h3>
+        <p>The single sign-on portal gets 14 CVEs at once. The most serious in our view is CVE-2026-156971: under certain conditions the portal accepts SAML responses without a signature. A stranger can then sign in as any user. This affects identity providers taken from federation metadata without a matching template. 2.16.11, 2.21.7 and 2.24.0 are safe.<sup>[2]</sup></p>
+        <h3>rsyslog</h3>
+        <p>Four holes, all "medium", fixed in 8.2612.23. One of them stops reception for all senders when length fields are broken. It does not occur in the default configuration, but it does on central log servers with an open TCP input.<sup>[3]</sup></p>
+        <div class="callout info"><span class="callout-label">Our take</span> LemonLDAP first, because everything else hangs off the login portal. Artemis follows as soon as the broker is reachable from a network you do not fully trust. rsyslog can wait for the normal update. We found no signs of attacks in the three reports.</div>
+        <span class="src">[1] <a href="https://www.openwall.com/lists/oss-security/2026/12/24/11">oss-security, Artemis (Dec 24)</a> · [2] <a href="https://www.openwall.com/lists/oss-security/2026/12/24/5">oss-security, LemonLDAP::NG (Dec 24)</a> · [3] <a href="https://www.openwall.com/lists/oss-security/2026/12/24/2">oss-security, rsyslog (Dec 24)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Starface: cloud systems affected too <span class="update-since">Update since Thu</span> <span class="h2-refs">[1]</span></h2>
+        <p>heise updated its report on Dec 24. Cloud systems without their own public IP are probably not affected, but Starface reports isolated cases in the cloud. The researchers are still withholding the exact attack path, "to protect against copycats".</p>
+        <p>The list of credentials that must be renewed after a break-in has grown. Besides SIP, it now includes Microsoft 365 and Entra ID, LDAP, mail, backup targets and TLS certificates.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> The phone system knows more passwords than some admins do. If you only update it and forget the service account for Entra ID, you have repaired the front door and left the basement open.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Jetzt-handeln-Angriffe-auf-Starface-Telefonanlagen-11570389.html">heise (as of Dec 24)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Meta glasses: sales ban in the Netherlands <span class="h2-refs">[1]</span></h2>
+        <p>The Rechtbank Amsterdam has barred Meta, in summary proceedings, from selling glasses with a recording function in the Netherlands. Meta also may not process recordings of people who live there, not even for AI training. From Jan 18, 2027, a violation costs €100,000 per day, up to a maximum of €10 million.</p>
+        <p>The plaintiffs were Offlimits, Firewall and the Consumentenbond. The court finds that effective consent from the people filmed is missing, as is "data protection by design and by default". Meta plans to appeal the ruling.</p>
+        <div class="callout info"><span class="callout-label">Our take</span> The lever is what makes this interesting. Here a civil court stops a product because data protection is missing from the design, not because an authority imposes a fine after years. If you build hardware with a camera or microphone, you should be able to answer the question "What about bystanders?" in writing.</div>
+        <span class="src">[1] <a href="https://www.heise.de/news/Niederlande-Verkaufsverbot-fuer-Meta-Brillen-Verarbeitungsverbot-fuer-Bilddaten-11571571.html">heise (Dec 24)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>WhatsApp: one-to-one chats become post-quantum safe</h2>
+        <p>Meta is rolling out hybrid encryption for WhatsApp. One-to-one chats on mobile and web come first, with more platforms following in the first half of 2027. Meta aims to finish the planned migration of its services by the end of 2027.<sup>[1]</sup> The announcement says nothing about group chats. Signal and iMessage have already taken the step.<sup>[2]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Hybrid post-quantum safe:</strong> Two different locks on one door, a proven one and a new one. It protects against people who collect messages today and want to open them in ten years with a quantum computer.
+        </div>
+        <span class="src">[1] <a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/">Meta Engineering (Dec 21)</a> · [2] <a href="https://www.heise.de/news/WhatsApp-Private-Chats-werden-postquantensicher-11571579.html">heise (Dec 24)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Supply chain: two cases we are adding</h2>
+        <h3>PyPI: asyn-scan and port-thread</h3>
+        <p>Both packages are working port scanners with a payload on the side. At startup they download a pickle file from the network, and it installs a backdoor controlled via Telegram. It steals credentials for cloud, SSH and Git. There is no safe version. If you ran either package, isolate the host, remove the cron entry (after <code>sudo</code>, also in root's crontab) and rotate all credentials from a clean machine. Corgea advises rebuilding CI runners and containers.<sup>[1]</sup> If the package ran with <code>sudo</code>, our advice is to reinstall the whole machine.</p>
+        <div class="eli5">
+          <strong class="eli5-term">Pickle:</strong> Python's format for saving objects. When loading, it may execute commands. It is like a moving box that unpacks itself when opened and swaps the lock while it is at it.
+        </div>
+        <h3>Julia: CI keys leaked</h3>
+        <p>At the Julia project, attackers took, among other things, four AWS keys and two PyPI tokens from CI. One key was accidentally in the repository. According to the project, users need to do nothing. Older Julia versions may, however, fail signature checks because certificates are being revoked.<sup>[2]</sup></p>
+        <span class="src">[1] <a href="https://corgea.com/research/asyn-scan-port-thread-pypi-remote-pickle-telegram-backdoor-december-2026">Corgea (Dec 16)</a> · [2] <a href="https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871">Julia Discourse (Dec 16)</a></span>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="news-item">
+        <h2>Rust 1.101: Cargo now uses the real Git <span class="h2-refs">[1]</span></h2>
+        <p>The release of Dec 24 brings four everyday things:</p>
+        <ul>
+          <li><strong>Git:</strong> Cargo fetches Git dependencies via the installed <code>git</code>. If there are problems, <code>net.git-fetch-with-cli=false</code> helps. Later, <code>git</code> is meant to become mandatory for this.</li>
+          <li><strong><code>#[optimize(size)]</code>, <code>speed</code> and <code>none</code></strong> give the compiler a hint per function.</li>
+          <li><strong><code>trim-paths</code></strong> removes absolute paths from the build.</li>
+          <li><strong><code>SyncView</code></strong> shares a value between threads without a runtime lock. The compiler checks that only one thread accesses it at a time.</li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Our take</span> <code>trim-paths</code> belongs in every release profile. Your username and your folder tree have no business in the binary at the customer's. Before updating in CI, check whether the build image contains a <code>git</code> at all. For now, the built-in variant steps in otherwise.</div>
+        <span class="src">[1] <a href="https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/">blog.rust-lang.org (Dec 24)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Kubernetes 1.38: clean up your IPs before upgrading <span class="h2-refs">[1]</span></h2>
+        <p>The release is from Dec 16; we had not covered it until now. It counts 69 enhancements, 12 of them now stable. The most important: a pod gets a shared budget for CPU and memory, and it can be changed at runtime.</p>
+        <p>Three points can hurt during the upgrade:</p>
+        <ul>
+          <li><strong>IP addresses:</strong> The API server rejects notations with leading zeros or ambiguous ranges like <code>192.12.2.8/24</code>. Existing objects keep running, new ones do not.</li>
+          <li><strong>Swap:</strong> With <code>LimitedSwap</code>, a pod no longer gets swap if its pod-level memory request equals the limit.</li>
+          <li><strong>Feature gates:</strong> Twelve old switches are gone, including <code>NodeSwap</code> and <code>KubeletTracing</code>. They must be removed from the configuration beforehand.</li>
+        </ul>
+        <div class="callout info"><span class="callout-label">Our take</span> The IP check is the nastiest of the three. The old pod keeps running quietly, and it only fails when the pod is recreated. So search your manifests and Helm charts beforehand.</div>
+        <span class="src">[1] <a href="https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/">kubernetes.io (Dec 16)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>coreutils 9.13: more speed, two traps for scripts <span class="h2-refs">[1]</span></h2>
+        <p>The GNU core tools gain speed. <code>cut -c</code> is up to 10 times faster in UTF-8, <code>wc -m</code> up to 14 times faster on ASCII. Two changes affect scripts:</p>
+        <ul>
+          <li><code>cp -i</code> and <code>mv -i</code> no longer report an error just because someone declines the overwrite.</li>
+          <li><code>env</code> and <code>printenv</code> set quotation marks only in the terminal now, not in a pipe.</li>
+        </ul>
+        <p>Security fixes come on top. Old POSIX ACLs at the destination could previously leave unwanted access. <code>cp</code> now clears them when it preserves the file mode, <code>mv</code> when moving across file systems. Both apply only if the source has no matching ACL.</p>
+        <span class="src">[1] <a href="https://lists.gnu.org/archive/html/info-gnu/2026-12/msg00009.html">GNU announcement (Dec 23)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>In brief</h2>
+        <ul>
+          <li><strong>Ruby 4.1.0</strong> is due out today.<sup>[1]</sup> When we checked, ruby-lang.org still showed Preview 2. According to the NEWS file, the new compiler ZJIT is production-ready, and <code>net-ftp</code> and <code>net-pop</code> drop out of the bundle.<sup>[2]</sup></li>
+          <li><strong>KEV:</strong> After Dec 23, nothing new was in the catalog when we checked. The deadline for ServiceNow (CVE-2026-138442) and Apple (CVE-2026-145459) ends today.<sup>[3]</sup></li>
+          <li><strong>Redis:</strong> Attackers keep trying stolen credentials. Some of them worked, and Redis restricted that access. On Dec 21, Redis Cloud blocked automated password attempts and advises MFA. Redis has so far found no evidence that anyone got into customer accounts this way. New releases are paused until the build systems are rebuilt.<sup>[4]</sup></li>
+          <li><strong>Next.js 16.5.2 and 15.5.31</strong> (Dec 15): A redirect chain from Server Actions can leak platform credentials. The project no longer counts holes that only bypass middleware as security vulnerabilities. So put permissions on the data.<sup>[5]</sup></li>
+          <li><strong>Dirty Wrap:</strong> Ubuntu 20.04, 22.04 and 24.04 LTS are still marked "vulnerable". For 26.04 and 26.10 the fix is in progress.<sup>[6]</sup></li>
+          <li><strong>Commons Lang 3.21.0</strong> fixes a small memory bug in <code>LocaleUtils</code> (CVE-2026-159123, "low"). No reason to hurry.<sup>[7]</sup></li>
+          <li><strong>Emacs:</strong> A crafted spreadsheet file (SES) can execute code when opened, CVE-2026-155801. It does not need a file extension for that.<sup>[8]</sup></li>
+          <li><strong>Linux 7.5:</strong> The merge window is open. In about 36 hours, almost 16,000 commits came in, according to LWN.<sup>[9]</sup></li>
+        </ul>
+        <span class="src">[1] <a href="https://nithinbekal.com/posts/ruby-4-1/">Nithin Bekal (Dec 25)</a> · [2] <a href="https://github.com/ruby/ruby/blob/master/NEWS.md">Ruby NEWS (retrieved Dec 25)</a> · [3] <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov KEV (retrieved Dec 25)</a> · [4] <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">redis.io (Dec 22)</a> · [5] <a href="https://nextjs.org/blog/december-2026-security-release">nextjs.org (Dec 15)</a> · [6] <a href="https://ubuntu.com/security/CVE-2026-145930">ubuntu.com (as of Dec 22)</a> · [7] <a href="https://www.openwall.com/lists/oss-security/2026/12/24/16">oss-security (Dec 24)</a> · [8] <a href="https://www.openwall.com/lists/oss-security/2026/12/24/13">oss-security (Dec 24)</a> · [9] <a href="https://lwn.net/">LWN (Dec 24)</a></span>
+      </section>
+
+      <section class="news-item">
+        <h2>Not checked today</h2>
+        <div class="callout warn"><span class="callout-label">Gap</span> BleepingComputer, SecurityWeek, The Register and Golem were not reachable. From Brazil we have nothing new: Convergência Digital is on break until Jan 3, and at Tecnoblog we only got the feed. We did not query JDK, Spring, Angular, React, Docker, PHP and the browsers. We lack a new status on Ivanti's ITSM cloud. AI models and agents are covered in the AI briefs.</div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Friday, December twenty-fifth. On Christmas Day, the story is a backdoor that nobody noticed for a year.</p>
+  <p>Google's security team found it in the Debian package anacron. That's a small helper that catches up on missed jobs, and it runs with full privileges. The backdoor slipped in as a supposed bugfix. It waits for one single, very specific file and then runs it. Who built it, and whether it was ever used, is still unknown.</p>
+  <p>The good news: Debian stable and the long-term releases of Ubuntu are not affected. Debian testing already has the fix. On Ubuntu twenty-six point ten, work on a fix is still under way. If you don't need the package there, you can remove it in the meantime.</p>
+  <p>The VPN provider ZeroTier is reporting a breach. The attacker may have had access to keys that can be used to change customers' networks. We couldn't read the original notice and know it only from quotes. If you use ZeroTier, you should go through the list of devices in your networks.</p>
+  <p>On the iPhone, researchers are showing an attack over AirDrop that needs no click at all. The "Contacts Only" setting doesn't protect against it. The hole has been closed since iOS twenty-seven point three point one. So the update is doubly worth it.</p>
+  <p>In Amsterdam, a court has banned Meta from selling its camera glasses in the Netherlands. Starting in mid-January, violations could cost a hundred thousand euros a day. Meta plans to appeal. And at WhatsApp, the switch to encryption that can also withstand future quantum computers is beginning, starting with one-to-one chats.</p>
+  <p>For developers, there's Rust one point one oh one. The package manager Cargo now uses the installed Git, and builds can, on request, stop revealing local paths. If you're moving to Kubernetes one point thirty-eight, search your configuration for malformed IP addresses first.</p>
+  <p>On servers, updates are waiting after the holidays for the message broker Artemis and the login portal LemonLDAP. The portal comes first, because in the worst case a stranger there can sign in as any user.</p>
+  <p>Tomorrow we'll check whether Ubuntu ships the anacron fix, what ZeroTier adds, and whether Ruby four point one made it under the tree on time. Until then, Merry Christmas.</p>
+</div>
+
+</body>
+</html>
