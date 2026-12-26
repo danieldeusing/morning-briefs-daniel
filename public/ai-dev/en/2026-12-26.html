@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Brief — AI &amp; Coding · 2026-12-26</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../favicon.svg">
+<base target="_blank">
+<link rel="stylesheet" href="../../lib/styles.css">
+<script defer src="../../lib/newsletter.js"></script>
+</head>
+
+<body class="cat-ai-dev">
+
+<header class="masthead">
+  <div class="masthead-issue">
+    <span>AI &amp; Coding</span>
+    <span class="dot">·</span>
+    <span>Issue 2026-12-26</span>
+  </div>
+
+  <h1 class="masthead-title">Study: One Good Agent Is Usually Enough</h1>
+</header>
+
+<main class="shell">
+
+  <section class="tldr">
+    <p class="lead">Few new releases on the day after Christmas. That leaves room for four topics from the past two weeks that were missing here: a study on agent teams, an attack on coding-agent logins, a hole in the LiteLLM proxy, and the model shutdowns coming in January.</p>
+    <ul>
+      <li><span class="chip hot">Bench</span> <strong>One agent vs. teams</strong>: With newer models, a single agent did as well or better, mostly for less money.</li>
+      <li><span class="chip hot">Tool</span> <strong>Vite attack</strong>: Malware first hunts for the logins of Claude Code, Codex, Antigravity and Gemini CLI.</li>
+      <li><span class="chip hot">OSS</span> <strong>LiteLLM, CVSS 9.9</strong>: Anyone with a virtual key can reach the real ones. Four versions fix it.</li>
+      <li><span class="chip">OpenAI</span> <strong>Jan. 14</strong>: GPT-4o and GPT-4.1 leave the API, mini versions included.</li>
+      <li><span class="chip">Claude</span> <strong>Jan. 22</strong>: Opus 4.5 retires, after which the API answers with 404.</li>
+      <li><span class="chip good">Claude</span> <strong>Claude Code 2.1.354</strong>: Four useful details from a very long changelog.</li>
+      <li><span class="chip good">Tool</span> <strong>OpenCode 2.6</strong>: new desktop app without Electron, near-daily updates since.</li>
+    </ul>
+  </section>
+
+  <div class="timeline">
+    <div class="timeline-head">
+      <div class="timeline-title">Event Horizon</div>
+      <div class="timeline-sub">Quiet today, then one shutdown date after another in January</div>
+    </div>
+    <div class="tl-track">
+      <div class="tl-col today">
+        <div class="tl-date">Sat 12/26</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Today</span>
+          <span>No new releases among the tools checked</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Thu 12/31</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Copilot: 30% discount on automatic Adaptive reviews ends</span>
+        </div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Tue 01/05</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Claude Code: new API paths behind corporate proxies</span>
+          <span>The Advisor switches off</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Fri 01/08</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Claude Opus 4.1 ends on Amazon Bedrock</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Tue 01/12</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Gemini 4: writing to the cache costs 1.25x</span>
+        </div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Thu 01/14</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>OpenAI shuts down GPT-4o and GPT-4.1</span>
+          <span>Copilot Code Review: "Adaptive" becomes the default</span>
+        </div>
+      </div>
+      <div class="tl-col">
+        <div class="tl-date">Fri 01/15</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Last day for Cline credits and ClinePass</span>
+        </div>
+      </div>
+      <div class="tl-col hot">
+        <div class="tl-date">Fri 01/22</div>
+        <div class="tl-dot"></div>
+        <div class="tl-events">
+          <span>Claude Opus 4.5 is shut down</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Agent Teams: Pricier, but Rarely Better</h2>
+        <p>Many harnesses advertise swarms of subagents. A study from Dec. 17 measured what the extra agents actually bring. The authors include Tomas Pfister and Mihaela van der Schaar.<sup>[1]</sup> According to the everydev digest, it comes from Google Cloud AI Research and Cambridge.<sup>[3]</sup></p>
+        <div class="eli5">
+          <strong class="eli5-term">Multi-agent system:</strong> Several AI agents share a task, each with its own memory. Like a kitchen with five cooks: great for a big buffet. For an omelet, they spend more time coordinating than cooking.
+        </div>
+        <p>The test was fair: the single agent was optimized beforehand too. For programming, the result on SWE-bench Lite, a smaller test built from real GitHub bugs, looked like this:<sup>[2]</sup></p>
+        <table>
+          <thead><tr><th>Model</th><th>One agent</th><th>Team</th><th>Team's gap</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Sonnet 5</td><td>74.3%</td><td>72.7%</td><td>−1.7</td></tr>
+            <tr><td>Gemini 3.8 Flash</td><td>69.8%</td><td>66.8%</td><td>−3.0</td></tr>
+            <tr><td>Claude Sonnet 4.6</td><td>66.8%</td><td>65.3%</td><td>−1.5</td></tr>
+            <tr><td>Qwen3-235B</td><td>29.8%</td><td>28.7%</td><td>−1.2</td></tr>
+          </tbody>
+        </table>
+        <p>Gaps in percentage points, per the study, rounded as there. Only the Gemini difference is clear. For the others, the margin of error reaches zero or above. "Equally good" is therefore a more honest reading than "better".</p>
+        <p>Price makes the difference. Against the published team system HyperAgent, a single agent solved 66.2% of tasks instead of 60.0%, at $0.87 instead of $1.29 each.<sup>[2]</sup></p>
+        <p><strong>When teams still help:</strong> With weaker or older models that give up too early or get stuck. A fresh context helped there.<sup>[1]</sup> And on the slowest runs, teams finished faster in a direct comparison, at 1.2 to 1.6 times the cost.<sup>[2]</sup></p>
+        <p><strong>The limits:</strong> This week's models, such as Opus 5.6, are not included. The mix of an expensive boss and cheap helpers was tested only once, on a small scale, and the authors draw no general conclusion from it.<sup>[2]</sup></p>
+        <p><span class="chip good">Try it</span> Why try it: You can measure it yourself on your repo. Give the same task once to a single agent and once to your subagent setup, and compare result, tokens and time.</p>
+        <p>My take: Subagents remain useful for keeping the main context clean or running independent things in parallel. As a quality trick, they do less than the marketing claims. The authors advise: make the single agent good first, then add helpers only if a comparison proves it.</p>
+        <span class="src">[1] <a href="https://arxiv.org/abs/2612.28759">arXiv 2612.28759</a> (2026-12-17) · [2] <a href="https://arxiv.org/html/2612.28759">Full text</a> · [3] <a href="https://www.everydev.ai/p/news-weekly-ai-dev-news-digest-december-12-december-18-2026">everydev.ai</a> (2026-12-18) · retrieved 2026-12-26</span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>Vite Attack: Agent Logins Come First</h2>
+        <p>The Vite hole CVE-2026-140097 was already in the software brief of Dec. 12. What is new for this beat is what the attackers look for with it. The security firm Lupovis dissected malware that first targets the credentials of Claude Code, Codex, Antigravity and Gemini CLI.<sup>[1]</sup></p>
+        <p>Only those who expose their dev server to the network are affected, for example with <code>--host</code> or through a dev container.<sup>[1]</sup><sup>[2]</sup> Then a crafted request is enough, and foreign code runs with your privileges. Among other things, it searches for:</p>
+        <ul>
+          <li><code>~/.claude/.credentials.json</code>, <code>~/.claude.json</code> and the Claude entry in the macOS keychain,</li>
+          <li><code>~/.codex/auth.json</code>,</li>
+          <li>Google tokens from Antigravity,</li>
+          <li><code>.env</code> files, AWS and Kubernetes credentials, private SSH keys.</li>
+        </ul>
+        <p>The tricky part: the infected process ignores Ctrl+C. Only <code>kill -9</code> ends it.<sup>[1]</sup></p>
+        <div class="callout warn"><span class="callout-label">Heads up</span> Did you have an old Vite server open to the network? Then the update is not enough. Lupovis advises logging out of Claude Code and Codex, revoking API keys, replacing SSH keys and checking <code>authorized_keys</code> for foreign entries.</div>
+        <p>Which version closes the hole is in the software brief of Dec. 14, with a correction: in the 8.2 branch it is 8.2.6, and there is no fix for Vite 4 and 5.</p>
+        <p>My take: An agent login is now as valuable as a cloud key, yet it often sits as a file in the home folder. A dev server belongs on <code>localhost</code>. For the phone on the Wi-Fi or a client test, a tunnel with a login is the better choice. The analysis of the campaign comes only from Lupovis so far.</p>
+        <span class="src">[1] <a href="https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity">Lupovis</a> (2026-12-13) · [2] <a href="https://github.com/advisories/GHSA-p4f5-76q4-ffq7">GitHub Advisory</a> (as of 2026-12-16) · retrieved 2026-12-26</span>
+      </section>
+
+      <section class="news-item">
+        <h2>LiteLLM: The Guest Key Opens the Vault <span class="h2-refs">[1]</span></h2>
+        <div class="eli5">
+          <strong class="eli5-term">LLM proxy:</strong> An intermediate server through which a team uses several AI providers. It knows the real API keys and hands out only "virtual" ones with limits. Like a hotel front desk: you get a room card, and the master key stays behind the counter.
+        </div>
+        <p>This very separation was leaky. According to the advisory of Dec. 18, anyone with a valid virtual key can get to the provider keys, the master key and the database address. The rating is CVSS 9.9 out of 10.</p>
+        <p>The cause is almost banal. The proxy reads each request twice, once for the check and once for execution. If the <code>Content-Type</code> uses mixed upper and lower case, the check sees an empty request, but the execution sees the real one.</p>
+        <p><strong>Fixed in:</strong> 1.108.33, 1.112.9, 1.113.7 and 1.114.1. Version 1.114.0 is still vulnerable. If you cannot update right away, have the upstream reverse proxy reject requests whose <code>Content-Type</code> is not lowercase.</p>
+        <p>My take: If only you and your CI had keys, the risk is manageable. If customers or outsiders had some, I would also rotate the provider keys after the update.</p>
+        <span class="src">[1] <a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv">GitHub Advisory GHSA-6g5v-v6mm-qqfv</a> (2026-12-18) · retrieved 2026-12-26</span>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="news-item">
+        <h2>January Cleanup: Which Model IDs Will Soon Hit Nothing</h2>
+        <p>Quiet days are good for a search for old model names. Fixed IDs like to hide in scripts nobody has touched for months.</p>
+        <table>
+          <thead><tr><th>Date</th><th>Model</th><th>Recommended replacement</th></tr></thead>
+          <tbody>
+            <tr><td>since Nov. 30</td><td><code>claude-sonnet-4-5</code></td><td><code>claude-sonnet-5-6</code><sup>[1]</sup></td></tr>
+            <tr><td>since Dec. 11</td><td><code>gpt-5</code>, <code>o3</code></td><td><code>gpt-6.2-sol</code><sup>[2]</sup></td></tr>
+            <tr><td>since Dec. 11</td><td><code>gpt-5-mini</code></td><td><code>gpt-6.1-terra</code><sup>[2]</sup></td></tr>
+            <tr><td>Jan. 14</td><td><code>gpt-4o</code>, <code>gpt-4.1</code>, each also <code>-mini</code></td><td><code>gpt-6-luna</code><sup>[2]</sup></td></tr>
+            <tr><td>Jan. 22</td><td><code>claude-opus-4-5</code></td><td><code>claude-opus-5-6</code> or <code>claude-opus-5-5</code><sup>[1]</sup></td></tr>
+          </tbody>
+        </table>
+        <p>The Claude dates apply to Anthropic's own platforms. Bedrock and the Google-operated offering follow different ones.<sup>[1]</sup> That is why Opus 4.1 ends on Bedrock only on Jan. 8, although it has been gone at Anthropic since August.<sup>[1]</sup><sup>[3]</sup></p>
+        <p><strong>Two traps when switching:</strong> Opus 5.6 requires that data may be stored. If that is not possible for you, Anthropic names Opus 5.5 as the way out. And anyone who sets <code>temperature</code>, <code>top_p</code> or <code>top_k</code> gets a 400 error with API version <code>2026-10-21</code>. With older API versions, this happens from Claude 4.7 on, as soon as the value differs from the default.<sup>[1]</sup></p>
+        <p><span class="chip good">Try it</span> Why try it: The check takes only a moment. <code>git grep -nE "gpt-4o|gpt-4\.1|gpt-5|opus-4-5|sonnet-4-5"</code> finds the candidates in the repo, including a few newer ones like <code>gpt-5.5</code>. In the Claude Console, the CSV export under "Usage" shows which key still uses which model.<sup>[1]</sup></p>
+        <span class="src">[1] <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Claude docs: Model deprecations</a> · [2] <a href="https://developers.openai.com/api/docs/deprecations">OpenAI: Deprecations</a> · [3] <a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog</a> (2.1.353) · all retrieved 2026-12-26</span>
+      </section>
+
+      <section class="news-item">
+        <h2>Claude Code: Four Details That Got Lost</h2>
+        <p>Version 2.1.354 of Dec. 21 brought 99 bug fixes alone, besides the new models. Since then, only small updates arrived. These points were still missing here:<sup>[1]</sup></p>
+        <ul>
+          <li><strong>Wrong review branch:</strong> <code>/code-review --base &lt;branch&gt;</code> often checked the base branch instead of your changes since 2.1.349. If you relied on a green review in that time, repeat the important cases.</li>
+          <li><strong>Token counts too high:</strong> The statistics in <code>/usage</code> showed two to three times the real figure. Your totals now drop without you having been more frugal.</li>
+          <li><strong>Budget per repo:</strong> The hosted Code Review gets an optional monthly limit per repository.</li>
+          <li><strong><code>/doctor prompt-audit</code></strong> now also checks saved memories and finds style rules that make Claude's texts worse. <span class="chip good">Try it</span> Why try it: Old rules pile up unnoticed.</li>
+        </ul>
+        <p><strong>For corporate networks:</strong> From Jan. 5 or later, according to changelog 2.1.352, Claude Code on paid plans behind a proxy or with its own CA sends some requests to paths below <code>/v1/messages/</code>.<sup>[1]</sup> The network docs advise the same: proxy rules should match the prefix <code>/v1/messages</code>, not only the exact path.<sup>[3]</sup></p>
+        <span class="src">[1] <a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog 2.1.352</a> (2026-12-17) · [2] <a href="https://www.everydev.ai/p/news-weekly-ai-dev-news-digest-december-12-december-18-2026">everydev.ai</a> (2026-12-18) · [3] <a href="https://code.claude.com/docs/en/network-config">Docs: Network</a> · retrieved 2026-12-26</span>
+      </section>
+
+      <section class="news-item">
+        <h2>OpenCode 2.6: Away from Electron <span class="h2-refs">[1]</span></h2>
+        <p>The open coding agent OpenCode rebuilt its desktop and web app without Electron on Dec. 17. "Up to 100 times faster," says the vendor, which is marketing without independent measurement. By Dec. 22, version 2.6.7 followed. It exports sessions as Markdown or JSON and brings the "Persistent" mode to more models. With it, the agent keeps working until the result is verified.</p>
+        <p>Caution when updating from older versions: you have to re-pair browser sessions.</p>
+        <p><span class="chip good">Try it</span> Why try it: The export makes it easy to lay runs of different models side by side. That fits well with the self-test from the study above.</p>
+        <span class="src">[1] <a href="https://opencode.ai/changelog">OpenCode Changelog</a> · retrieved 2026-12-26</span>
+      </section>
+
+      <section class="news-item">
+        <h2>Mandatory Round: Who Is Moving, Who Is Sleeping</h2>
+        <ul>
+          <li><strong>Codex</strong> — stable 0.180.0 of Dec. 23, latest alpha still 0.181.0-alpha.22 of Dec. 25.<sup>[1]</sup></li>
+          <li><strong>Claude Code</strong> — still 2.1.358 of Dec. 24.<sup>[2]</sup></li>
+          <li><strong>OpenHands</strong> — still v1.60.0 of Dec. 24.<sup>[3]</sup></li>
+          <li><strong>Ollama</strong> — still v0.40.26 of Dec. 24.<sup>[4]</sup></li>
+          <li><strong>GitHub Copilot</strong> — latest entry of Dec. 24, cron for JetBrains.<sup>[5]</sup></li>
+          <li><strong>Gemini CLI</strong> — still v0.74.1 of Dec. 17.<sup>[6]</sup></li>
+          <li><strong>Cline</strong> — still v4.1.30 of Dec. 16.<sup>[7]</sup></li>
+          <li><strong>Cursor</strong> — latest changelog entry still from Dec. 7.<sup>[8]</sup></li>
+          <li><strong>Aider, Continue</strong> — not fetched again today. As of Dec. 25: v0.86.0 of Aug. 9, 2025 and no release since June 19.</li>
+          <li><strong>Plandex, Devin, JetBrains AI, Bolt</strong> — not fetched today.</li>
+          <li><strong>Kimi K3.2 Flash</strong> — API and open weights are still only announced.<sup>[9]</sup></li>
+          <li><strong>Benchmarks</strong> — The WebDev Arena still stands at the Dec. 23 status: GPT-6.3 Astra 1,938, Opus 5.6 1,853, Kimi K3.2 Flash in 5th place with 1,780.<sup>[10]</sup> We have no new values for SWE-bench Verified, LiveCodeBench and Aider, so no chart.</li>
+        </ul>
+        <span class="src">[1] <a href="https://github.com/openai/codex/releases">Codex</a> · [2] <a href="https://code.claude.com/docs/en/changelog">Claude Code</a> · [3] <a href="https://github.com/All-Hands-AI/OpenHands/releases">OpenHands</a> · [4] <a href="https://github.com/ollama/ollama/releases">Ollama</a> · [5] <a href="https://blog.github.com/changelog/">GitHub Changelog</a> · [6] <a href="https://github.com/google-gemini/gemini-cli/releases">Gemini CLI</a> · [7] <a href="https://github.com/cline/cline/releases">Cline</a> · [8] <a href="https://cursor.com/changelog">Cursor</a> · [9] <a href="https://www.kimi.com/blog/kimi-k3-2-flash">kimi.com</a> · [10] <a href="https://arena.ai/leaderboard/webdev">arena.ai</a> · all retrieved 2026-12-26</span>
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<div class="voice-summary" hidden aria-hidden="true">
+  <p>It's Saturday, December twenty-sixth. There are practically no new releases today. That leaves time for four topics that have been sitting on the shelf for the past two weeks.</p>
+  <p>A study looked at whether a team of several AI agents really works better than a single one. With newer models, the single agent did as well or better, and mostly cost less. On real programming bugs, it solved about sixty-six percent of tasks against a well-known team system's sixty, for eighty-seven cents instead of a dollar twenty-nine. Teams helped mostly with weaker models. My advice: measure it on your own project before you send out a swarm.</p>
+  <p>The security firm Lupovis describes an attack on Vite development servers that are open to the network. The malware first looks for the credentials of Claude Code, Codex, Antigravity and Gemini CLI. After that come cloud keys and SSH keys. If you might be affected, don't just update. Renew all your credentials too.</p>
+  <p>LiteLLM also has a serious hole. It's an intermediate server that keeps the real API keys and hands out only restricted ones. Anyone holding one of those restricted keys could get to the real ones. An update is available for four version branches.</p>
+  <p>In January, several older models go away. OpenAI shuts down GPT-4o and GPT-4.1 on the fourteenth. Claude Opus 4.5 follows on the twenty-second. Search your scripts for old model names now, and January won't hold any surprises.</p>
+  <p>Claude Code deserves a look back. The review command with its own base branch was often checking the wrong state for a while. And the token statistics showed two to three times too much. Both are fixed.</p>
+  <p>OpenCode rebuilt its desktop app and can now export sessions. That helps if you want to compare different models.</p>
+  <p>Tomorrow I'll check whether anything is moving between the years on Kimi's open weights. Have a nice day after Christmas.</p>
+</div>
+
+</body>
+</html>
